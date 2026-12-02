@@ -166,4 +166,53 @@ class KecamatanDatabaseTest extends TestCase
         $this->assertEqualsWithDelta(1400, $totalArea, 0.001);
         $this->assertSame(4, $verificationCount);
     }
+
+    public function test_mesuji_cocoa_expansion_locations_preserve_unmappable_source_records_and_safe_fields(): void
+    {
+        $path = public_path('data/lokasi-perluasan-kakao-mesuji.geojson');
+        $this->assertFileExists($path);
+
+        $geojson = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertSame('FeatureCollection', $geojson['type']);
+        $this->assertCount(53, $geojson['features']);
+
+        $totalArea = 0;
+        $totalSeeds = 0;
+        $totalLabor = 0;
+        $mappedCount = 0;
+        $verificationCount = 0;
+        foreach ($geojson['features'] as $feature) {
+            $properties = $feature['properties'];
+            $this->assertArrayNotHasKey('nik', $properties);
+            $this->assertArrayNotHasKey('no_hp', $properties);
+            $totalArea += $properties['luas_lahan_ha'];
+            $totalSeeds += $properties['jumlah_benih_batang'];
+            $totalLabor += $properties['hok'];
+            $verificationCount += (int) ($properties['perlu_verifikasi'] ?? false);
+
+            if ($feature['geometry'] === null) {
+                $this->assertTrue($properties['perlu_verifikasi']);
+                $this->assertNull($properties['latitude']);
+                $this->assertNull($properties['longitude']);
+                $this->assertNotEmpty($properties['koordinat_sumber']);
+                continue;
+            }
+
+            $this->assertSame('Point', $feature['geometry']['type']);
+            [$longitude, $latitude] = $feature['geometry']['coordinates'];
+            $this->assertGreaterThan(-4.3, $latitude);
+            $this->assertLessThan(-3.7, $latitude);
+            $this->assertGreaterThan(104.9, $longitude);
+            $this->assertLessThan(105.7, $longitude);
+            $this->assertSame($latitude, $properties['latitude']);
+            $this->assertSame($longitude, $properties['longitude']);
+            $mappedCount++;
+        }
+
+        $this->assertEqualsWithDelta(1200, $totalArea, 0.001);
+        $this->assertSame(1200000, $totalSeeds);
+        $this->assertSame(15600, $totalLabor);
+        $this->assertSame(49, $mappedCount);
+        $this->assertSame(4, $verificationCount);
+    }
 }
