@@ -33,7 +33,7 @@ class CocoaLocationCrudTest extends TestCase
     public function test_admin_can_create_edit_delete_and_publish_locations_to_the_map(): void
     {
         $this->seed(CocoaLocationSeeder::class);
-        $this->assertDatabaseCount('cocoa_locations', 250);
+        $this->assertDatabaseCount('cocoa_locations', 314);
         $this->getJson(route('map.cocoa-locations', [
             'kabupaten' => 'Mesuji',
             'program' => 'perluasan',
@@ -66,6 +66,21 @@ class CocoaLocationCrudTest extends TestCase
             ->assertJsonPath('features.0.geometry.type', 'Point')
             ->assertJsonPath('features.0.geometry.coordinates.0', 105.789868)
             ->assertJsonPath('features.0.geometry.coordinates.1', -5.349081);
+        $lampungTengah = $this->getJson(route('map.cocoa-locations', [
+            'kabupaten' => 'Lampung Tengah',
+            'program' => 'perluasan',
+        ]))
+            ->assertOk()
+            ->assertJsonCount(64, 'features')
+            ->assertJsonPath('features.0.properties.nama_poktan', 'Binangun I')
+            ->assertJsonPath('features.0.properties.luas_lahan_ha', 4)
+            ->assertJsonPath('features.0.properties.varietas_benih', 'MCC 02')
+            ->assertJsonPath('features.38.properties.koordinat_sumber', '-4.772769, 106.58475')
+            ->assertJsonPath('features.38.properties.perlu_verifikasi', true);
+        $this->assertSame(
+            500.0,
+            array_sum(array_column(array_column($lampungTengah->json('features'), 'properties'), 'luas_lahan_ha'))
+        );
         $this->assertSame(45, CocoaLocation::query()
             ->where('kabupaten', 'Tulang Bawang Barat')
             ->whereNotNull('latitude')
@@ -160,7 +175,7 @@ class CocoaLocationCrudTest extends TestCase
 
         $this->seed(CocoaLocationSeeder::class);
 
-        $this->assertDatabaseCount('cocoa_locations', 249);
+        $this->assertDatabaseCount('cocoa_locations', 313);
     }
 
     public function test_only_admin_accounts_can_log_in_to_the_management_area(): void
@@ -177,7 +192,9 @@ class CocoaLocationCrudTest extends TestCase
             ->assertSee('+ Tambah titik')
             ->assertSee('Kelola data')
             ->assertSee('Kakao · Tulang Bawang Barat')
-            ->assertSee('Kakao · Lampung Timur');
+            ->assertSee('Kakao · Lampung Timur')
+            ->assertSee('Kakao · Lampung Tengah')
+            ->assertSee('lampung-tengah-expansion-sites-toggle');
 
         $this->post(route('logout'))->assertRedirect(route('map'));
         $this->assertGuest();

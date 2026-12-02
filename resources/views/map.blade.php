@@ -94,6 +94,7 @@
         .site-marker-legend-mesuji { background: #d57835; box-shadow: 0 0 0 1px #d57835; }
         .site-marker-legend-tubaba { background: #267f8f; box-shadow: 0 0 0 1px #267f8f; }
         .site-marker-legend-lampung-timur { background: #6d5aa5; box-shadow: 0 0 0 1px #6d5aa5; }
+        .site-marker-legend-lampung-tengah { background: #c4872b; box-shadow: 0 0 0 1px #c4872b; }
         .site-legend { margin-top: 12px; }
         .source-note { margin: 16px 0 0; color: #869189; font-size: 10px; line-height: 1.6; }
         .map-card { position: relative; min-height: 570px; }
@@ -169,7 +170,7 @@
         <section class="intro">
             <p class="eyebrow">Sistem Informasi Geografis</p>
             <h1>Peta Administrasi Lampung</h1>
-            <p class="subtitle">Peta lokasi kakao di Way Kanan, Lampung Selatan, Lampung Barat, Mesuji, dan Tulang Bawang Barat beserta batas administrasinya.</p>
+            <p class="subtitle">Peta lokasi kakao di Way Kanan, Lampung Selatan, Lampung Barat, Mesuji, Lampung Tengah, dan Tulang Bawang Barat beserta batas administrasinya.</p>
         </section>
 
         <section class="workspace" aria-label="Peta administrasi kecamatan">
@@ -234,6 +235,12 @@
                 </label>
                 <p class="site-status" id="lampung-timur-rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</p>
                 <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-lampung-timur"></span><span>Lokasi kelompok tani</span></div>
+                <label class="site-toggle" for="lampung-tengah-expansion-sites-toggle">
+                    <input id="lampung-tengah-expansion-sites-toggle" type="checkbox" checked>
+                    <span class="site-toggle-copy"><strong>Kakao · Lampung Tengah</strong><small>Program perluasan Tahun Anggaran 2026</small></span>
+                </label>
+                <p class="site-status" id="lampung-tengah-expansion-site-status" aria-live="polite">Memuat titik lokasi...</p>
+                <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-lampung-tengah"></span><span>Lokasi kelompok tani</span></div>
                 <p class="source-note">Data batas wilayah berasal dari shapefile kabupaten, kecamatan, dan desa. Peta dasar dari OpenStreetMap.</p>
                 <p class="source-note">Lampiran Tulang Bawang Barat mencantumkan total 844,635 ha, sedangkan 45 baris yang tersedia berjumlah 837,635 ha; nomor 10 tidak tercantum.</p>
             </aside>
@@ -275,6 +282,8 @@
         const tubabaExpansionSiteStatus = document.getElementById('tubaba-expansion-site-status');
         const lampungTimurRejuvenationSitesToggle = document.getElementById('lampung-timur-rejuvenation-sites-toggle');
         const lampungTimurRejuvenationSiteStatus = document.getElementById('lampung-timur-rejuvenation-site-status');
+        const lampungTengahExpansionSitesToggle = document.getElementById('lampung-tengah-expansion-sites-toggle');
+        const lampungTengahExpansionSiteStatus = document.getElementById('lampung-tengah-expansion-site-status');
         const dataBase = @json(asset('data'));
         const cocoaLocationsUrl = @json(route('map.cocoa-locations', [], false));
         const districtColors = new Map();
@@ -289,6 +298,7 @@
         let mesujiExpansionLayer = null;
         let tubabaExpansionLayer = null;
         let lampungTimurRejuvenationLayer = null;
+        let lampungTengahExpansionLayer = null;
         let activeLayers = [];
         let activeLevel = 'kabupaten';
         let selectedDistrict = null;
@@ -458,6 +468,11 @@
             if (!lampungTimurRejuvenationLayer) return;
             if (lampungTimurRejuvenationSitesToggle.checked) lampungTimurRejuvenationLayer.addTo(map).bringToFront();
             else map.removeLayer(lampungTimurRejuvenationLayer);
+        };
+        const updateLampungTengahExpansionVisibility = () => {
+            if (!lampungTengahExpansionLayer) return;
+            if (lampungTengahExpansionSitesToggle.checked) lampungTengahExpansionLayer.addTo(map).bringToFront();
+            else map.removeLayer(lampungTengahExpansionLayer);
         };
         const renderBreadcrumbs = () => {
             breadcrumbs.replaceChildren();
@@ -645,6 +660,7 @@
         mesujiExpansionSitesToggle.addEventListener('change', updateMesujiExpansionVisibility);
         tubabaExpansionSitesToggle.addEventListener('change', updateTubabaExpansionVisibility);
         lampungTimurRejuvenationSitesToggle.addEventListener('change', updateLampungTimurRejuvenationVisibility);
+        lampungTengahExpansionSitesToggle.addEventListener('change', updateLampungTengahExpansionVisibility);
         resultCount.textContent = 'Memuat batas kabupaten/kota...';
         loadCocoaGeoJSON('Way Kanan', 'perluasan')
             .then((geojson) => {
@@ -762,6 +778,22 @@
                 console.error('Gagal memuat titik peremajaan kakao Lampung Timur:', error);
                 lampungTimurRejuvenationSiteStatus.textContent = `Titik peremajaan gagal dimuat: ${error.message}`;
                 lampungTimurRejuvenationSitesToggle.disabled = true;
+            });
+        loadCocoaGeoJSON('Lampung Tengah', 'perluasan')
+            .then((geojson) => {
+                const totalArea = geojson.features.reduce(
+                    (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),
+                    0
+                );
+                const reviewCount = geojson.features.filter((feature) => feature.properties?.perlu_verifikasi).length;
+                lampungTengahExpansionLayer = createCocoaLayer(geojson, '#c4872b');
+                lampungTengahExpansionSiteStatus.textContent = `${geojson.features.length.toLocaleString('id-ID')} lokasi · ${totalArea.toLocaleString('id-ID')} ha${reviewCount ? ` · ${reviewCount} titik perlu verifikasi` : ''}`;
+                updateLampungTengahExpansionVisibility();
+            })
+            .catch((error) => {
+                console.error('Gagal memuat titik perluasan kakao Lampung Tengah:', error);
+                lampungTengahExpansionSiteStatus.textContent = `Titik perluasan gagal dimuat: ${error.message}`;
+                lampungTengahExpansionSitesToggle.disabled = true;
             });
         loadGeoJSON('kabupaten.geojson.gz')
             .then((geojson) => {
