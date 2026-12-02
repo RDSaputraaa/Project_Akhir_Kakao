@@ -42,6 +42,8 @@ Peta juga menampilkan 18 titik usulan lokasi perluasan kakao di Kabupaten Way Ka
 
 Layer kedua menampilkan 48 lokasi peremajaan kakao di Kabupaten Lampung Selatan dari tabel Tahun Anggaran 2026, dengan total luas 500 ha. Klik titik untuk melihat kelompok, kecamatan, desa, luas lahan, dan koordinat. Dua kelompok dengan koordinat yang sama ditampilkan bersama dalam satu popup. Data lokasi disimpan di `public/data/lokasi-peremajaan-kakao-lampung-selatan.geojson`; NIK dan nomor telepon tidak dimasukkan. Tujuh titik yang koordinatnya ambigu atau tidak cocok dengan batas administrasi pada peta ditandai untuk diverifikasi. Pengguna mengklarifikasi bahwa komoditas pada tabel adalah kakao.
 
+Kabupaten Lampung Barat memiliki dua layer terpisah dari dokumen Tahun Anggaran 2026: 19 lokasi peremajaan dengan total 500 ha dan 25 lokasi perluasan dengan total 1.400 ha. Layer peremajaan disimpan di `public/data/lokasi-peremajaan-kakao-lampung-barat.geojson`, sedangkan perluasan disimpan di `public/data/lokasi-perluasan-kakao-lampung-barat.geojson`. NIK dan nomor telepon tidak disertakan. Koordinat yang memiliki format ambigu ditandai untuk diverifikasi; satu lokasi peremajaan dengan bujur 140.25936 E tidak ditampilkan sebagai titik sampai koordinat sumber dikonfirmasi. Beberapa titik lain memakai normalisasi yang dicatat pada popup dan tetap perlu diverifikasi.
+
 Sebanyak 15 desa/kelurahan tanpa kode kecamatan pada shapefile tidak dimasukkan ke tampilan bertingkat karena hubungan induknya tidak dapat dipastikan.
 
 ## Deploy ke Render dengan Neon

@@ -87,6 +87,8 @@
         .site-status { margin: 8px 0 0; color: #718078; font-size: 10px; line-height: 1.5; }
         .site-marker-legend { width: 12px; height: 12px; flex: 0 0 auto; border: 2px solid #fff; border-radius: 50%; background: #8a4b2f; box-shadow: 0 0 0 1px #8a4b2f; }
         .site-marker-legend-south { background: #2f6d8a; box-shadow: 0 0 0 1px #2f6d8a; }
+        .site-marker-legend-west-rejuvenation { background: #6a8f3c; box-shadow: 0 0 0 1px #6a8f3c; }
+        .site-marker-legend-west-expansion { background: #9a5c9e; box-shadow: 0 0 0 1px #9a5c9e; }
         .site-legend { margin-top: 12px; }
         .source-note { margin: 16px 0 0; color: #869189; font-size: 10px; line-height: 1.6; }
         .map-card { position: relative; min-height: 570px; }
@@ -153,7 +155,7 @@
         <section class="intro">
             <p class="eyebrow">Sistem Informasi Geografis</p>
             <h1>Peta Administrasi Lampung</h1>
-            <p class="subtitle">Peta lokasi kakao di Way Kanan dan lokasi peremajaan kakao di Lampung Selatan, beserta batas administrasinya.</p>
+            <p class="subtitle">Peta lokasi kakao di Way Kanan, Lampung Selatan, dan Lampung Barat beserta batas administrasinya.</p>
         </section>
 
         <section class="workspace" aria-label="Peta administrasi kecamatan">
@@ -188,6 +190,18 @@
                 </label>
                 <p class="site-status" id="rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</p>
                 <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-south"></span><span>Lokasi kelompok tani</span></div>
+                <label class="site-toggle" for="west-rejuvenation-sites-toggle">
+                    <input id="west-rejuvenation-sites-toggle" type="checkbox" checked>
+                    <span class="site-toggle-copy"><strong>Kakao · Lampung Barat</strong><small>Program peremajaan Tahun Anggaran 2026</small></span>
+                </label>
+                <p class="site-status" id="west-rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</p>
+                <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-west-rejuvenation"></span><span>Lokasi kelompok tani</span></div>
+                <label class="site-toggle" for="west-expansion-sites-toggle">
+                    <input id="west-expansion-sites-toggle" type="checkbox" checked>
+                    <span class="site-toggle-copy"><strong>Kakao · Lampung Barat</strong><small>Program perluasan Tahun Anggaran 2026</small></span>
+                </label>
+                <p class="site-status" id="west-expansion-site-status" aria-live="polite">Memuat titik lokasi...</p>
+                <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-west-expansion"></span><span>Lokasi kelompok tani</span></div>
                 <p class="source-note">Data batas wilayah berasal dari shapefile kabupaten, kecamatan, dan desa. Peta dasar dari OpenStreetMap.</p>
             </aside>
 
@@ -218,6 +232,10 @@
         const siteStatus = document.getElementById('site-status');
         const rejuvenationSitesToggle = document.getElementById('rejuvenation-sites-toggle');
         const rejuvenationSiteStatus = document.getElementById('rejuvenation-site-status');
+        const westRejuvenationSitesToggle = document.getElementById('west-rejuvenation-sites-toggle');
+        const westRejuvenationSiteStatus = document.getElementById('west-rejuvenation-site-status');
+        const westExpansionSitesToggle = document.getElementById('west-expansion-sites-toggle');
+        const westExpansionSiteStatus = document.getElementById('west-expansion-site-status');
         const dataBase = @json(asset('data'));
         const districtColors = new Map();
         const districtCache = new Map();
@@ -226,6 +244,8 @@
         let activeLayer = null;
         let cocoaLayer = null;
         let rejuvenationLayer = null;
+        let westRejuvenationLayer = null;
+        let westExpansionLayer = null;
         let activeLayers = [];
         let activeLevel = 'kabupaten';
         let selectedDistrict = null;
@@ -323,7 +343,7 @@
         };
         const createCocoaLayer = (geojson, color) => {
             const locations = new Map();
-            for (const feature of geojson.features) {
+            for (const feature of geojson.features.filter((item) => item.geometry?.type === 'Point' && item.geometry.coordinates?.length === 2)) {
                 const key = feature.geometry.coordinates.join(',');
                 const records = locations.get(key) || [];
                 records.push(feature);
@@ -351,6 +371,16 @@
             if (!rejuvenationLayer) return;
             if (rejuvenationSitesToggle.checked) rejuvenationLayer.addTo(map).bringToFront();
             else map.removeLayer(rejuvenationLayer);
+        };
+        const updateWestRejuvenationVisibility = () => {
+            if (!westRejuvenationLayer) return;
+            if (westRejuvenationSitesToggle.checked) westRejuvenationLayer.addTo(map).bringToFront();
+            else map.removeLayer(westRejuvenationLayer);
+        };
+        const updateWestExpansionVisibility = () => {
+            if (!westExpansionLayer) return;
+            if (westExpansionSitesToggle.checked) westExpansionLayer.addTo(map).bringToFront();
+            else map.removeLayer(westExpansionLayer);
         };
         const renderBreadcrumbs = () => {
             breadcrumbs.replaceChildren();
@@ -461,6 +491,8 @@
             activeLayer = layerGroup.addTo(map);
             if (cocoaLayer && cocoaSitesToggle.checked) cocoaLayer.bringToFront();
             if (rejuvenationLayer && rejuvenationSitesToggle.checked) rejuvenationLayer.bringToFront();
+            if (westRejuvenationLayer && westRejuvenationSitesToggle.checked) westRejuvenationLayer.bringToFront();
+            if (westExpansionLayer && westExpansionSitesToggle.checked) westExpansionLayer.bringToFront();
             activeLayer.eachLayer((layer) => activeLayers.push(layer));
             const bounds = activeLayer.getBounds();
             if (bounds.isValid()) {
@@ -528,6 +560,8 @@
         searchInput.addEventListener('input', updateVisibleFeatures);
         cocoaSitesToggle.addEventListener('change', updateCocoaVisibility);
         rejuvenationSitesToggle.addEventListener('change', updateRejuvenationVisibility);
+        westRejuvenationSitesToggle.addEventListener('change', updateWestRejuvenationVisibility);
+        westExpansionSitesToggle.addEventListener('change', updateWestExpansionVisibility);
         resultCount.textContent = 'Memuat batas kabupaten/kota...';
         loadGeoJSON('lokasi-kakao.geojson')
             .then((geojson) => {
@@ -559,6 +593,40 @@
                 console.error('Gagal memuat titik peremajaan kakao:', error);
                 rejuvenationSiteStatus.textContent = `Titik peremajaan gagal dimuat: ${error.message}`;
                 rejuvenationSitesToggle.disabled = true;
+            });
+        loadGeoJSON('lokasi-peremajaan-kakao-lampung-barat.geojson')
+            .then((geojson) => {
+                const totalArea = geojson.features.reduce(
+                    (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),
+                    0
+                );
+                const mappedCount = geojson.features.filter((feature) => feature.geometry?.type === 'Point').length;
+                const reviewCount = geojson.features.filter((feature) => feature.properties?.perlu_verifikasi).length;
+                const unlocatedCount = geojson.features.length - mappedCount;
+                westRejuvenationLayer = createCocoaLayer(geojson, '#6a8f3c');
+                westRejuvenationSiteStatus.textContent = `${geojson.features.length.toLocaleString('id-ID')} lokasi · ${totalArea.toLocaleString('id-ID')} ha${unlocatedCount ? ` · ${mappedCount} titik dipetakan, ${unlocatedCount} tanpa koordinat valid` : ''}${reviewCount ? ` · ${reviewCount} titik perlu verifikasi` : ''}`;
+                updateWestRejuvenationVisibility();
+            })
+            .catch((error) => {
+                console.error('Gagal memuat titik peremajaan kakao Lampung Barat:', error);
+                westRejuvenationSiteStatus.textContent = `Titik peremajaan gagal dimuat: ${error.message}`;
+                westRejuvenationSitesToggle.disabled = true;
+            });
+        loadGeoJSON('lokasi-perluasan-kakao-lampung-barat.geojson')
+            .then((geojson) => {
+                const totalArea = geojson.features.reduce(
+                    (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),
+                    0
+                );
+                const reviewCount = geojson.features.filter((feature) => feature.properties?.perlu_verifikasi).length;
+                westExpansionLayer = createCocoaLayer(geojson, '#9a5c9e');
+                westExpansionSiteStatus.textContent = `${geojson.features.length.toLocaleString('id-ID')} lokasi · ${totalArea.toLocaleString('id-ID')} ha${reviewCount ? ` · ${reviewCount} titik perlu verifikasi` : ''}`;
+                updateWestExpansionVisibility();
+            })
+            .catch((error) => {
+                console.error('Gagal memuat titik perluasan kakao Lampung Barat:', error);
+                westExpansionSiteStatus.textContent = `Titik perluasan gagal dimuat: ${error.message}`;
+                westExpansionSitesToggle.disabled = true;
             });
         loadGeoJSON('kabupaten.geojson.gz')
             .then((geojson) => {

@@ -93,4 +93,77 @@ class KecamatanDatabaseTest extends TestCase
         $this->assertCount(47, array_unique($coordinates));
         $this->assertSame(7, $verificationCount);
     }
+
+    public function test_lampung_barat_cocoa_rejuvenation_locations_preserve_unmappable_source_record(): void
+    {
+        $path = public_path('data/lokasi-peremajaan-kakao-lampung-barat.geojson');
+        $this->assertFileExists($path);
+
+        $geojson = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertSame('FeatureCollection', $geojson['type']);
+        $this->assertCount(19, $geojson['features']);
+
+        $totalArea = 0;
+        $mappedCount = 0;
+        $verificationCount = 0;
+        foreach ($geojson['features'] as $feature) {
+            $properties = $feature['properties'];
+            $this->assertArrayNotHasKey('nik', $properties);
+            $this->assertArrayNotHasKey('no_hp', $properties);
+            $totalArea += $properties['luas_lahan_ha'];
+            $verificationCount += (int) ($properties['perlu_verifikasi'] ?? false);
+
+            if ($feature['geometry'] === null) {
+                $this->assertTrue($properties['perlu_verifikasi']);
+                $this->assertNull($properties['latitude']);
+                $this->assertNull($properties['longitude']);
+                continue;
+            }
+
+            $this->assertSame('Point', $feature['geometry']['type']);
+            [$longitude, $latitude] = $feature['geometry']['coordinates'];
+            $this->assertGreaterThan(-6, $latitude);
+            $this->assertLessThan(-4, $latitude);
+            $this->assertGreaterThan(103, $longitude);
+            $this->assertLessThan(105, $longitude);
+            $this->assertSame($latitude, $properties['latitude']);
+            $this->assertSame($longitude, $properties['longitude']);
+            $mappedCount++;
+        }
+
+        $this->assertEqualsWithDelta(500, $totalArea, 0.001);
+        $this->assertSame(18, $mappedCount);
+        $this->assertSame(3, $verificationCount);
+    }
+
+    public function test_lampung_barat_cocoa_expansion_locations_have_expected_count_area_and_safe_fields(): void
+    {
+        $path = public_path('data/lokasi-perluasan-kakao-lampung-barat.geojson');
+        $this->assertFileExists($path);
+
+        $geojson = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertSame('FeatureCollection', $geojson['type']);
+        $this->assertCount(25, $geojson['features']);
+
+        $totalArea = 0;
+        $verificationCount = 0;
+        foreach ($geojson['features'] as $feature) {
+            $properties = $feature['properties'];
+            $this->assertSame('Point', $feature['geometry']['type']);
+            [$longitude, $latitude] = $feature['geometry']['coordinates'];
+            $this->assertGreaterThan(-6, $latitude);
+            $this->assertLessThan(-4, $latitude);
+            $this->assertGreaterThan(103, $longitude);
+            $this->assertLessThan(105, $longitude);
+            $this->assertSame($latitude, $properties['latitude']);
+            $this->assertSame($longitude, $properties['longitude']);
+            $this->assertArrayNotHasKey('nik', $properties);
+            $this->assertArrayNotHasKey('no_hp', $properties);
+            $totalArea += $properties['luas_lahan_ha'];
+            $verificationCount += (int) ($properties['perlu_verifikasi'] ?? false);
+        }
+
+        $this->assertEqualsWithDelta(1400, $totalArea, 0.001);
+        $this->assertSame(4, $verificationCount);
+    }
 }
