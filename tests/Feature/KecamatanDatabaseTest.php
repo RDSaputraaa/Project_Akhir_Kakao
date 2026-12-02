@@ -34,4 +34,29 @@ class KecamatanDatabaseTest extends TestCase
             'produksi_ton' => 45.75,
         ]);
     }
+
+    public function test_cocoa_cpcl_locations_have_valid_southern_coordinates_and_area_total(): void
+    {
+        $path = public_path('data/lokasi-kakao.geojson');
+        $this->assertFileExists($path);
+
+        $geojson = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertSame('FeatureCollection', $geojson['type']);
+        $this->assertCount(18, $geojson['features']);
+
+        $totalArea = 0;
+        foreach ($geojson['features'] as $feature) {
+            $this->assertSame('Point', $feature['geometry']['type']);
+            [$longitude, $latitude] = $feature['geometry']['coordinates'];
+            $this->assertGreaterThan(-5, $latitude);
+            $this->assertLessThan(-4, $latitude);
+            $this->assertGreaterThan(104, $longitude);
+            $this->assertLessThan(105, $longitude);
+            $this->assertSame($latitude, $feature['properties']['latitude']);
+            $this->assertSame($longitude, $feature['properties']['longitude']);
+            $totalArea += $feature['properties']['luas_lahan_ha'];
+        }
+
+        $this->assertEqualsWithDelta(250, $totalArea, 0.001);
+    }
 }

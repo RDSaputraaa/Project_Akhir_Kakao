@@ -38,6 +38,8 @@ $kecamatan->produksiKakao()->create([
 
 Di halaman utama, klik poligon kabupaten/kota untuk melihat kecamatannya. Klik poligon kecamatan untuk melihat desa/kelurahan; breadcrumb di panel dapat digunakan untuk kembali ke tingkat sebelumnya. Layer peta dimuat saat dibutuhkan dari GeoJSON terkompresi di `public/data`.
 
+Peta juga menampilkan 18 titik usulan lokasi perluasan kakao di Kabupaten Way Kanan dari dokumen CPCL Tahun Anggaran 2026. Klik titik untuk melihat nama kelompok, desa, kecamatan, luas lahan, jumlah benih, varietas, dan koordinat. Koordinat DMS dinormalisasi ke derajat desimal; untuk dua entri tanpa tanda lintang selatan, lintang selatan disimpulkan dari lokasi Way Kanan. Data titik disimpan di `public/data/lokasi-kakao.geojson` dan tidak memuat NIK atau nomor telepon.
+
 Sebanyak 15 desa/kelurahan tanpa kode kecamatan pada shapefile tidak dimasukkan ke tampilan bertingkat karena hubungan induknya tidak dapat dipastikan.
 
 ## Deploy ke Render dengan Neon

@@ -79,6 +79,14 @@
         .divider { height: 1px; margin: 19px 0; background: #edf0eb; }
         .legend { display: flex; align-items: center; gap: 9px; color: #647168; font-size: 11px; line-height: 1.5; }
         .legend-swatch { width: 17px; height: 17px; flex: 0 0 auto; border: 2px solid #fff; border-radius: 5px; background: linear-gradient(135deg, #e87968, #e7c55a 35%, #62b58a 68%, #768add); box-shadow: 0 0 0 1px #b8c5ba; }
+        .site-toggle { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 11px; border: 1px solid #e8ece5; border-radius: 11px; cursor: pointer; }
+        .site-toggle input { width: 16px; height: 16px; margin: 0; accent-color: #8a4b2f; }
+        .site-toggle-copy strong, .site-toggle-copy small { display: block; }
+        .site-toggle-copy strong { color: #344a3c; font-size: 11px; }
+        .site-toggle-copy small { margin-top: 3px; color: #7a877f; font-size: 10px; }
+        .site-status { margin: 8px 0 0; color: #718078; font-size: 10px; line-height: 1.5; }
+        .site-marker-legend { width: 12px; height: 12px; flex: 0 0 auto; border: 2px solid #fff; border-radius: 50%; background: #8a4b2f; box-shadow: 0 0 0 1px #8a4b2f; }
+        .site-legend { margin-top: 12px; }
         .source-note { margin: 16px 0 0; color: #869189; font-size: 10px; line-height: 1.6; }
         .map-card { position: relative; min-height: 570px; }
         #map { position: absolute; inset: 0; min-height: 570px; background: #edf2eb; }
@@ -137,14 +145,14 @@
             </span>
             SIG LAMPUNG
         </div>
-        <span class="topbar-note">Peta batas wilayah administrasi</span>
+        <span class="topbar-note">Batas wilayah dan lokasi kakao</span>
     </header>
 
     <main>
         <section class="intro">
             <p class="eyebrow">Sistem Informasi Geografis</p>
             <h1>Peta Administrasi Lampung</h1>
-            <p class="subtitle">Klik kabupaten/kota untuk melihat kecamatan, lalu klik kecamatan untuk melihat desa.</p>
+            <p class="subtitle">Peta 18 lokasi usulan perluasan kakao di Way Kanan, beserta batas administrasi kecamatan dan desa.</p>
         </section>
 
         <section class="workspace" aria-label="Peta administrasi kecamatan">
@@ -167,6 +175,12 @@
 
                 <div class="divider"></div>
                 <div class="legend"><span class="legend-swatch"></span><span>Warna mengikuti kabupaten/kota yang dipilih</span></div>
+                <label class="site-toggle" for="cocoa-sites-toggle">
+                    <input id="cocoa-sites-toggle" type="checkbox" checked>
+                    <span class="site-toggle-copy"><strong>Titik lokasi kakao</strong><small>Usulan CPCL Tahun Anggaran 2026</small></span>
+                </label>
+                <p class="site-status" id="site-status" aria-live="polite">Memuat titik lokasi...</p>
+                <div class="legend site-legend"><span class="site-marker-legend"></span><span>Lokasi kelompok tani</span></div>
                 <p class="source-note">Data batas wilayah berasal dari shapefile kabupaten, kecamatan, dan desa. Peta dasar dari OpenStreetMap.</p>
             </aside>
 
@@ -193,12 +207,15 @@
         const searchLabel = document.getElementById('search-label');
         const resultCount = document.getElementById('result-count');
         const breadcrumbs = document.getElementById('breadcrumbs');
+        const cocoaSitesToggle = document.getElementById('cocoa-sites-toggle');
+        const siteStatus = document.getElementById('site-status');
         const dataBase = @json(asset('data'));
         const districtColors = new Map();
         const districtCache = new Map();
         const villageCache = new Map();
         let districtData = null;
         let activeLayer = null;
+        let cocoaLayer = null;
         let activeLayers = [];
         let activeLevel = 'kabupaten';
         let selectedDistrict = null;
@@ -218,16 +235,17 @@
         const loadGeoJSON = async (path) => {
             const response = await fetch(`${dataBase}/${path}`);
             if (!response.ok) {
-                throw new Error(`Data batas ${path} tidak dapat dimuat (HTTP ${response.status}).`);
+                throw new Error(`Data peta ${path} tidak dapat dimuat (HTTP ${response.status}).`);
             }
-            if (!('DecompressionStream' in window)) {
+            if (path.endsWith('.gz') && !('DecompressionStream' in window)) {
                 throw new Error('Browser ini belum mendukung pembacaan data peta terkompresi.');
             }
 
-            const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
-            const geojson = await new Response(stream).json();
+            const geojson = path.endsWith('.gz')
+                ? await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json()
+                : await response.json();
             if (geojson.type !== 'FeatureCollection' || !Array.isArray(geojson.features) || geojson.features.length === 0) {
-                throw new Error(`Data batas ${path} kosong atau tidak valid.`);
+                throw new Error(`Data peta ${path} kosong atau tidak valid.`);
             }
 
             return geojson;
@@ -255,6 +273,42 @@
                 content.appendChild(row);
             }
             return content;
+        };
+        const createCocoaPopup = (properties) => {
+            const content = document.createElement('div');
+            const title = document.createElement('p');
+            title.className = 'popup-title';
+            title.textContent = properties.nama_poktan || 'Kelompok tani';
+            content.appendChild(title);
+
+            const rows = [
+                ['Kecamatan', properties.kecamatan],
+                ['Desa', properties.desa],
+                ['Luas lahan', `${Number(properties.luas_lahan_ha).toLocaleString('id-ID')} ha`],
+                ['Jumlah benih', `${Number(properties.jumlah_benih_batang).toLocaleString('id-ID')} batang`],
+                ['Varietas', properties.varietas_benih],
+                ['Koordinat', `${properties.latitude}, ${properties.longitude}`],
+                ['Catatan koordinat', properties.catatan_koordinat]
+            ];
+            for (const [label, value] of rows) {
+                if (!value) continue;
+                const row = document.createElement('p');
+                row.className = 'popup-row';
+                const heading = document.createElement('strong');
+                heading.textContent = `${label}: `;
+                row.append(heading, document.createTextNode(value));
+                content.appendChild(row);
+            }
+            return content;
+        };
+        const updateCocoaVisibility = () => {
+            if (!cocoaLayer) return;
+            if (cocoaSitesToggle.checked) {
+                cocoaLayer.addTo(map);
+                cocoaLayer.bringToFront();
+            } else {
+                map.removeLayer(cocoaLayer);
+            }
         };
         const renderBreadcrumbs = () => {
             breadcrumbs.replaceChildren();
@@ -363,6 +417,7 @@
                 map.removeLayer(activeLayer);
             }
             activeLayer = layerGroup.addTo(map);
+            if (cocoaLayer && cocoaSitesToggle.checked) cocoaLayer.bringToFront();
             activeLayer.eachLayer((layer) => activeLayers.push(layer));
             const bounds = activeLayer.getBounds();
             if (bounds.isValid()) {
@@ -428,7 +483,34 @@
         };
 
         searchInput.addEventListener('input', updateVisibleFeatures);
+        cocoaSitesToggle.addEventListener('change', updateCocoaVisibility);
         resultCount.textContent = 'Memuat batas kabupaten/kota...';
+        loadGeoJSON('lokasi-kakao.geojson')
+            .then((geojson) => {
+                const totalArea = geojson.features.reduce(
+                    (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),
+                    0
+                );
+                cocoaLayer = L.geoJSON(geojson, {
+                    pointToLayer: (_feature, latlng) => L.circleMarker(latlng, {
+                        radius: 7,
+                        color: '#fff',
+                        weight: 2,
+                        fillColor: '#8a4b2f',
+                        fillOpacity: 0.96
+                    }),
+                    onEachFeature: (feature, layer) => {
+                        layer.bindPopup(() => createCocoaPopup(feature.properties || {}));
+                    }
+                });
+                siteStatus.textContent = `${geojson.features.length.toLocaleString('id-ID')} lokasi · ${totalArea.toLocaleString('id-ID')} ha`;
+                updateCocoaVisibility();
+            })
+            .catch((error) => {
+                console.error('Gagal memuat titik lokasi kakao:', error);
+                siteStatus.textContent = `Titik kakao gagal dimuat: ${error.message}`;
+                cocoaSitesToggle.disabled = true;
+            });
         loadGeoJSON('kabupaten.geojson.gz')
             .then((geojson) => {
                 districtData = geojson;

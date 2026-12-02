@@ -1,0 +1,279 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 1,
+        "nama_poktan": "Poktan MELATI",
+        "kecamatan": "Umpu Semenguk",
+        "desa": "Baratyudha",
+        "luas_lahan_ha": 5.12,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 5120,
+        "latitude": -4.6044,
+        "longitude": 104.56516
+      },
+      "geometry": { "type": "Point", "coordinates": [104.56516, -4.6044] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 2,
+        "nama_poktan": "Poktan TANI MAJU",
+        "kecamatan": "Umpu Semenguk",
+        "desa": "Bratayudha",
+        "luas_lahan_ha": 6.79,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 6790,
+        "latitude": -4.6205555556,
+        "longitude": 104.5577777778,
+        "catatan_koordinat": "Dinormalisasi dari derajat-menit-detik pada dokumen."
+      },
+      "geometry": { "type": "Point", "coordinates": [104.5577777778, -4.6205555556] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 3,
+        "nama_poktan": "Poktan MAJU TANI",
+        "kecamatan": "Umpu Semenguk",
+        "desa": "Panca Negeri",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 10000,
+        "latitude": -4.6108333333,
+        "longitude": 104.4105555556,
+        "catatan_koordinat": "Dinormalisasi dari derajat-menit-detik pada dokumen."
+      },
+      "geometry": { "type": "Point", "coordinates": [104.4105555556, -4.6108333333] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 4,
+        "nama_poktan": "Poktan HARAPAN JAYA",
+        "kecamatan": "Umpu Semenguk",
+        "desa": "Sriwijaya",
+        "luas_lahan_ha": 11.03,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 11030,
+        "latitude": -4.625224,
+        "longitude": 104.546615
+      },
+      "geometry": { "type": "Point", "coordinates": [104.546615, -4.625224] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 5,
+        "nama_poktan": "Gapoktan MAJU BERSAMA",
+        "kecamatan": "Blambangan Umpu",
+        "desa": "Bumi Baru",
+        "luas_lahan_ha": 16,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 16000,
+        "latitude": -4.461635,
+        "longitude": 104.428085,
+        "catatan_koordinat": "Lintang selatan disimpulkan dari lokasi Way Kanan; tanda minus tidak tercetak pada dokumen."
+      },
+      "geometry": { "type": "Point", "coordinates": [104.428085, -4.461635] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 6,
+        "nama_poktan": "Poktan SUMBER BARU",
+        "kecamatan": "Blambangan Umpu",
+        "desa": "Umpu Bhakti",
+        "luas_lahan_ha": 11.08,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 11080,
+        "latitude": -4.5164166,
+        "longitude": 104.4960642
+      },
+      "geometry": { "type": "Point", "coordinates": [104.4960642, -4.5164166] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 7,
+        "nama_poktan": "Gapoktan BINA SEJAHTERA",
+        "kecamatan": "Way Tuba",
+        "desa": "Suma Mukti",
+        "luas_lahan_ha": 9,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 9000,
+        "latitude": -4.41687,
+        "longitude": 104.392332
+      },
+      "geometry": { "type": "Point", "coordinates": [104.392332, -4.41687] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 8,
+        "nama_poktan": "Poktan TUNAS INTI",
+        "kecamatan": "Way Tuba",
+        "desa": "Bukit Gemuruh",
+        "luas_lahan_ha": 16.5,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 16500,
+        "latitude": -4.4441246,
+        "longitude": 104.34258599
+      },
+      "geometry": { "type": "Point", "coordinates": [104.34258599, -4.4441246] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 9,
+        "nama_poktan": "Poktan CURUP BALAM RED",
+        "kecamatan": "Kasui",
+        "desa": "Kota Way",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 5000,
+        "latitude": -4.673576,
+        "longitude": 104.410292
+      },
+      "geometry": { "type": "Point", "coordinates": [104.410292, -4.673576] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 10,
+        "nama_poktan": "Poktan RUKUN JAYA",
+        "kecamatan": "Kasui",
+        "desa": "Kota Way",
+        "luas_lahan_ha": 6,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 6000,
+        "latitude": -4.654453,
+        "longitude": 104.40295
+      },
+      "geometry": { "type": "Point", "coordinates": [104.40295, -4.654453] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 11,
+        "nama_poktan": "Poktan KARYA MANUNGGAL",
+        "kecamatan": "Kasui",
+        "desa": "Kota Way",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 10000,
+        "latitude": -4.67327,
+        "longitude": 104.409928
+      },
+      "geometry": { "type": "Point", "coordinates": [104.409928, -4.67327] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 12,
+        "nama_poktan": "Poktan MAMKUR 1",
+        "kecamatan": "Kasui",
+        "desa": "Kota Way",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 10000,
+        "latitude": -4.669144,
+        "longitude": 104.410538
+      },
+      "geometry": { "type": "Point", "coordinates": [104.410538, -4.669144] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 13,
+        "nama_poktan": "Poktan TANI MAKMUR",
+        "kecamatan": "Kasui",
+        "desa": "Kota Way",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 15000,
+        "latitude": -4.651251,
+        "longitude": 104.406576
+      },
+      "geometry": { "type": "Point", "coordinates": [104.406576, -4.651251] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 14,
+        "nama_poktan": "Poktan TARUNA TANI BAROKAH",
+        "kecamatan": "Kasui",
+        "desa": "Jukuh Kemuning",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 10000,
+        "latitude": -4.667156,
+        "longitude": 104.440545
+      },
+      "geometry": { "type": "Point", "coordinates": [104.440545, -4.667156] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 15,
+        "nama_poktan": "Poktan SUMBER URIP",
+        "kecamatan": "Kasui",
+        "desa": "Kasui Pasar",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 10000,
+        "latitude": -4.711856,
+        "longitude": 104.450792,
+        "catatan_koordinat": "Lintang selatan disimpulkan dari lokasi Way Kanan; tanda minus tidak tercetak pada dokumen."
+      },
+      "geometry": { "type": "Point", "coordinates": [104.450792, -4.711856] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 16,
+        "nama_poktan": "Poktan SIDO MUNCUL 2",
+        "kecamatan": "Kasui",
+        "desa": "Jaya Tinggi",
+        "luas_lahan_ha": 8.48,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 8480,
+        "latitude": -4.69235,
+        "longitude": 104.43857
+      },
+      "geometry": { "type": "Point", "coordinates": [104.43857, -4.69235] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 17,
+        "nama_poktan": "Poktan TANI MUDA BERDAYA",
+        "kecamatan": "Negara Batin",
+        "desa": "Negara Batin",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 10000,
+        "latitude": -4.37502248,
+        "longitude": 104.81694907
+      },
+      "geometry": { "type": "Point", "coordinates": [104.81694907, -4.37502248] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nomor": 18,
+        "nama_poktan": "Gapoktan SUKA MULYA JAYA",
+        "kecamatan": "Pakuan Ratu",
+        "desa": "Suka Bumi",
+        "luas_lahan_ha": 80,
+        "varietas_benih": "Mcc 02",
+        "jumlah_benih_batang": 80000,
+        "latitude": -4.4706,
+        "longitude": 104.697
+      },
+      "geometry": { "type": "Point", "coordinates": [104.697, -4.4706] }
+    }
+  ]
+}
