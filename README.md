@@ -7,6 +7,62 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+# WebGIS Dinamis Sebaran & Pemantauan Kakao Provinsi Lampung
+
+Aplikasi Sistem Informasi Geografis (WebGIS) berbasis **Laravel + Leaflet + PostgreSQL/MySQL** untuk memetakan sebaran kelompok tani penerima program peremajaan dan perluasan kakao di Provinsi Lampung, lengkap dengan pemantauan indeks vegetasi (**NDVI**) dan curah hujan (**CHIRPS**) runtun waktu 10 periode (`2026-01` s.d. `2026-10`).
+
+- **Link Hosting:** *(isi dengan URL Render setelah deploy)*
+- **Repository GitHub:** https://github.com/RDSaputraaa/Project_Akhir_Kakao
+
+## Fitur Utama
+
+1. **5 Peta Tematik (P1–P5) dengan Simbologi Sesuai Sifat Data & Legenda Dinamis:**
+   - **P1 · Sebaran Program Kakao (Nominal/Kategori):** Membedakan titik lokasi program peremajaan & perluasan per kabupaten.
+   - **P2 · Indeks Vegetasi NDVI (Choropleth/Rasio):** Gradasi hijau berdasarkan nilai NDVI Sentinel-2 per wilayah sesuai periode terpilih.
+   - **P3 · Curah Hujan CHIRPS (Choropleth/Rasio):** Gradasi biru berdasarkan curah hujan bulanan (mm) per wilayah sesuai periode terpilih.
+   - **P4 · Luas Lahan Bantuan (Simbol Proporsional):** Ukuran titik menyesuaikan luas lahan bantuan (`ha`).
+   - **P5 · Kepadatan & Status Verifikasi (Analisis Spasial):** Choropleth total luas bantuan per wilayah serta status verifikasi koordinat lapangan.
+2. **Data Dinamis & Runtun Waktu (`2026-01` s.d. `2026-10`):**
+   - Admin dapat menambah, mengubah, dan menghapus **lokasi kakao** (`/admin/locations`) maupun **data runtun waktu NDVI & CHIRPS** (`/admin/climate-indices`).
+   - Penambahan periode baru (misalnya `2026-11`) melalui halaman admin langsung memperbarui pilihan periode dan tampilan peta P2/P3.
+3. **Analisis Spasial:**
+   - **Point-in-Polygon:** Menghitung jumlah titik kakao dan total luas lahan (`ha`) di dalam batas kabupaten, kecamatan, atau desa yang diklik.
+   - **Analisis Radius / Buffer:** Menggambar lingkaran radius (`5 km`, `10 km`, `25 km`, `50 km`) dari titik klik untuk menghitung jumlah poktan, luas lahan, dan jumlah benih di dalam radius.
+4. **Navigasi Wilayah Bertingkat:** Drill-down interaktif Provinsi → Kabupaten/Kota → Kecamatan → Desa/Kelurahan dengan pencarian dan breadcrumb.
+
+## Sumber Data
+
+1. **Batas Administrasi Indonesia (Kabupaten, Kecamatan, Desa):** [BIG / Inageoportal](https://tanahair.indonesia.go.id/)
+2. **Data Lokasi Program Kakao (CPCL Tahun Anggaran 2026):** Dinas Perkebunan / Kementerian Pertanian RI
+3. **Indeks Vegetasi (NDVI):** [Copernicus Sentinel-2 SR Harmonized](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED) via Google Earth Engine (`2026-01` s.d. `2026-10`)
+4. **Curah Hujan Bulanan:** [UCSB CHIRPS Daily](https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY) via Google Earth Engine (`2026-01` s.d. `2026-09`)
+5. **Data Digitasi Sendiri:** Poligon sampel area CPCL hasil digitasi di QGIS (`cpcl_poligon.gpkg`)
+6. **Peta Dasar:** [OpenStreetMap](https://www.openstreetmap.org/copyright)
+
+## Cara Instalasi Lokal
+
+1. Clone repository dan masuk ke folder proyek:
+   ```bash
+   git clone https://github.com/RDSaputraaa/Project_Akhir_Kakao.git
+   cd Project_Akhir_Kakao
+   composer install
+   ```
+2. Salin `.env.example` menjadi `.env`, atur koneksi database (`DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`), lalu jalankan:
+   ```bash
+   php artisan key:generate
+   php artisan migrate
+   php artisan db:seed
+   php artisan admin:create
+   php artisan serve
+   ```
+3. Skema SQL juga tersedia langsung di [`database/sql/sig_kakao_schema.sql`](database/sql/sig_kakao_schema.sql).
+
+## Screenshot
+
+> *(Tambahkan screenshot halaman utama peta P1–P5, analisis radius, dan halaman admin di sini sebelum pengumpulan final)*
+
+---
+
 ## Database SIG Kakao
 
 Database menggunakan koneksi yang diatur di `.env`. Setelah menyiapkan database, jalankan migrasi dan isi data awal:

@@ -64,6 +64,7 @@
         <div class="top-actions">
             @auth
                 <a href="{{ route('admin.locations.index') }}">Lokasi kakao</a>
+                <a href="{{ route('admin.climate.index') }}">Data runtun waktu</a>
                 <span>{{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
