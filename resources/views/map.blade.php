@@ -86,6 +86,7 @@
         .site-toggle-copy small { margin-top: 3px; color: #7a877f; font-size: 10px; }
         .site-status { margin: 8px 0 0; color: #718078; font-size: 10px; line-height: 1.5; }
         .site-marker-legend { width: 12px; height: 12px; flex: 0 0 auto; border: 2px solid #fff; border-radius: 50%; background: #8a4b2f; box-shadow: 0 0 0 1px #8a4b2f; }
+        .site-marker-legend-south { background: #2f6d8a; box-shadow: 0 0 0 1px #2f6d8a; }
         .site-legend { margin-top: 12px; }
         .source-note { margin: 16px 0 0; color: #869189; font-size: 10px; line-height: 1.6; }
         .map-card { position: relative; min-height: 570px; }
@@ -152,7 +153,7 @@
         <section class="intro">
             <p class="eyebrow">Sistem Informasi Geografis</p>
             <h1>Peta Administrasi Lampung</h1>
-            <p class="subtitle">Peta 18 lokasi usulan perluasan kakao di Way Kanan, beserta batas administrasi kecamatan dan desa.</p>
+            <p class="subtitle">Peta lokasi kakao di Way Kanan dan lokasi peremajaan kakao di Lampung Selatan, beserta batas administrasinya.</p>
         </section>
 
         <section class="workspace" aria-label="Peta administrasi kecamatan">
@@ -177,10 +178,16 @@
                 <div class="legend"><span class="legend-swatch"></span><span>Warna mengikuti kabupaten/kota yang dipilih</span></div>
                 <label class="site-toggle" for="cocoa-sites-toggle">
                     <input id="cocoa-sites-toggle" type="checkbox" checked>
-                    <span class="site-toggle-copy"><strong>Titik lokasi kakao</strong><small>Usulan CPCL Tahun Anggaran 2026</small></span>
+                    <span class="site-toggle-copy"><strong>Kakao · Way Kanan</strong><small>Usulan CPCL Tahun Anggaran 2026</small></span>
                 </label>
                 <p class="site-status" id="site-status" aria-live="polite">Memuat titik lokasi...</p>
                 <div class="legend site-legend"><span class="site-marker-legend"></span><span>Lokasi kelompok tani</span></div>
+                <label class="site-toggle" for="rejuvenation-sites-toggle">
+                    <input id="rejuvenation-sites-toggle" type="checkbox" checked>
+                    <span class="site-toggle-copy"><strong>Kakao · Lampung Selatan</strong><small>Program peremajaan Tahun Anggaran 2026</small></span>
+                </label>
+                <p class="site-status" id="rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</p>
+                <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-south"></span><span>Lokasi kelompok tani</span></div>
                 <p class="source-note">Data batas wilayah berasal dari shapefile kabupaten, kecamatan, dan desa. Peta dasar dari OpenStreetMap.</p>
             </aside>
 
@@ -209,6 +216,8 @@
         const breadcrumbs = document.getElementById('breadcrumbs');
         const cocoaSitesToggle = document.getElementById('cocoa-sites-toggle');
         const siteStatus = document.getElementById('site-status');
+        const rejuvenationSitesToggle = document.getElementById('rejuvenation-sites-toggle');
+        const rejuvenationSiteStatus = document.getElementById('rejuvenation-site-status');
         const dataBase = @json(asset('data'));
         const districtColors = new Map();
         const districtCache = new Map();
@@ -216,6 +225,7 @@
         let districtData = null;
         let activeLayer = null;
         let cocoaLayer = null;
+        let rejuvenationLayer = null;
         let activeLayers = [];
         let activeLevel = 'kabupaten';
         let selectedDistrict = null;
@@ -274,41 +284,73 @@
             }
             return content;
         };
-        const createCocoaPopup = (properties) => {
+        const createCocoaPopup = (records) => {
             const content = document.createElement('div');
-            const title = document.createElement('p');
-            title.className = 'popup-title';
-            title.textContent = properties.nama_poktan || 'Kelompok tani';
-            content.appendChild(title);
-
-            const rows = [
-                ['Kecamatan', properties.kecamatan],
-                ['Desa', properties.desa],
-                ['Luas lahan', `${Number(properties.luas_lahan_ha).toLocaleString('id-ID')} ha`],
-                ['Jumlah benih', `${Number(properties.jumlah_benih_batang).toLocaleString('id-ID')} batang`],
-                ['Varietas', properties.varietas_benih],
-                ['Koordinat', `${properties.latitude}, ${properties.longitude}`],
-                ['Catatan koordinat', properties.catatan_koordinat]
-            ];
-            for (const [label, value] of rows) {
-                if (!value) continue;
-                const row = document.createElement('p');
-                row.className = 'popup-row';
-                const heading = document.createElement('strong');
-                heading.textContent = `${label}: `;
-                row.append(heading, document.createTextNode(value));
-                content.appendChild(row);
+            if (records.length > 1) {
+                const heading = document.createElement('p');
+                heading.className = 'popup-title';
+                heading.textContent = `${records.length} kelompok pada titik yang sama`;
+                content.appendChild(heading);
             }
+
+            records.forEach((properties) => {
+                const title = document.createElement('p');
+                title.className = 'popup-title';
+                title.textContent = properties.nama_poktan || 'Kelompok tani';
+                content.appendChild(title);
+
+                const rows = [
+                    ['Kecamatan', properties.kecamatan],
+                    ['Desa', properties.desa],
+                    ['Luas lahan', `${Number(properties.luas_lahan_ha).toLocaleString('id-ID')} ha`],
+                    ['Jumlah benih', properties.jumlah_benih_batang ? `${Number(properties.jumlah_benih_batang).toLocaleString('id-ID')} batang` : null],
+                    ['Varietas', properties.varietas_benih],
+                    ['Koordinat', `${properties.latitude}, ${properties.longitude}`],
+                    ['Koordinat pada dokumen', properties.catatan_koordinat ? properties.koordinat_sumber : null],
+                    ['Catatan koordinat', properties.catatan_koordinat]
+                ];
+                for (const [label, value] of rows) {
+                    if (!value) continue;
+                    const row = document.createElement('p');
+                    row.className = 'popup-row';
+                    const rowHeading = document.createElement('strong');
+                    rowHeading.textContent = `${label}: `;
+                    row.append(rowHeading, document.createTextNode(value));
+                    content.appendChild(row);
+                }
+            });
             return content;
+        };
+        const createCocoaLayer = (geojson, color) => {
+            const locations = new Map();
+            for (const feature of geojson.features) {
+                const key = feature.geometry.coordinates.join(',');
+                const records = locations.get(key) || [];
+                records.push(feature);
+                locations.set(key, records);
+            }
+
+            const markers = [...locations.values()].map((features) => {
+                const [longitude, latitude] = features[0].geometry.coordinates;
+                return L.circleMarker([latitude, longitude], {
+                    radius: 7,
+                    color: '#fff',
+                    weight: 2,
+                    fillColor: color,
+                    fillOpacity: 0.96
+                }).bindPopup(() => createCocoaPopup(features.map((feature) => feature.properties || {})));
+            });
+            return L.featureGroup(markers);
         };
         const updateCocoaVisibility = () => {
             if (!cocoaLayer) return;
-            if (cocoaSitesToggle.checked) {
-                cocoaLayer.addTo(map);
-                cocoaLayer.bringToFront();
-            } else {
-                map.removeLayer(cocoaLayer);
-            }
+            if (cocoaSitesToggle.checked) cocoaLayer.addTo(map).bringToFront();
+            else map.removeLayer(cocoaLayer);
+        };
+        const updateRejuvenationVisibility = () => {
+            if (!rejuvenationLayer) return;
+            if (rejuvenationSitesToggle.checked) rejuvenationLayer.addTo(map).bringToFront();
+            else map.removeLayer(rejuvenationLayer);
         };
         const renderBreadcrumbs = () => {
             breadcrumbs.replaceChildren();
@@ -418,6 +460,7 @@
             }
             activeLayer = layerGroup.addTo(map);
             if (cocoaLayer && cocoaSitesToggle.checked) cocoaLayer.bringToFront();
+            if (rejuvenationLayer && rejuvenationSitesToggle.checked) rejuvenationLayer.bringToFront();
             activeLayer.eachLayer((layer) => activeLayers.push(layer));
             const bounds = activeLayer.getBounds();
             if (bounds.isValid()) {
@@ -484,6 +527,7 @@
 
         searchInput.addEventListener('input', updateVisibleFeatures);
         cocoaSitesToggle.addEventListener('change', updateCocoaVisibility);
+        rejuvenationSitesToggle.addEventListener('change', updateRejuvenationVisibility);
         resultCount.textContent = 'Memuat batas kabupaten/kota...';
         loadGeoJSON('lokasi-kakao.geojson')
             .then((geojson) => {
@@ -491,18 +535,7 @@
                     (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),
                     0
                 );
-                cocoaLayer = L.geoJSON(geojson, {
-                    pointToLayer: (_feature, latlng) => L.circleMarker(latlng, {
-                        radius: 7,
-                        color: '#fff',
-                        weight: 2,
-                        fillColor: '#8a4b2f',
-                        fillOpacity: 0.96
-                    }),
-                    onEachFeature: (feature, layer) => {
-                        layer.bindPopup(() => createCocoaPopup(feature.properties || {}));
-                    }
-                });
+                cocoaLayer = createCocoaLayer(geojson, '#8a4b2f');
                 siteStatus.textContent = `${geojson.features.length.toLocaleString('id-ID')} lokasi · ${totalArea.toLocaleString('id-ID')} ha`;
                 updateCocoaVisibility();
             })
@@ -510,6 +543,22 @@
                 console.error('Gagal memuat titik lokasi kakao:', error);
                 siteStatus.textContent = `Titik kakao gagal dimuat: ${error.message}`;
                 cocoaSitesToggle.disabled = true;
+            });
+        loadGeoJSON('lokasi-peremajaan-kakao-lampung-selatan.geojson')
+            .then((geojson) => {
+                const totalArea = geojson.features.reduce(
+                    (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),
+                    0
+                );
+                const reviewCount = geojson.features.filter((feature) => feature.properties?.perlu_verifikasi).length;
+                rejuvenationLayer = createCocoaLayer(geojson, '#2f6d8a');
+                rejuvenationSiteStatus.textContent = `${geojson.features.length.toLocaleString('id-ID')} lokasi · ${totalArea.toLocaleString('id-ID')} ha${reviewCount ? ` · ${reviewCount} titik perlu verifikasi` : ''}`;
+                updateRejuvenationVisibility();
+            })
+            .catch((error) => {
+                console.error('Gagal memuat titik peremajaan kakao:', error);
+                rejuvenationSiteStatus.textContent = `Titik peremajaan gagal dimuat: ${error.message}`;
+                rejuvenationSitesToggle.disabled = true;
             });
         loadGeoJSON('kabupaten.geojson.gz')
             .then((geojson) => {

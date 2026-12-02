@@ -40,6 +40,8 @@ Di halaman utama, klik poligon kabupaten/kota untuk melihat kecamatannya. Klik p
 
 Peta juga menampilkan 18 titik usulan lokasi perluasan kakao di Kabupaten Way Kanan dari dokumen CPCL Tahun Anggaran 2026. Klik titik untuk melihat nama kelompok, desa, kecamatan, luas lahan, jumlah benih, varietas, dan koordinat. Koordinat DMS dinormalisasi ke derajat desimal; untuk dua entri tanpa tanda lintang selatan, lintang selatan disimpulkan dari lokasi Way Kanan. Data titik disimpan di `public/data/lokasi-kakao.geojson` dan tidak memuat NIK atau nomor telepon.
 
+Layer kedua menampilkan 48 lokasi peremajaan kakao di Kabupaten Lampung Selatan dari tabel Tahun Anggaran 2026, dengan total luas 500 ha. Klik titik untuk melihat kelompok, kecamatan, desa, luas lahan, dan koordinat. Dua kelompok dengan koordinat yang sama ditampilkan bersama dalam satu popup. Data lokasi disimpan di `public/data/lokasi-peremajaan-kakao-lampung-selatan.geojson`; NIK dan nomor telepon tidak dimasukkan. Tujuh titik yang koordinatnya ambigu atau tidak cocok dengan batas administrasi pada peta ditandai untuk diverifikasi. Pengguna mengklarifikasi bahwa komoditas pada tabel adalah kakao.
+
 Sebanyak 15 desa/kelurahan tanpa kode kecamatan pada shapefile tidak dimasukkan ke tampilan bertingkat karena hubungan induknya tidak dapat dipastikan.
 
 ## Deploy ke Render dengan Neon
