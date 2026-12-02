@@ -73,7 +73,7 @@
         .result-count { margin: 0; color: #627068; font-size: 11px; }
         .divider { height: 1px; margin: 19px 0; background: #edf0eb; }
         .legend { display: flex; align-items: center; gap: 9px; color: #647168; font-size: 11px; line-height: 1.5; }
-        .legend-swatch { width: 17px; height: 17px; flex: 0 0 auto; border: 2px solid #5b9c77; border-radius: 5px; background: #a9d2b3; }
+        .legend-swatch { width: 17px; height: 17px; flex: 0 0 auto; border: 2px solid #fff; border-radius: 5px; background: linear-gradient(135deg, #e87968, #e7c55a 35%, #62b58a 68%, #768add); box-shadow: 0 0 0 1px #b8c5ba; }
         .source-note { margin: 16px 0 0; color: #869189; font-size: 10px; line-height: 1.6; }
         .map-card { position: relative; min-height: 570px; }
         #map { position: absolute; inset: 0; min-height: 570px; background: #edf2eb; }
@@ -163,7 +163,7 @@
                 <p class="result-count" id="result-count" aria-live="polite">Memuat data peta...</p>
 
                 <div class="divider"></div>
-                <div class="legend"><span class="legend-swatch"></span><span>Batas kecamatan yang tersedia pada peta</span></div>
+                <div class="legend"><span class="legend-swatch"></span><span>Warna berbeda untuk setiap kabupaten/kota</span></div>
                 <p class="source-note">Sumber: data shapefile Kecamatan.zip. Sistem koordinat sumber WGS 84 (EPSG:4326). Peta dasar dari OpenStreetMap.</p>
             </aside>
 
@@ -189,11 +189,9 @@
         const searchInput = document.getElementById('search');
         const districtFilter = document.getElementById('district-filter');
         const resultCount = document.getElementById('result-count');
-        const palette = ['#77ad83', '#dcaa65', '#83aaca', '#bc8eb7', '#c77f70', '#82aaa1', '#a69c65', '#8290bb'];
-        const colorFor = (name) => {
-            let hash = 0;
-            for (const character of name) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
-            return palette[hash % palette.length];
+        const districtColors = new Map();
+        const colorForFeature = (feature) => {
+            return districtColors.get(feature.properties?.kabupaten) || '#758577';
         };
         const mapError = (message) => {
             document.getElementById('map-error-message').textContent = message;
@@ -241,20 +239,22 @@
                     .sort((a, b) => a.localeCompare(b, 'id'));
                 document.getElementById('total-count').textContent = features.length.toLocaleString('id-ID');
                 document.getElementById('district-count').textContent = districts.length.toLocaleString('id-ID');
-                for (const district of districts) {
+                districts.forEach((district, index) => {
                     const option = document.createElement('option');
                     option.value = district;
                     option.textContent = district;
                     districtFilter.appendChild(option);
-                }
+                    const hue = (index * 360) / districts.length;
+                    districtColors.set(district, `hsl(${hue.toFixed(2)} 60% 45%)`);
+                });
 
                 const sourceLayer = L.geoJSON(geojson, {
                     style: (feature) => ({
-                        color: colorFor(feature.properties?.kabupaten || ''),
+                        color: colorForFeature(feature),
                         weight: 1,
                         opacity: 0.9,
-                        fillColor: colorFor(feature.properties?.kabupaten || ''),
-                        fillOpacity: 0.3
+                        fillColor: colorForFeature(feature),
+                        fillOpacity: 0.48
                     }),
                     onEachFeature: (feature, layer) => {
                         layer.bindPopup(() => createPopup(feature.properties || {}));
