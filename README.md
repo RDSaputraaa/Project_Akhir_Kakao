@@ -40,6 +40,31 @@ Di halaman utama, klik poligon kabupaten/kota untuk melihat kecamatannya. Klik p
 
 Sebanyak 15 desa/kelurahan tanpa kode kecamatan pada shapefile tidak dimasukkan ke tampilan bertingkat karena hubungan induknya tidak dapat dipastikan.
 
+## Deploy ke Render dengan Neon
+
+Repository ini menyertakan `Dockerfile` untuk menjalankan Laravel di Render. Container akan menjalankan migrasi dan mengisi tabel kecamatan dari `public/data/kecamatan.geojson` saat mulai. File `.env` lokal tidak dimasukkan ke image.
+
+1. Pastikan perubahan proyek dan seluruh folder `public/data` sudah di-push ke GitHub.
+2. Di Render, pilih **New + > Web Service**, hubungkan repository GitHub, lalu pilih **Docker** sebagai runtime.
+3. Pada **Environment Variables**, tambahkan:
+
+   | Key | Value |
+   | --- | --- |
+   | `APP_ENV` | `production` |
+   | `APP_DEBUG` | `false` |
+   | `APP_KEY` | Hasil `php artisan key:generate --show` |
+   | `APP_URL` | URL aplikasi Render, setelah dibuat |
+   | `LOG_CHANNEL` | `stderr` |
+   | `DB_CONNECTION` | `pgsql` |
+   | `DB_URL` | Connection string Neon; simpan sebagai secret |
+   | `SESSION_DRIVER` | `file` |
+   | `CACHE_STORE` | `file` |
+   | `QUEUE_CONNECTION` | `sync` |
+
+4. Klik **Create Web Service**. Setelah deploy berhasil, buka URL Render untuk memeriksa peta.
+
+Jangan masukkan connection string Neon atau nilai rahasia lainnya ke GitHub maupun file `.env` yang di-commit.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
