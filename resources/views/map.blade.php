@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f7f2">
-    <title>Peta Kecamatan Lampung | SIG</title>
+    <title>Peta Administrasi Lampung | SIG</title>
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="preconnect" href="https://tile.openstreetmap.org">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -65,7 +65,12 @@
             color: #26352c;
             font-size: 12px;
         }
+        .field input:disabled { cursor: not-allowed; background: #f5f7f4; color: #8a958d; }
         .field input:focus, .field select:focus { border-color: #53a477; box-shadow: 0 0 0 3px rgba(83, 164, 119, .13); }
+        .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; }
+        .breadcrumbs button { padding: 0; border: 0; background: transparent; color: #37815b; font-size: 11px; font-weight: 650; cursor: pointer; }
+        .breadcrumbs button[aria-current="page"] { color: #35433a; cursor: default; }
+        .breadcrumbs span { color: #9aa59d; font-size: 11px; }
         .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 21px 0 17px; }
         .stat { padding: 13px; border-radius: 12px; background: #f5f8f3; }
         .stat strong { display: block; font-size: 20px; letter-spacing: -.04em; }
@@ -100,6 +105,10 @@
         .popup-title { margin: 0 0 8px; color: #20352a; font-size: 14px; font-weight: 750; }
         .popup-row { margin: 4px 0; color: #617168; font-size: 11px; }
         .popup-row strong { color: #344a3c; }
+        .leaflet-tooltip.map-label { max-width: 130px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #17231d; box-shadow: none; font-size: 10px; font-weight: 800; line-height: 1.2; text-align: center; white-space: normal; text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff, 0 1px 3px rgba(255, 255, 255, .95); pointer-events: none; }
+        .leaflet-tooltip.map-label::before { display: none; }
+        .leaflet-tooltip.map-label-kecamatan { font-size: 9px; }
+        .leaflet-tooltip.map-label-desa { max-width: 100px; font-size: 8px; font-weight: 800; }
         .leaflet-control-zoom a { color: #345743 !important; }
 
         @media (max-width: 760px) {
@@ -134,42 +143,36 @@
     <main>
         <section class="intro">
             <p class="eyebrow">Sistem Informasi Geografis</p>
-            <h1>Peta Kecamatan Lampung</h1>
-            <p class="subtitle">Jelajahi batas wilayah kecamatan dan cari berdasarkan nama kecamatan atau kabupaten/kota.</p>
+            <h1>Peta Administrasi Lampung</h1>
+            <p class="subtitle">Klik kabupaten/kota untuk melihat kecamatan, lalu klik kecamatan untuk melihat desa.</p>
         </section>
 
         <section class="workspace" aria-label="Peta administrasi kecamatan">
             <aside class="panel">
                 <h2>Jelajahi wilayah</h2>
-                <p class="panel-copy">Gunakan pencarian atau pilih kabupaten/kota untuk menyaring peta.</p>
+                <p class="panel-copy">Pilih batas wilayah di peta untuk masuk ke tingkat administrasi berikutnya.</p>
 
-                <div class="filter-row">
-                    <label class="field">
-                        <span>Cari wilayah</span>
-                        <input id="search" type="search" placeholder="Contoh: Kalianda" autocomplete="off">
-                    </label>
-                    <label class="field">
-                        <span>Kabupaten / kota</span>
-                        <select id="district-filter">
-                            <option value="">Semua kabupaten/kota</option>
-                        </select>
-                    </label>
-                </div>
+                <nav class="breadcrumbs" id="breadcrumbs" aria-label="Navigasi tingkat peta"></nav>
+
+                <label class="field">
+                    <span id="search-label">Cari kabupaten/kota</span>
+                    <input id="search" type="search" placeholder="Contoh: Lampung Selatan" autocomplete="off">
+                </label>
 
                 <div class="stats">
-                    <div class="stat"><strong id="total-count">—</strong><span>FITUR WILAYAH</span></div>
-                    <div class="stat"><strong id="district-count">—</strong><span>KABUPATEN / KOTA</span></div>
+                    <div class="stat"><strong id="total-count">—</strong><span id="total-label">BATAS WILAYAH</span></div>
+                    <div class="stat"><strong id="current-level">—</strong><span>LEVEL PETA</span></div>
                 </div>
                 <p class="result-count" id="result-count" aria-live="polite">Memuat data peta...</p>
 
                 <div class="divider"></div>
-                <div class="legend"><span class="legend-swatch"></span><span>Warna berbeda untuk setiap kabupaten/kota</span></div>
-                <p class="source-note">Sumber: data shapefile Kecamatan.zip. Sistem koordinat sumber WGS 84 (EPSG:4326). Peta dasar dari OpenStreetMap.</p>
+                <div class="legend"><span class="legend-swatch"></span><span>Warna mengikuti kabupaten/kota yang dipilih</span></div>
+                <p class="source-note">Data batas wilayah berasal dari shapefile kabupaten, kecamatan, dan desa. Peta dasar dari OpenStreetMap.</p>
             </aside>
 
             <div class="map-card">
                 <div id="map" role="application" aria-label="Peta interaktif kecamatan di Provinsi Lampung"></div>
-                <div class="map-tag">Lampung · Batas administrasi</div>
+                <div class="map-tag" id="map-tag">Kabupaten/kota · klik untuk melihat kecamatan</div>
                 <div class="map-error" id="map-error" role="alert">
                     <div><strong>Data peta tidak dapat dimuat</strong><span id="map-error-message">Pastikan file GeoJSON tersedia dan coba muat ulang halaman.</span></div>
                 </div>
@@ -187,16 +190,47 @@
         }).addTo(map);
 
         const searchInput = document.getElementById('search');
-        const districtFilter = document.getElementById('district-filter');
+        const searchLabel = document.getElementById('search-label');
         const resultCount = document.getElementById('result-count');
+        const breadcrumbs = document.getElementById('breadcrumbs');
+        const dataBase = @json(asset('data'));
         const districtColors = new Map();
-        const colorForFeature = (feature) => {
-            return districtColors.get(feature.properties?.kabupaten) || '#758577';
+        const districtCache = new Map();
+        const villageCache = new Map();
+        let districtData = null;
+        let activeLayer = null;
+        let activeLayers = [];
+        let activeLevel = 'kabupaten';
+        let selectedDistrict = null;
+        let selectedKecamatan = null;
+        let navigationRequest = 0;
+
+        const levels = {
+            kabupaten: { label: 'Kabupaten/kota', plural: 'kabupaten/kota', tag: 'Kabupaten/kota · klik untuk melihat kecamatan' },
+            kecamatan: { label: 'Kecamatan', plural: 'kecamatan', tag: 'Kecamatan · klik untuk melihat desa' },
+            desa: { label: 'Desa/kelurahan', plural: 'desa/kelurahan', tag: 'Desa/kelurahan · batas wilayah' }
         };
         const mapError = (message) => {
             document.getElementById('map-error-message').textContent = message;
             document.getElementById('map-error').classList.add('visible');
             resultCount.textContent = 'Data peta gagal dimuat.';
+        };
+        const loadGeoJSON = async (path) => {
+            const response = await fetch(`${dataBase}/${path}`);
+            if (!response.ok) {
+                throw new Error(`Data batas ${path} tidak dapat dimuat (HTTP ${response.status}).`);
+            }
+            if (!('DecompressionStream' in window)) {
+                throw new Error('Browser ini belum mendukung pembacaan data peta terkompresi.');
+            }
+
+            const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+            const geojson = await new Response(stream).json();
+            if (geojson.type !== 'FeatureCollection' || !Array.isArray(geojson.features) || geojson.features.length === 0) {
+                throw new Error(`Data batas ${path} kosong atau tidak valid.`);
+            }
+
+            return geojson;
         };
         const createPopup = (properties) => {
             const content = document.createElement('div');
@@ -205,7 +239,13 @@
             title.textContent = properties.nama || 'Wilayah tidak bernama';
             content.appendChild(title);
 
-            for (const [label, value] of [['Kabupaten / kota', properties.kabupaten], ['Provinsi', properties.provinsi], ['Kode kecamatan', properties.kode_kecamatan], ['Kode kabupaten', properties.kode_kabupaten]]) {
+            for (const [label, value] of [
+                ['Kabupaten/kota', properties.kabupaten],
+                ['Kecamatan', properties.kecamatan],
+                ['Provinsi', properties.provinsi],
+                ['Kode desa', properties.kode_desa],
+                ['Status batas', properties.status]
+            ]) {
                 if (!value) continue;
                 const row = document.createElement('p');
                 row.className = 'popup-row';
@@ -214,88 +254,194 @@
                 row.append(heading, document.createTextNode(value));
                 content.appendChild(row);
             }
-
-            if (properties.keterangan) {
-                const note = document.createElement('p');
-                note.className = 'popup-row';
-                note.textContent = properties.keterangan;
-                content.appendChild(note);
-            }
             return content;
         };
-
-        fetch(@json(asset('data/kecamatan.geojson')))
-            .then((response) => {
-                if (!response.ok) throw new Error(`Server mengembalikan status ${response.status}.`);
-                return response.json();
-            })
-            .then((geojson) => {
-                if (geojson.type !== 'FeatureCollection' || !Array.isArray(geojson.features) || geojson.features.length === 0) {
-                    throw new Error('Struktur GeoJSON kosong atau tidak valid.');
+        const renderBreadcrumbs = () => {
+            breadcrumbs.replaceChildren();
+            const addCrumb = (label, action, isCurrent) => {
+                if (breadcrumbs.childElementCount > 0) {
+                    const separator = document.createElement('span');
+                    separator.textContent = '›';
+                    breadcrumbs.appendChild(separator);
                 }
 
-                const features = geojson.features;
-                const districts = [...new Set(features.map((feature) => feature.properties?.kabupaten).filter(Boolean))]
-                    .sort((a, b) => a.localeCompare(b, 'id'));
-                document.getElementById('total-count').textContent = features.length.toLocaleString('id-ID');
-                document.getElementById('district-count').textContent = districts.length.toLocaleString('id-ID');
-                districts.forEach((district, index) => {
-                    const option = document.createElement('option');
-                    option.value = district;
-                    option.textContent = district;
-                    districtFilter.appendChild(option);
-                    const hue = (index * 360) / districts.length;
-                    districtColors.set(district, `hsl(${hue.toFixed(2)} 60% 45%)`);
-                });
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = label;
+                if (isCurrent) {
+                    button.setAttribute('aria-current', 'page');
+                } else {
+                    button.addEventListener('click', action);
+                }
+                breadcrumbs.appendChild(button);
+            };
 
-                const sourceLayer = L.geoJSON(geojson, {
-                    style: (feature) => ({
-                        color: colorForFeature(feature),
-                        weight: 1,
-                        opacity: 0.9,
-                        fillColor: colorForFeature(feature),
-                        fillOpacity: 0.48
-                    }),
-                    onEachFeature: (feature, layer) => {
+            addCrumb('Kabupaten/kota', showKabupaten, activeLevel === 'kabupaten');
+            if (selectedDistrict) {
+                addCrumb(selectedDistrict.nama, () => showKecamatan(selectedDistrict), activeLevel === 'kecamatan');
+            }
+            if (selectedKecamatan) {
+                addCrumb(selectedKecamatan.nama, null, activeLevel === 'desa');
+            }
+        };
+        const updateVisibleFeatures = () => {
+            if (!activeLayer) return;
+
+            const query = searchInput.value.trim().toLocaleLowerCase('id-ID');
+            let visible = 0;
+            for (const layer of activeLayers) {
+                const properties = layer.feature.properties || {};
+                const text = `${properties.nama || ''} ${properties.kecamatan || ''}`.toLocaleLowerCase('id-ID');
+                const matches = !query || text.includes(query);
+                if (matches) {
+                    activeLayer.addLayer(layer);
+                    visible++;
+                } else {
+                    layer.closeTooltip();
+                    activeLayer.removeLayer(layer);
+                }
+            }
+
+            const level = levels[activeLevel];
+            resultCount.textContent = query
+                ? `Menampilkan ${visible.toLocaleString('id-ID')} dari ${activeLayers.length.toLocaleString('id-ID')} ${level.plural}.`
+                : activeLevel === 'kabupaten'
+                    ? 'Klik kabupaten/kota pada peta untuk melihat batas kecamatannya.'
+                    : activeLevel === 'kecamatan'
+                        ? `Menampilkan ${visible.toLocaleString('id-ID')} kecamatan di ${selectedDistrict.nama}. Klik kecamatan untuk melihat desa.`
+                        : `Menampilkan ${visible.toLocaleString('id-ID')} desa/kelurahan di ${selectedKecamatan.nama}.`;
+        };
+        const renderLayer = (geojson, level) => {
+            const levelInfo = levels[level];
+            activeLevel = level;
+            activeLayers = [];
+            searchInput.value = '';
+            searchLabel.textContent = `Cari ${levelInfo.plural}`;
+            searchInput.placeholder = `Cari nama ${levelInfo.plural}`;
+            document.getElementById('total-count').textContent = geojson.features.length.toLocaleString('id-ID');
+            document.getElementById('total-label').textContent = `${levelInfo.label} ditampilkan`.toLocaleUpperCase('id-ID');
+            document.getElementById('current-level').textContent = levelInfo.label;
+            document.getElementById('map-tag').textContent = levelInfo.tag;
+            document.getElementById('map').setAttribute('aria-label', `Peta interaktif ${levelInfo.plural} di Lampung`);
+            document.getElementById('map-error').classList.remove('visible');
+            renderBreadcrumbs();
+
+            let layerGroup;
+            layerGroup = L.geoJSON(geojson, {
+                style: (feature) => {
+                    const color = districtColors.get(feature.properties?.kode_kabupaten) || '#758577';
+                    return { color, weight: 1, opacity: 0.9, fillColor: color, fillOpacity: 0.38 };
+                },
+                onEachFeature: (feature, layer) => {
+                    const label = document.createElement('span');
+                    label.textContent = feature.properties?.nama || 'Wilayah tidak bernama';
+                    layer.bindTooltip(label, {
+                        permanent: true,
+                        direction: 'center',
+                        className: `map-label map-label-${level}`
+                    });
+                    layer.on({
+                        mouseover: (event) => event.target.setStyle({ weight: 2, color: '#315b42', fillOpacity: 0.6 }),
+                        mouseout: (event) => layerGroup.resetStyle(event.target)
+                    });
+
+                    if (level === 'kabupaten') {
+                        layer.on('click', () => showKecamatan(feature.properties));
+                    } else if (level === 'kecamatan') {
+                        layer.on('click', () => showDesa(feature.properties));
+                    } else {
                         layer.bindPopup(() => createPopup(feature.properties || {}));
-                        layer.on({
-                            mouseover: (event) => event.target.setStyle({ weight: 2, color: '#315b42', fillOpacity: 0.62 }),
-                            mouseout: (event) => sourceLayer.resetStyle(event.target)
-                        });
                     }
+                }
+            });
+
+            if (activeLayer) {
+                activeLayer.eachLayer((layer) => {
+                    layer.closeTooltip();
+                    layer.unbindTooltip();
                 });
-                const visibleLayer = L.featureGroup().addTo(map);
-                const layers = [];
-                sourceLayer.eachLayer((layer) => layers.push(layer));
-                map.fitBounds(sourceLayer.getBounds(), { padding: [24, 24] });
+                map.removeLayer(activeLayer);
+            }
+            activeLayer = layerGroup.addTo(map);
+            activeLayer.eachLayer((layer) => activeLayers.push(layer));
+            const bounds = activeLayer.getBounds();
+            if (bounds.isValid()) {
+                map.fitBounds(bounds, { padding: [24, 24] });
+            }
+            updateVisibleFeatures();
+        };
+        const showKabupaten = () => {
+            navigationRequest++;
+            selectedDistrict = null;
+            selectedKecamatan = null;
+            renderLayer(districtData, 'kabupaten');
+        };
+        const showKecamatan = async (district) => {
+            const request = ++navigationRequest;
+            const districtCode = district.kode_kabupaten || district.kode;
+            selectedDistrict = { nama: district.kabupaten || district.nama, kode: districtCode };
+            selectedKecamatan = null;
+            resultCount.textContent = `Memuat batas kecamatan di ${selectedDistrict.nama}...`;
 
-                const updateVisibleFeatures = () => {
-                    const query = searchInput.value.trim().toLocaleLowerCase('id-ID');
-                    const selectedDistrict = districtFilter.value;
-                    let visible = 0;
+            try {
+                let geojson = districtCache.get(districtCode);
+                if (!geojson) {
+                    geojson = await loadGeoJSON(`kecamatan/${encodeURIComponent(districtCode)}.geojson.gz`);
+                    districtCache.set(districtCode, geojson);
+                }
+                if (request !== navigationRequest) return;
 
-                    for (const layer of layers) {
-                        const properties = layer.feature.properties || {};
-                        const matchesDistrict = !selectedDistrict || properties.kabupaten === selectedDistrict;
-                        const searchableText = `${properties.nama || ''} ${properties.kabupaten || ''} ${properties.provinsi || ''}`.toLocaleLowerCase('id-ID');
-                        const matchesSearch = !query || searchableText.includes(query);
-                        if (matchesDistrict && matchesSearch) {
-                            visibleLayer.addLayer(layer);
-                            visible++;
-                        } else {
-                            visibleLayer.removeLayer(layer);
-                        }
-                    }
+                const features = geojson.features.filter((feature) => feature.properties?.kode_kabupaten === districtCode);
+                if (features.length === 0) {
+                    throw new Error(`Data kecamatan untuk ${selectedDistrict.nama} tidak ditemukan.`);
+                }
+                renderLayer({ type: 'FeatureCollection', features }, 'kecamatan');
+            } catch (error) {
+                if (request !== navigationRequest) return;
+                console.error('Gagal memuat kecamatan:', error);
+                mapError(error.message);
+            }
+        };
+        const showDesa = async (kecamatan) => {
+            const request = ++navigationRequest;
+            selectedKecamatan = { nama: kecamatan.nama, kode: kecamatan.kode_kecamatan };
+            resultCount.textContent = `Memuat batas desa di ${selectedKecamatan.nama}...`;
 
-                    resultCount.textContent = `Menampilkan ${visible.toLocaleString('id-ID')} dari ${features.length.toLocaleString('id-ID')} fitur wilayah.`;
-                };
+            try {
+                let geojson = villageCache.get(selectedDistrict.kode);
+                if (!geojson) {
+                    geojson = await loadGeoJSON(`desa/${encodeURIComponent(selectedDistrict.kode)}.geojson.gz`);
+                    villageCache.set(selectedDistrict.kode, geojson);
+                }
+                if (request !== navigationRequest) return;
 
-                searchInput.addEventListener('input', updateVisibleFeatures);
-                districtFilter.addEventListener('change', updateVisibleFeatures);
-                updateVisibleFeatures();
+                const features = geojson.features.filter((feature) => feature.properties?.kode_kecamatan === selectedKecamatan.kode);
+                if (features.length === 0) {
+                    throw new Error(`Data desa untuk Kecamatan ${selectedKecamatan.nama} tidak ditemukan.`);
+                }
+                renderLayer({ type: 'FeatureCollection', features }, 'desa');
+            } catch (error) {
+                if (request !== navigationRequest) return;
+                console.error('Gagal memuat desa:', error);
+                mapError(error.message);
+            }
+        };
+
+        searchInput.addEventListener('input', updateVisibleFeatures);
+        resultCount.textContent = 'Memuat batas kabupaten/kota...';
+        loadGeoJSON('kabupaten.geojson.gz')
+            .then((geojson) => {
+                districtData = geojson;
+                const districts = [...geojson.features].sort((a, b) => a.properties.nama.localeCompare(b.properties.nama, 'id'));
+                districts.forEach((feature, index) => {
+                    const code = feature.properties.kode_kabupaten;
+                    const hue = (index * 360) / districts.length;
+                    districtColors.set(code, `hsl(${hue.toFixed(2)} 60% 45%)`);
+                });
+                renderLayer(geojson, 'kabupaten');
             })
             .catch((error) => {
-                console.error('Gagal memuat data GeoJSON kecamatan:', error);
+                console.error('Gagal memuat batas kabupaten/kota:', error);
                 mapError(error.message);
             });
     </script>
