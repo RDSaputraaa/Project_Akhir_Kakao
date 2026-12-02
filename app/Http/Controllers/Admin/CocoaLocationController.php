@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use RuntimeException;
 
 class CocoaLocationController extends Controller
 {
@@ -42,7 +43,9 @@ class CocoaLocationController extends Controller
 
     public function create(): View
     {
-        return view('admin.locations.create');
+        return view('admin.locations.create', [
+            'administrativeAreas' => $this->administrativeAreas(),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -55,7 +58,10 @@ class CocoaLocationController extends Controller
 
     public function edit(CocoaLocation $cocoaLocation): View
     {
-        return view('admin.locations.edit', ['location' => $cocoaLocation]);
+        return view('admin.locations.edit', [
+            'location' => $cocoaLocation,
+            'administrativeAreas' => $this->administrativeAreas(),
+        ]);
     }
 
     public function update(Request $request, CocoaLocation $cocoaLocation): RedirectResponse
@@ -74,10 +80,14 @@ class CocoaLocationController extends Controller
 
     private function validatedData(Request $request): array
     {
+        $administrativeAreas = $this->administrativeAreas();
+        $district = $request->input('kabupaten');
+        $subdistrictOptions = is_string($district) ? ($administrativeAreas[$district] ?? []) : [];
+
         $data = $request->validate([
             'program' => ['required', Rule::in(['peremajaan', 'perluasan'])],
-            'kabupaten' => ['required', 'string', 'max:255'],
-            'kecamatan' => ['required', 'string', 'max:255'],
+            'kabupaten' => ['required', 'string', 'max:255', Rule::in(array_keys($administrativeAreas))],
+            'kecamatan' => ['required', 'string', 'max:255', Rule::in($subdistrictOptions)],
             'desa' => ['required', 'string', 'max:255'],
             'nama_poktan' => ['required', 'string', 'max:255'],
             'luas_lahan_ha' => ['required', 'numeric', 'min:0.001', 'max:9999999999.999'],
@@ -94,5 +104,38 @@ class CocoaLocationController extends Controller
         $data['perlu_verifikasi'] = $request->boolean('perlu_verifikasi');
 
         return $data;
+    }
+
+    private function administrativeAreas(): array
+    {
+        $path = public_path('data/kecamatan-options.json');
+
+        if (! is_file($path)) {
+            throw new RuntimeException("Daftar pilihan kabupaten dan kecamatan tidak ditemukan: {$path}");
+        }
+
+        $contents = file_get_contents($path);
+        if ($contents === false) {
+            throw new RuntimeException("Daftar pilihan wilayah tidak dapat dibaca: {$path}");
+        }
+
+        $areas = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        if (! is_array($areas) || $areas === []) {
+            throw new RuntimeException('Daftar pilihan kabupaten dan kecamatan tidak valid.');
+        }
+
+        foreach ($areas as $district => $subdistricts) {
+            if (! is_string($district) || ! is_array($subdistricts) || $subdistricts === []) {
+                throw new RuntimeException('Daftar pilihan kabupaten dan kecamatan tidak valid.');
+            }
+
+            foreach ($subdistricts as $subdistrict) {
+                if (! is_string($subdistrict) || $subdistrict === '') {
+                    throw new RuntimeException("Daftar kecamatan untuk {$district} tidak valid.");
+                }
+            }
+        }
+
+        return $areas;
     }
 }

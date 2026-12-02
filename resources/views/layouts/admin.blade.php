@@ -16,7 +16,7 @@
         a { color: #26734d; text-decoration: none; }
         .topbar { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(18px, 5vw, 72px); background: #fff; border-bottom: 1px solid #e8ece5; }
         .brand { color: #17231d; font-size: 13px; font-weight: 750; letter-spacing: .08em; }
-        .top-actions { display: flex; align-items: center; gap: 16px; color: #68766e; font-size: 12px; }
+        .top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; color: #68766e; font-size: 12px; }
         .top-actions form { margin: 0; }
         .link-button { padding: 0; border: 0; background: transparent; color: #26734d; cursor: pointer; }
         main { width: min(1180px, 100%); margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 48px; }
@@ -60,9 +60,10 @@
 </head>
 <body>
     <header class="topbar">
-        <a class="brand" href="{{ route('map') }}">SIG LAMPUNG · KELOLA LOKASI</a>
+        <a class="brand" href="{{ route('map') }}">SIG LAMPUNG · ADMIN</a>
         <div class="top-actions">
             @auth
+                <a href="{{ route('admin.locations.index') }}">Lokasi kakao</a>
                 <span>{{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

@@ -17,33 +17,19 @@ php artisan db:seed
 php artisan admin:create
 ```
 
-Seeder mengimpor 229 kecamatan berkode wilayah dari `public/data/kecamatan.geojson` dan memuat lokasi kakao awal dari GeoJSON di `public/data`. Empat area yang tidak memiliki kode kecamatan dilewati. Data batas geometri tetap disajikan dari GeoJSON untuk peta. Seeder lokasi mencatat sumber impor agar menjalankan seeder lagi tidak menimpa perubahan atau menghidupkan kembali data yang telah dihapus.
+Seeder memuat lokasi kakao awal dari GeoJSON di `public/data`. Data batas geometri kabupaten, kecamatan, dan desa disajikan langsung dari GeoJSON untuk peta. Seeder lokasi mencatat sumber impor agar menjalankan seeder lagi tidak menimpa perubahan atau menghidupkan kembali data yang telah dihapus.
 
 Perintah `php artisan admin:create` akan meminta nama, email, dan kata sandi admin secara interaktif; kata sandi tidak disimpan di repository. Tidak ada pendaftaran publik. Masuk dari tombol **Kelola lokasi** di halaman peta. Akun non-admin tidak dapat mengakses halaman pengelolaan.
 
-Halaman pengelolaan menyediakan tambah, ubah, hapus, pencarian, dan filter program/kabupaten. Setiap lokasi menyimpan nama kelompok, program, wilayah, luas, jumlah benih, varietas, HOK, koordinat, sumber, dan catatan verifikasi. Pada formulir tambah/ubah, klik peta atau geser marker untuk mengisi koordinat, atau masukkan latitude dan longitude secara manual. Keduanya harus diisi berpasangan dan berada dalam rentang yang valid. Tanpa koordinat, lokasi tetap tersimpan tetapi tidak ditampilkan sebagai titik peta.
-
-Tabel `kecamatan` menyimpan kode wilayah, nama kecamatan, kabupaten/kota, dan provinsi. Tabel `produksi_kakao` menyimpan satu baris per kecamatan per tahun: luas tanam (ha), luas panen (ha), produksi (ton), sumber data, dan catatan. Belum ada angka produksi yang dimasukkan; isi hanya menggunakan data dengan sumber yang dapat diverifikasi.
-
-Contoh memasukkan data setelah menjalankan `php artisan tinker`:
-
-```php
-$kecamatan = App\Models\Kecamatan::where('kode_kecamatan', '18.01.04')->firstOrFail();
-
-$kecamatan->produksiKakao()->create([
-    'tahun' => 2025,
-    'luas_tanam_ha' => 120.5,
-    'luas_panen_ha' => 110,
-    'produksi_ton' => 45.75,
-    'sumber_data' => 'Nama sumber data',
-]);
-```
+Halaman pengelolaan menyediakan tambah, ubah, hapus, pencarian, dan filter program/kabupaten. Setiap lokasi menyimpan nama kelompok, program, wilayah, luas, jumlah benih, varietas, HOK, koordinat, sumber, dan catatan verifikasi. Pada formulir tambah/ubah, kabupaten/kota dan kecamatan dipilih dari daftar berjenjang; pilihan kecamatan mengikuti kabupaten/kota yang dipilih. Klik peta atau geser marker untuk mengisi koordinat, atau masukkan latitude dan longitude secara manual. Keduanya harus diisi berpasangan dan berada dalam rentang yang valid. Tanpa koordinat, lokasi tetap tersimpan tetapi tidak ditampilkan sebagai titik peta.
 
 ## Peta Administrasi
 
 Di halaman utama, klik poligon kabupaten/kota untuk melihat kecamatannya. Klik poligon kecamatan untuk melihat desa/kelurahan; breadcrumb di panel dapat digunakan untuk kembali ke tingkat sebelumnya. Layer peta dimuat saat dibutuhkan dari GeoJSON terkompresi di `public/data`.
 
-Peta juga menampilkan lokasi program kakao dari database: Way Kanan, Lampung Selatan, Lampung Barat, Mesuji, dan Tulang Bawang Barat. Klik titik untuk melihat nama kelompok, kabupaten, desa, kecamatan, luas lahan, jumlah benih, varietas, HOK, dan koordinat. Data awal diimpor dari GeoJSON sumber; setelahnya database menjadi sumber data untuk peta dan perubahan dilakukan melalui halaman pengelolaan. NIK dan nomor telepon tidak disimpan.
+Peta juga menampilkan lokasi program kakao dari database: Way Kanan, Lampung Selatan, Lampung Barat, Mesuji, Tulang Bawang Barat, Lampung Timur, dan Lampung Tengah. Lokasi tambahan yang dimasukkan administrator di luar daftar layer tersebut dimuat otomatis sebagai **Lokasi tambahan**. Klik titik untuk melihat nama kelompok, kabupaten, desa, kecamatan, luas lahan, jumlah benih, varietas, HOK, dan koordinat. Data awal diimpor dari GeoJSON sumber; setelahnya database menjadi sumber data untuk peta dan perubahan dilakukan melalui halaman pengelolaan. NIK dan nomor telepon tidak disimpan.
+
+Fitur analisis spasial menghitung jumlah titik kakao dan total luas lahan di dalam poligon kabupaten, kecamatan, atau desa yang diklik. Penghitungan menggunakan geometri batas GeoJSON dan mencakup semua program kakao yang dimuat.
 
 Layer Lampung Selatan menampilkan 48 lokasi peremajaan dari tabel Tahun Anggaran 2026, dengan total luas 500 ha. Dua kelompok dengan koordinat yang sama ditampilkan bersama dalam satu popup. Tujuh titik yang koordinatnya ambigu atau tidak cocok dengan batas administrasi pada peta ditandai untuk diverifikasi.
 
@@ -53,11 +39,13 @@ Layer perluasan kakao Mesuji dari dokumen CPCL Tahun Anggaran 2026 memuat 53 kel
 
 Layer perluasan kakao Tulang Bawang Barat berasal dari lampiran CPCL Tahun Anggaran 2026. Ada 45 baris bernomor (nomor 10 tidak tercantum), dengan luas baris yang tersedia 837,635 ha; dokumen mencantumkan total 844,635 ha. Semua 45 lokasi ditampilkan di dalam poligon desa masing-masing. Untuk 23 entri yang koordinat dokumennya tidak sesuai dengan desa, peta memakai titik representatif di dalam poligon desa; koordinat sumber tetap disimpan dan entri ditandai untuk membedakan titik perkiraan dari lokasi kebun terukur. Luas lahan dan HOK disimpan hingga tiga angka desimal agar sesuai sumber.
 
+Layer perluasan Lampung Tengah memuat 64 lokasi dengan total 500 ha. Sebanyak 39 titik yang koordinat dokumennya cocok dan berada di desa yang tercantum tidak ditandai untuk verifikasi; 25 titik representatif tetap ditandai karena koordinat sumbernya berada di luar batas desa.
+
 Sebanyak 15 desa/kelurahan tanpa kode kecamatan pada shapefile tidak dimasukkan ke tampilan bertingkat karena hubungan induknya tidak dapat dipastikan.
 
 ## Deploy ke Render dengan Neon
 
-Repository ini menyertakan `Dockerfile` untuk menjalankan Laravel di Render. Container akan menjalankan migrasi dan mengisi tabel kecamatan serta mengimpor lokasi awal dari GeoJSON saat mulai. File `.env` lokal tidak dimasukkan ke image.
+Repository ini menyertakan `Dockerfile` untuk menjalankan Laravel di Render. Container akan menjalankan migrasi dan mengimpor lokasi awal dari GeoJSON saat mulai. File `.env` lokal tidak dimasukkan ke image.
 
 1. Pastikan perubahan proyek dan seluruh folder `public/data` sudah di-push ke GitHub.
 2. Di Render, pilih **New + > Web Service**, hubungkan repository GitHub, lalu pilih **Docker** sebagai runtime.

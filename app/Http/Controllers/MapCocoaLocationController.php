@@ -5,19 +5,20 @@ namespace App\Http\Controllers;
 use App\Models\CocoaLocation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class MapCocoaLocationController extends Controller
 {
     public function __invoke(Request $request): JsonResponse
     {
         $filters = $request->validate([
-            'kabupaten' => ['required', 'string', 'max:255'],
-            'program' => ['required', 'in:peremajaan,perluasan'],
+            'kabupaten' => ['sometimes', 'required_with:program', 'string', 'max:255'],
+            'program' => ['sometimes', 'required_with:kabupaten', Rule::in(['peremajaan', 'perluasan'])],
         ]);
 
         $features = CocoaLocation::query()
-            ->where('kabupaten', $filters['kabupaten'])
-            ->where('program', $filters['program'])
+            ->when($filters['kabupaten'] ?? null, fn ($query, string $kabupaten) => $query->where('kabupaten', $kabupaten))
+            ->when($filters['program'] ?? null, fn ($query, string $program) => $query->where('program', $program))
             ->orderBy('id')
             ->get()
             ->map(static function (CocoaLocation $location): array {

@@ -30,6 +30,31 @@ class CocoaLocationCrudTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_unfiltered_map_data_includes_admin_locations_outside_the_preconfigured_layers(): void
+    {
+        $location = CocoaLocation::query()->create([
+            'program' => 'perluasan',
+            'kabupaten' => 'Bandar lampung',
+            'kecamatan' => 'way halim',
+            'desa' => 'way halim',
+            'nama_poktan' => 'Kelompok Tambahan',
+            'luas_lahan_ha' => 100,
+            'latitude' => -5.905209,
+            'longitude' => 105.718346,
+        ]);
+
+        $response = $this->getJson(route('map.cocoa-locations'))
+            ->assertOk()
+            ->assertJsonPath('type', 'FeatureCollection');
+
+        $feature = collect($response->json('features'))
+            ->firstWhere('properties.id', $location->id);
+
+        $this->assertNotNull($feature);
+        $this->assertSame('Bandar lampung', $feature['properties']['kabupaten']);
+        $this->assertSame([105.718346, -5.905209], $feature['geometry']['coordinates']);
+    }
+
     public function test_admin_can_create_edit_delete_and_publish_locations_to_the_map(): void
     {
         $this->seed(CocoaLocationSeeder::class);
@@ -75,8 +100,19 @@ class CocoaLocationCrudTest extends TestCase
             ->assertJsonPath('features.0.properties.nama_poktan', 'Binangun I')
             ->assertJsonPath('features.0.properties.luas_lahan_ha', 4)
             ->assertJsonPath('features.0.properties.varietas_benih', 'MCC 02')
+            ->assertJsonPath('features.0.properties.perlu_verifikasi', false)
             ->assertJsonPath('features.38.properties.koordinat_sumber', '-4.772769, 106.58475')
             ->assertJsonPath('features.38.properties.perlu_verifikasi', true);
+        $this->assertSame(39, CocoaLocation::query()
+            ->where('kabupaten', 'Lampung Tengah')
+            ->where('program', 'perluasan')
+            ->where('perlu_verifikasi', false)
+            ->count());
+        $this->assertSame(25, CocoaLocation::query()
+            ->where('kabupaten', 'Lampung Tengah')
+            ->where('program', 'perluasan')
+            ->where('perlu_verifikasi', true)
+            ->count());
         $this->assertSame(
             500.0,
             array_sum(array_column(array_column($lampungTengah->json('features'), 'properties'), 'luas_lahan_ha'))
@@ -98,12 +134,14 @@ class CocoaLocationCrudTest extends TestCase
             ->assertOk()
             ->assertSee('Tambah lokasi kakao')
             ->assertSee('coordinate-map')
-            ->assertSee('Klik lokasi yang tepat pada peta');
+            ->assertSee('Klik lokasi yang tepat pada peta')
+            ->assertSee('Pilih kabupaten/kota')
+            ->assertSee('Way Halim');
 
         $data = [
             'program' => 'perluasan',
-            'kabupaten' => 'Kabupaten Contoh',
-            'kecamatan' => 'Kecamatan Contoh',
+            'kabupaten' => 'Kota Bandar Lampung',
+            'kecamatan' => 'Way Halim',
             'desa' => 'Desa Contoh',
             'nama_poktan' => 'Kelompok Contoh',
             'luas_lahan_ha' => 12.5,
@@ -127,7 +165,7 @@ class CocoaLocationCrudTest extends TestCase
             ->assertSee('Ubah lokasi kakao');
 
         $this->getJson(route('map.cocoa-locations', [
-            'kabupaten' => 'Kabupaten Contoh',
+            'kabupaten' => 'Kota Bandar Lampung',
             'program' => 'perluasan',
         ]))
             ->assertOk()
@@ -153,8 +191,8 @@ class CocoaLocationCrudTest extends TestCase
         $this->from(route('admin.locations.create'))
             ->post(route('admin.locations.store'), [
                 'program' => 'perluasan',
-                'kabupaten' => 'Kabupaten Contoh',
-                'kecamatan' => 'Kecamatan Contoh',
+                'kabupaten' => 'Kota Bandar Lampung',
+                'kecamatan' => 'Way Halim',
                 'desa' => 'Desa Contoh',
                 'nama_poktan' => 'Kelompok Contoh',
                 'luas_lahan_ha' => 10,
@@ -162,6 +200,25 @@ class CocoaLocationCrudTest extends TestCase
             ])
             ->assertRedirect(route('admin.locations.create'))
             ->assertSessionHasErrors('longitude');
+
+        $this->assertDatabaseCount('cocoa_locations', 0);
+    }
+
+    public function test_subdistrict_must_belong_to_the_selected_district(): void
+    {
+        $this->actingAs($this->createAdmin());
+
+        $this->from(route('admin.locations.create'))
+            ->post(route('admin.locations.store'), [
+                'program' => 'perluasan',
+                'kabupaten' => 'Kota Bandar Lampung',
+                'kecamatan' => 'Natar',
+                'desa' => 'Desa Contoh',
+                'nama_poktan' => 'Kelompok Contoh',
+                'luas_lahan_ha' => 10,
+            ])
+            ->assertRedirect(route('admin.locations.create'))
+            ->assertSessionHasErrors('kecamatan');
 
         $this->assertDatabaseCount('cocoa_locations', 0);
     }

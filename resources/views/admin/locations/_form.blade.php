@@ -13,7 +13,24 @@
             </select>
             @error('program')<span class="field-error">{{ $message }}</span>@enderror
         </div>
-        @foreach (['kabupaten' => 'Kabupaten', 'kecamatan' => 'Kecamatan', 'desa' => 'Desa/kelurahan', 'nama_poktan' => 'Nama kelompok tani'] as $name => $label)
+        <div class="field">
+            <label for="kabupaten">Kabupaten/kota *</label>
+            <select id="kabupaten" name="kabupaten" data-current="{{ old('kabupaten', $location?->kabupaten) }}" required>
+                <option value="" selected disabled>Pilih kabupaten/kota</option>
+                @foreach ($administrativeAreas as $district => $subdistricts)
+                    <option value="{{ $district }}">{{ preg_replace('/^Kota /', '', $district) }}</option>
+                @endforeach
+            </select>
+            @error('kabupaten')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+        <div class="field">
+            <label for="kecamatan">Kecamatan *</label>
+            <select id="kecamatan" name="kecamatan" data-current="{{ old('kecamatan', $location?->kecamatan) }}" required disabled>
+                <option value="" selected disabled>Pilih kabupaten/kota terlebih dahulu</option>
+            </select>
+            @error('kecamatan')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+        @foreach (['desa' => 'Desa/kelurahan', 'nama_poktan' => 'Nama kelompok tani'] as $name => $label)
             <div class="field">
                 <label for="{{ $name }}">{{ $label }} *</label>
                 <input id="{{ $name }}" name="{{ $name }}" value="{{ old($name, $location?->$name) }}" maxlength="255" required>
@@ -85,6 +102,35 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
     (() => {
+        const districtSelect = document.getElementById('kabupaten');
+        const subdistrictSelect = document.getElementById('kecamatan');
+        const administrativeAreas = @json($administrativeAreas);
+        const normalizeAreaName = (value) => String(value || '')
+            .trim()
+            .toLocaleLowerCase('id-ID')
+            .replace(/^(kota|kabupaten)\s+/, '')
+            .replace(/\s+/g, ' ');
+        const matchingOptionValue = (select, value) => [...select.options]
+            .find((option) => option.value && normalizeAreaName(option.value) === normalizeAreaName(value))?.value || '';
+        const populateSubdistricts = (selectedName = '') => {
+            const district = districtSelect.value;
+            const names = administrativeAreas[district] || [];
+            subdistrictSelect.replaceChildren(new Option(
+                district ? 'Pilih kecamatan' : 'Pilih kabupaten/kota terlebih dahulu',
+                ''
+            ));
+            subdistrictSelect.disabled = names.length === 0;
+
+            names.forEach((name) => subdistrictSelect.add(new Option(name, name)));
+
+            const selectedValue = matchingOptionValue(subdistrictSelect, selectedName);
+            if (selectedValue) subdistrictSelect.value = selectedValue;
+        };
+        const selectedDistrict = matchingOptionValue(districtSelect, districtSelect.dataset.current);
+        if (selectedDistrict) districtSelect.value = selectedDistrict;
+        districtSelect.addEventListener('change', () => populateSubdistricts());
+        populateSubdistricts(subdistrictSelect.dataset.current);
+
         const mapElement = document.getElementById('coordinate-map');
         const status = document.getElementById('coordinate-map-status');
         const latitudeInput = document.getElementById('latitude');

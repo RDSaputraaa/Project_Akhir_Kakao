@@ -78,15 +78,20 @@
         .stat strong { display: block; font-size: 20px; letter-spacing: -.04em; }
         .stat span { display: block; margin-top: 4px; color: #7a877f; font-size: 10px; }
         .result-count { margin: 0; color: #627068; font-size: 11px; }
+        .spatial-analysis { margin-top: 14px; padding: 12px; border: 1px solid #dfe9df; border-radius: 11px; background: #f6f9f4; }
+        .spatial-analysis strong { display: block; color: #344a3c; font-size: 11px; }
+        .spatial-analysis p { margin: 5px 0 0; color: #68766e; font-size: 10px; line-height: 1.5; }
         .divider { height: 1px; margin: 19px 0; background: #edf0eb; }
-        .legend { display: flex; align-items: center; gap: 9px; color: #647168; font-size: 11px; line-height: 1.5; }
-        .legend-swatch { width: 17px; height: 17px; flex: 0 0 auto; border: 2px solid #fff; border-radius: 5px; background: linear-gradient(135deg, #e87968, #e7c55a 35%, #62b58a 68%, #768add); box-shadow: 0 0 0 1px #b8c5ba; }
-        .site-toggle { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 11px; border: 1px solid #e8ece5; border-radius: 11px; cursor: pointer; }
+        .layer-details { margin-top: 19px; border-top: 1px solid #edf0eb; }
+        .layer-details summary { padding: 14px 0 8px; color: #344a3c; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .layer-details summary small { display: block; margin-top: 4px; color: #7a877f; font-size: 10px; font-weight: 400; }
+        .layer-list { padding-top: 2px; }
+        .site-toggle { display: grid; grid-template-columns: 16px 12px minmax(0, 1fr); align-items: center; gap: 9px; margin-top: 8px; padding: 9px; border: 1px solid #e8ece5; border-radius: 11px; cursor: pointer; }
         .site-toggle input { width: 16px; height: 16px; margin: 0; accent-color: #8a4b2f; }
         .site-toggle-copy strong, .site-toggle-copy small { display: block; }
         .site-toggle-copy strong { color: #344a3c; font-size: 11px; }
         .site-toggle-copy small { margin-top: 3px; color: #7a877f; font-size: 10px; }
-        .site-status { margin: 8px 0 0; color: #718078; font-size: 10px; line-height: 1.5; }
+        .site-toggle-copy .site-status { margin-top: 4px; color: #718078; font-size: 9px; line-height: 1.4; }
         .site-marker-legend { width: 12px; height: 12px; flex: 0 0 auto; border: 2px solid #fff; border-radius: 50%; background: #8a4b2f; box-shadow: 0 0 0 1px #8a4b2f; }
         .site-marker-legend-south { background: #2f6d8a; box-shadow: 0 0 0 1px #2f6d8a; }
         .site-marker-legend-west-rejuvenation { background: #6a8f3c; box-shadow: 0 0 0 1px #6a8f3c; }
@@ -95,7 +100,7 @@
         .site-marker-legend-tubaba { background: #267f8f; box-shadow: 0 0 0 1px #267f8f; }
         .site-marker-legend-lampung-timur { background: #6d5aa5; box-shadow: 0 0 0 1px #6d5aa5; }
         .site-marker-legend-lampung-tengah { background: #c4872b; box-shadow: 0 0 0 1px #c4872b; }
-        .site-legend { margin-top: 12px; }
+        .site-marker-legend-database { background: #d94f4f; box-shadow: 0 0 0 1px #d94f4f; }
         .source-note { margin: 16px 0 0; color: #869189; font-size: 10px; line-height: 1.6; }
         .map-card { position: relative; min-height: 570px; }
         #map { position: absolute; inset: 0; min-height: 570px; background: #edf2eb; }
@@ -156,7 +161,7 @@
             </span>
             SIG LAMPUNG
         </div>
-        <nav class="topbar-actions" aria-label="Pengelolaan lokasi">
+        <nav class="topbar-actions" aria-label="Navigasi peta dan data">
             @if (auth()->check() && auth()->user()->is_admin)
                 <a class="topbar-action" href="{{ route('admin.locations.create') }}">+ Tambah titik</a>
                 <a class="topbar-action" href="{{ route('admin.locations.index') }}">Kelola data</a>
@@ -170,7 +175,7 @@
         <section class="intro">
             <p class="eyebrow">Sistem Informasi Geografis</p>
             <h1>Peta Administrasi Lampung</h1>
-            <p class="subtitle">Peta lokasi kakao di Way Kanan, Lampung Selatan, Lampung Barat, Mesuji, Lampung Tengah, dan Tulang Bawang Barat beserta batas administrasinya.</p>
+            <p class="subtitle">Peta lokasi kakao dari database beserta batas administrasi kabupaten/kota, kecamatan, dan desa di Provinsi Lampung.</p>
         </section>
 
         <section class="workspace" aria-label="Peta administrasi kecamatan">
@@ -190,59 +195,63 @@
                     <div class="stat"><strong id="current-level">—</strong><span>LEVEL PETA</span></div>
                 </div>
                 <p class="result-count" id="result-count" aria-live="polite">Memuat data peta...</p>
+                <section class="spatial-analysis" aria-labelledby="spatial-analysis-title">
+                    <strong id="spatial-analysis-title">Analisis titik dalam wilayah</strong>
+                    <p id="spatial-analysis-status" aria-live="polite">Klik poligon kabupaten, kecamatan, atau desa untuk menghitung titik kakao di dalam batasnya.</p>
+                </section>
 
-                <div class="divider"></div>
-                <div class="legend"><span class="legend-swatch"></span><span>Warna mengikuti kabupaten/kota yang dipilih</span></div>
-                <label class="site-toggle" for="cocoa-sites-toggle">
-                    <input id="cocoa-sites-toggle" type="checkbox" checked>
-                    <span class="site-toggle-copy"><strong>Kakao · Way Kanan</strong><small>Usulan CPCL Tahun Anggaran 2026</small></span>
-                </label>
-                <p class="site-status" id="site-status" aria-live="polite">Memuat titik lokasi...</p>
-                <div class="legend site-legend"><span class="site-marker-legend"></span><span>Lokasi kelompok tani</span></div>
-                <label class="site-toggle" for="rejuvenation-sites-toggle">
-                    <input id="rejuvenation-sites-toggle" type="checkbox" checked>
-                    <span class="site-toggle-copy"><strong>Kakao · Lampung Selatan</strong><small>Program peremajaan Tahun Anggaran 2026</small></span>
-                </label>
-                <p class="site-status" id="rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</p>
-                <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-south"></span><span>Lokasi kelompok tani</span></div>
-                <label class="site-toggle" for="west-rejuvenation-sites-toggle">
-                    <input id="west-rejuvenation-sites-toggle" type="checkbox" checked>
-                    <span class="site-toggle-copy"><strong>Kakao · Lampung Barat</strong><small>Program peremajaan Tahun Anggaran 2026</small></span>
-                </label>
-                <p class="site-status" id="west-rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</p>
-                <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-west-rejuvenation"></span><span>Lokasi kelompok tani</span></div>
-                <label class="site-toggle" for="west-expansion-sites-toggle">
-                    <input id="west-expansion-sites-toggle" type="checkbox" checked>
-                    <span class="site-toggle-copy"><strong>Kakao · Lampung Barat</strong><small>Program perluasan Tahun Anggaran 2026</small></span>
-                </label>
-                <p class="site-status" id="west-expansion-site-status" aria-live="polite">Memuat titik lokasi...</p>
-                <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-west-expansion"></span><span>Lokasi kelompok tani</span></div>
-                <label class="site-toggle" for="mesuji-expansion-sites-toggle">
-                    <input id="mesuji-expansion-sites-toggle" type="checkbox" checked>
-                    <span class="site-toggle-copy"><strong>Kakao · Mesuji</strong><small>Program perluasan Tahun Anggaran 2026</small></span>
-                </label>
-                <p class="site-status" id="mesuji-expansion-site-status" aria-live="polite">Memuat titik lokasi...</p>
-                <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-mesuji"></span><span>Lokasi kelompok tani</span></div>
-                <label class="site-toggle" for="tubaba-expansion-sites-toggle">
-                    <input id="tubaba-expansion-sites-toggle" type="checkbox" checked>
-                    <span class="site-toggle-copy"><strong>Kakao · Tulang Bawang Barat</strong><small>Program perluasan Tahun Anggaran 2026</small></span>
-                </label>
-                <p class="site-status" id="tubaba-expansion-site-status" aria-live="polite">Memuat titik lokasi...</p>
-                <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-tubaba"></span><span>Lokasi kelompok tani</span></div>
-                <label class="site-toggle" for="lampung-timur-rejuvenation-sites-toggle">
-                    <input id="lampung-timur-rejuvenation-sites-toggle" type="checkbox" checked>
-                    <span class="site-toggle-copy"><strong>Kakao · Lampung Timur</strong><small>Program peremajaan Tahun Anggaran 2026</small></span>
-                </label>
-                <p class="site-status" id="lampung-timur-rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</p>
-                <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-lampung-timur"></span><span>Lokasi kelompok tani</span></div>
-                <label class="site-toggle" for="lampung-tengah-expansion-sites-toggle">
-                    <input id="lampung-tengah-expansion-sites-toggle" type="checkbox" checked>
-                    <span class="site-toggle-copy"><strong>Kakao · Lampung Tengah</strong><small>Program perluasan Tahun Anggaran 2026</small></span>
-                </label>
-                <p class="site-status" id="lampung-tengah-expansion-site-status" aria-live="polite">Memuat titik lokasi...</p>
-                <div class="legend site-legend"><span class="site-marker-legend site-marker-legend-lampung-tengah"></span><span>Lokasi kelompok tani</span></div>
-                <p class="source-note">Data batas wilayah berasal dari shapefile kabupaten, kecamatan, dan desa. Peta dasar dari OpenStreetMap.</p>
-                <p class="source-note">Lampiran Tulang Bawang Barat mencantumkan total 844,635 ha, sedangkan 45 baris yang tersedia berjumlah 837,635 ha; nomor 10 tidak tercantum.</p>
+                <details class="layer-details">
+                    <summary>Layer lokasi kakao<small>Atur layer titik yang ditampilkan</small></summary>
+                    <div class="layer-list">
+                        <label class="site-toggle" for="cocoa-sites-toggle">
+                            <input id="cocoa-sites-toggle" type="checkbox" checked>
+                            <span class="site-marker-legend"></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Way Kanan</strong><small>Usulan CPCL Tahun Anggaran 2026</small><small class="site-status" id="site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                        </label>
+                        <label class="site-toggle" for="rejuvenation-sites-toggle">
+                            <input id="rejuvenation-sites-toggle" type="checkbox" checked>
+                            <span class="site-marker-legend site-marker-legend-south"></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Lampung Selatan</strong><small>Program peremajaan Tahun Anggaran 2026</small><small class="site-status" id="rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                        </label>
+                        <label class="site-toggle" for="west-rejuvenation-sites-toggle">
+                            <input id="west-rejuvenation-sites-toggle" type="checkbox" checked>
+                            <span class="site-marker-legend site-marker-legend-west-rejuvenation"></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Lampung Barat</strong><small>Program peremajaan Tahun Anggaran 2026</small><small class="site-status" id="west-rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                        </label>
+                        <label class="site-toggle" for="west-expansion-sites-toggle">
+                            <input id="west-expansion-sites-toggle" type="checkbox" checked>
+                            <span class="site-marker-legend site-marker-legend-west-expansion"></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Lampung Barat</strong><small>Program perluasan Tahun Anggaran 2026</small><small class="site-status" id="west-expansion-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                        </label>
+                        <label class="site-toggle" for="mesuji-expansion-sites-toggle">
+                            <input id="mesuji-expansion-sites-toggle" type="checkbox" checked>
+                            <span class="site-marker-legend site-marker-legend-mesuji"></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Mesuji</strong><small>Program perluasan Tahun Anggaran 2026</small><small class="site-status" id="mesuji-expansion-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                        </label>
+                        <label class="site-toggle" for="tubaba-expansion-sites-toggle">
+                            <input id="tubaba-expansion-sites-toggle" type="checkbox" checked>
+                            <span class="site-marker-legend site-marker-legend-tubaba"></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Tulang Bawang Barat</strong><small>Program perluasan Tahun Anggaran 2026</small><small class="site-status" id="tubaba-expansion-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                        </label>
+                        <label class="site-toggle" for="lampung-timur-rejuvenation-sites-toggle">
+                            <input id="lampung-timur-rejuvenation-sites-toggle" type="checkbox" checked>
+                            <span class="site-marker-legend site-marker-legend-lampung-timur"></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Lampung Timur</strong><small>Program peremajaan Tahun Anggaran 2026</small><small class="site-status" id="lampung-timur-rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                        </label>
+                        <label class="site-toggle" for="lampung-tengah-expansion-sites-toggle">
+                            <input id="lampung-tengah-expansion-sites-toggle" type="checkbox" checked>
+                            <span class="site-marker-legend site-marker-legend-lampung-tengah"></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Lampung Tengah</strong><small>Program perluasan Tahun Anggaran 2026</small><small class="site-status" id="lampung-tengah-expansion-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                        </label>
+                        <label class="site-toggle" id="additional-sites-toggle-row" for="additional-sites-toggle" hidden>
+                            <input id="additional-sites-toggle" type="checkbox" checked>
+                            <span class="site-marker-legend site-marker-legend-database"></span>
+                            <span class="site-toggle-copy"><strong>Lokasi tambahan</strong><small>Data admin di luar layer utama</small><small class="site-status" id="additional-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                        </label>
+                        <p class="source-note">Data batas wilayah berasal dari shapefile kabupaten, kecamatan, dan desa. Peta dasar dari OpenStreetMap.</p>
+                        <p class="source-note">Lampiran Tulang Bawang Barat mencantumkan total 844,635 ha, sedangkan 45 baris yang tersedia berjumlah 837,635 ha; nomor 10 tidak tercantum.</p>
+                    </div>
+                </details>
             </aside>
 
             <div class="map-card">
@@ -267,6 +276,7 @@
         const searchInput = document.getElementById('search');
         const searchLabel = document.getElementById('search-label');
         const resultCount = document.getElementById('result-count');
+        const spatialAnalysisStatus = document.getElementById('spatial-analysis-status');
         const breadcrumbs = document.getElementById('breadcrumbs');
         const cocoaSitesToggle = document.getElementById('cocoa-sites-toggle');
         const siteStatus = document.getElementById('site-status');
@@ -284,8 +294,22 @@
         const lampungTimurRejuvenationSiteStatus = document.getElementById('lampung-timur-rejuvenation-site-status');
         const lampungTengahExpansionSitesToggle = document.getElementById('lampung-tengah-expansion-sites-toggle');
         const lampungTengahExpansionSiteStatus = document.getElementById('lampung-tengah-expansion-site-status');
+        const additionalSitesToggle = document.getElementById('additional-sites-toggle');
+        const additionalSitesToggleRow = document.getElementById('additional-sites-toggle-row');
+        const additionalSiteStatus = document.getElementById('additional-site-status');
         const dataBase = @json(asset('data'));
         const cocoaLocationsUrl = @json(route('map.cocoa-locations', [], false));
+        const cocoaLocationSources = [
+            ['Way Kanan', 'perluasan'],
+            ['Lampung Selatan', 'peremajaan'],
+            ['Lampung Barat', 'peremajaan'],
+            ['Lampung Barat', 'perluasan'],
+            ['Mesuji', 'perluasan'],
+            ['Tulang Bawang Barat', 'perluasan'],
+            ['Lampung Timur', 'peremajaan'],
+            ['Lampung Tengah', 'perluasan']
+        ];
+        const cocoaGeoJSONRequests = new Map();
         const districtColors = new Map();
         const districtCache = new Map();
         const villageCache = new Map();
@@ -299,11 +323,13 @@
         let tubabaExpansionLayer = null;
         let lampungTimurRejuvenationLayer = null;
         let lampungTengahExpansionLayer = null;
+        let additionalCocoaLayer = null;
         let activeLayers = [];
         let activeLevel = 'kabupaten';
         let selectedDistrict = null;
         let selectedKecamatan = null;
         let navigationRequest = 0;
+        let spatialAnalysisRequest = 0;
 
         const levels = {
             kabupaten: { label: 'Kabupaten/kota', plural: 'kabupaten/kota', tag: 'Kabupaten/kota · klik untuk melihat kecamatan' },
@@ -333,21 +359,95 @@
 
             return geojson;
         };
-        const loadCocoaGeoJSON = async (kabupaten, program) => {
-            const url = new URL(cocoaLocationsUrl, window.location.href);
-            url.searchParams.set('kabupaten', kabupaten);
-            url.searchParams.set('program', program);
-            const response = await fetch(url);
-            if (!response.ok) {
-                throw new Error(`Data lokasi kakao ${kabupaten} tidak dapat dimuat (HTTP ${response.status}).`);
+        const loadCocoaGeoJSON = (kabupaten = null, program = null) => {
+            const key = `${kabupaten || ''}|${program || ''}`;
+            if (!cocoaGeoJSONRequests.has(key)) {
+                const request = (async () => {
+                    const url = new URL(cocoaLocationsUrl, window.location.href);
+                    if (kabupaten) url.searchParams.set('kabupaten', kabupaten);
+                    if (program) url.searchParams.set('program', program);
+                    const response = await fetch(url);
+                    if (!response.ok) {
+                        throw new Error(`Data lokasi kakao${kabupaten ? ` ${kabupaten}` : ''} tidak dapat dimuat (HTTP ${response.status}).`);
+                    }
+
+                    const geojson = await response.json();
+                    if (geojson.type !== 'FeatureCollection' || !Array.isArray(geojson.features)) {
+                        throw new Error(`Data lokasi kakao${kabupaten ? ` ${kabupaten}` : ''} tidak valid.`);
+                    }
+
+                    return geojson;
+                })();
+                cocoaGeoJSONRequests.set(key, request);
             }
 
-            const geojson = await response.json();
-            if (geojson.type !== 'FeatureCollection' || !Array.isArray(geojson.features)) {
-                throw new Error(`Data lokasi kakao ${kabupaten} tidak valid.`);
+            return cocoaGeoJSONRequests.get(key);
+        };
+        const cocoaLocationsReady = loadCocoaGeoJSON()
+            .catch((error) => {
+                console.error('Gagal menyiapkan data analisis spasial:', error);
+                return { error };
+            });
+        const pointInRing = (point, ring) => {
+            let inside = false;
+            const [longitude, latitude] = point;
+            for (let index = 0, previous = ring.length - 1; index < ring.length; previous = index++) {
+                const [currentLongitude, currentLatitude] = ring[index];
+                const [previousLongitude, previousLatitude] = ring[previous];
+                const crossesLatitude = (currentLatitude > latitude) !== (previousLatitude > latitude);
+                if (
+                    crossesLatitude
+                    && longitude < ((previousLongitude - currentLongitude) * (latitude - currentLatitude))
+                        / (previousLatitude - currentLatitude) + currentLongitude
+                ) {
+                    inside = !inside;
+                }
             }
 
-            return geojson;
+            return inside;
+        };
+        const pointInPolygon = (point, rings) => (
+            rings.length > 0
+            && pointInRing(point, rings[0])
+            && !rings.slice(1).some((ring) => pointInRing(point, ring))
+        );
+        const pointInGeometry = (point, geometry) => {
+            if (geometry?.type === 'Polygon') {
+                return pointInPolygon(point, geometry.coordinates);
+            }
+            if (geometry?.type === 'MultiPolygon') {
+                return geometry.coordinates.some((polygon) => pointInPolygon(point, polygon));
+            }
+
+            return false;
+        };
+        const analyzeRegion = async (feature) => {
+            const request = ++spatialAnalysisRequest;
+            const properties = feature.properties || {};
+            const regionName = properties.nama || 'wilayah terpilih';
+            spatialAnalysisStatus.textContent = `Menghitung titik kakao di dalam batas ${regionName}...`;
+
+            try {
+                const data = await cocoaLocationsReady;
+                if (data.error) {
+                    throw data.error;
+                }
+                if (request !== spatialAnalysisRequest) return;
+
+                const locations = data.features.filter((location) => (
+                    location.geometry?.type === 'Point'
+                    && pointInGeometry(location.geometry.coordinates, feature.geometry)
+                ));
+                const totalArea = locations.reduce(
+                    (total, location) => total + Number(location.properties?.luas_lahan_ha || 0),
+                    0
+                );
+                spatialAnalysisStatus.textContent = `${locations.length.toLocaleString('id-ID')} titik kakao · ${totalArea.toLocaleString('id-ID')} ha berada di dalam batas ${regionName}. Semua program kakao dihitung berdasarkan geometri.`;
+            } catch (error) {
+                if (request !== spatialAnalysisRequest) return;
+                console.error(`Analisis spasial gagal untuk ${regionName}:`, error);
+                spatialAnalysisStatus.textContent = `Analisis ${regionName} gagal: ${error.message}`;
+            }
         };
         const createPopup = (properties) => {
             const content = document.createElement('div');
@@ -474,6 +574,11 @@
             if (lampungTengahExpansionSitesToggle.checked) lampungTengahExpansionLayer.addTo(map).bringToFront();
             else map.removeLayer(lampungTengahExpansionLayer);
         };
+        const updateAdditionalCocoaVisibility = () => {
+            if (!additionalCocoaLayer) return;
+            if (additionalSitesToggle.checked) additionalCocoaLayer.addTo(map).bringToFront();
+            else map.removeLayer(additionalCocoaLayer);
+        };
         const renderBreadcrumbs = () => {
             breadcrumbs.replaceChildren();
             const addCrumb = (label, action, isCurrent) => {
@@ -564,11 +669,18 @@
                     });
 
                     if (level === 'kabupaten') {
-                        layer.on('click', () => showKecamatan(feature.properties));
+                        layer.on('click', () => {
+                            analyzeRegion(feature);
+                            showKecamatan(feature.properties);
+                        });
                     } else if (level === 'kecamatan') {
-                        layer.on('click', () => showDesa(feature.properties));
+                        layer.on('click', () => {
+                            analyzeRegion(feature);
+                            showDesa(feature.properties);
+                        });
                     } else {
                         layer.bindPopup(() => createPopup(feature.properties || {}));
+                        layer.on('click', () => analyzeRegion(feature));
                     }
                 }
             });
@@ -661,7 +773,33 @@
         tubabaExpansionSitesToggle.addEventListener('change', updateTubabaExpansionVisibility);
         lampungTimurRejuvenationSitesToggle.addEventListener('change', updateLampungTimurRejuvenationVisibility);
         lampungTengahExpansionSitesToggle.addEventListener('change', updateLampungTengahExpansionVisibility);
+        additionalSitesToggle.addEventListener('change', updateAdditionalCocoaVisibility);
         resultCount.textContent = 'Memuat batas kabupaten/kota...';
+        loadCocoaGeoJSON()
+            .then((geojson) => {
+                const configuredSources = new Set(cocoaLocationSources.map(([kabupaten, program]) => `${kabupaten}|${program}`));
+                const additionalFeatures = geojson.features.filter((feature) => (
+                    !configuredSources.has(`${feature.properties?.kabupaten}|${feature.properties?.program}`)
+                ));
+                if (additionalFeatures.length === 0) return;
+
+                const mappedCount = additionalFeatures.filter((feature) => feature.geometry?.type === 'Point').length;
+                const totalArea = additionalFeatures.reduce(
+                    (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),
+                    0
+                );
+                const reviewCount = additionalFeatures.filter((feature) => feature.properties?.perlu_verifikasi).length;
+                additionalCocoaLayer = createCocoaLayer({ features: additionalFeatures }, '#d94f4f');
+                additionalSitesToggleRow.hidden = false;
+                additionalSiteStatus.textContent = `${additionalFeatures.length.toLocaleString('id-ID')} lokasi · ${totalArea.toLocaleString('id-ID')} ha${mappedCount < additionalFeatures.length ? ` · ${mappedCount} bertitik, ${additionalFeatures.length - mappedCount} tanpa koordinat` : ''}${reviewCount ? ` · ${reviewCount} perlu verifikasi` : ''}`;
+                updateAdditionalCocoaVisibility();
+            })
+            .catch((error) => {
+                console.error('Gagal memuat lokasi tambahan:', error);
+                additionalSitesToggleRow.hidden = false;
+                additionalSiteStatus.textContent = `Titik tambahan gagal dimuat: ${error.message}`;
+                additionalSitesToggle.disabled = true;
+            });
         loadCocoaGeoJSON('Way Kanan', 'perluasan')
             .then((geojson) => {
                 const totalArea = geojson.features.reduce(
