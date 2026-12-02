@@ -43,13 +43,15 @@ $kecamatan->produksiKakao()->create([
 
 Di halaman utama, klik poligon kabupaten/kota untuk melihat kecamatannya. Klik poligon kecamatan untuk melihat desa/kelurahan; breadcrumb di panel dapat digunakan untuk kembali ke tingkat sebelumnya. Layer peta dimuat saat dibutuhkan dari GeoJSON terkompresi di `public/data`.
 
-Peta juga menampilkan lokasi program kakao dari database: Way Kanan, Lampung Selatan, Lampung Barat, dan Mesuji. Klik titik untuk melihat nama kelompok, kabupaten, desa, kecamatan, luas lahan, jumlah benih, varietas, HOK, dan koordinat. Data awal diimpor dari GeoJSON sumber; setelahnya database menjadi sumber data untuk peta dan perubahan dilakukan melalui halaman pengelolaan. NIK dan nomor telepon tidak disimpan.
+Peta juga menampilkan lokasi program kakao dari database: Way Kanan, Lampung Selatan, Lampung Barat, Mesuji, dan Tulang Bawang Barat. Klik titik untuk melihat nama kelompok, kabupaten, desa, kecamatan, luas lahan, jumlah benih, varietas, HOK, dan koordinat. Data awal diimpor dari GeoJSON sumber; setelahnya database menjadi sumber data untuk peta dan perubahan dilakukan melalui halaman pengelolaan. NIK dan nomor telepon tidak disimpan.
 
 Layer Lampung Selatan menampilkan 48 lokasi peremajaan dari tabel Tahun Anggaran 2026, dengan total luas 500 ha. Dua kelompok dengan koordinat yang sama ditampilkan bersama dalam satu popup. Tujuh titik yang koordinatnya ambigu atau tidak cocok dengan batas administrasi pada peta ditandai untuk diverifikasi.
 
 Kabupaten Lampung Barat memiliki dua layer terpisah dari dokumen Tahun Anggaran 2026: 19 lokasi peremajaan dengan total 500 ha dan 25 lokasi perluasan dengan total 1.400 ha. Koordinat yang memiliki format ambigu ditandai untuk diverifikasi; satu lokasi peremajaan dengan bujur 140.25936 E tidak ditampilkan sebagai titik sampai koordinat sumber dikonfirmasi. Beberapa titik lain memakai normalisasi yang dicatat pada popup dan tetap perlu diverifikasi.
 
 Layer perluasan kakao Mesuji dari dokumen CPCL Tahun Anggaran 2026 memuat 53 kelompok dengan total 1.200 ha, 1.200.000 benih, dan 15.600 HOK. Empat koordinat sumber yang tidak valid atau menyimpang tidak dipetakan dan ditandai untuk verifikasi. Dokumen CPCL Mesuji terbitan Juli 2026 memuat 10 kelompok seluas 200 ha tanpa koordinat, sehingga tidak dimasukkan sebagai titik peta.
+
+Layer perluasan kakao Tulang Bawang Barat berasal dari lampiran CPCL Tahun Anggaran 2026. Ada 45 baris bernomor (nomor 10 tidak tercantum), dengan luas baris yang tersedia 837,635 ha; dokumen mencantumkan total 844,635 ha. Semua 45 lokasi ditampilkan di dalam poligon desa masing-masing. Untuk 23 entri yang koordinat dokumennya tidak sesuai dengan desa, peta memakai titik representatif di dalam poligon desa; koordinat sumber tetap disimpan dan entri ditandai untuk membedakan titik perkiraan dari lokasi kebun terukur. Luas lahan dan HOK disimpan hingga tiga angka desimal agar sesuai sumber.
 
 Sebanyak 15 desa/kelurahan tanpa kode kecamatan pada shapefile tidak dimasukkan ke tampilan bertingkat karena hubungan induknya tidak dapat dipastikan.
 

@@ -30,7 +30,7 @@ class CocoaLocation extends Model
         return [
             'luas_lahan_ha' => 'float',
             'jumlah_benih_batang' => 'integer',
-            'hok' => 'integer',
+            'hok' => 'float',
             'latitude' => 'float',
             'longitude' => 'float',
             'perlu_verifikasi' => 'boolean',

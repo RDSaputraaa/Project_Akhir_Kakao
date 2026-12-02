@@ -33,7 +33,7 @@ class CocoaLocationCrudTest extends TestCase
     public function test_admin_can_create_edit_delete_and_publish_locations_to_the_map(): void
     {
         $this->seed(CocoaLocationSeeder::class);
-        $this->assertDatabaseCount('cocoa_locations', 163);
+        $this->assertDatabaseCount('cocoa_locations', 208);
         $this->getJson(route('map.cocoa-locations', [
             'kabupaten' => 'Mesuji',
             'program' => 'perluasan',
@@ -41,6 +41,28 @@ class CocoaLocationCrudTest extends TestCase
             ->assertOk()
             ->assertJsonCount(53, 'features')
             ->assertJsonPath('features.0.properties.program', 'perluasan');
+
+        $this->getJson(route('map.cocoa-locations', [
+            'kabupaten' => 'Tulang Bawang Barat',
+            'program' => 'perluasan',
+        ]))
+            ->assertOk()
+            ->assertJsonCount(45, 'features')
+            ->assertJsonPath('features.0.properties.perlu_verifikasi', true)
+            ->assertJsonPath('features.0.geometry.type', 'Point')
+            ->assertJsonPath('features.0.geometry.coordinates.0', 105.1345777)
+            ->assertJsonPath('features.0.geometry.coordinates.1', -4.600477)
+            ->assertJsonPath('features.0.properties.koordinat_sumber', '-4.3614838, 105.80528')
+            ->assertJsonPath('features.2.geometry.coordinates.0', 105.1560406)
+            ->assertJsonPath('features.2.properties.perlu_verifikasi', true);
+        $this->assertSame(45, CocoaLocation::query()
+            ->where('kabupaten', 'Tulang Bawang Barat')
+            ->whereNotNull('latitude')
+            ->count());
+        $this->assertSame(23, CocoaLocation::query()
+            ->where('kabupaten', 'Tulang Bawang Barat')
+            ->where('perlu_verifikasi', true)
+            ->count());
 
         $this->actingAs($this->createAdmin());
         $this->get(route('admin.locations.index'))
@@ -127,7 +149,7 @@ class CocoaLocationCrudTest extends TestCase
 
         $this->seed(CocoaLocationSeeder::class);
 
-        $this->assertDatabaseCount('cocoa_locations', 162);
+        $this->assertDatabaseCount('cocoa_locations', 207);
     }
 
     public function test_only_admin_accounts_can_log_in_to_the_management_area(): void
@@ -142,7 +164,8 @@ class CocoaLocationCrudTest extends TestCase
         $this->get(route('map'))
             ->assertOk()
             ->assertSee('+ Tambah titik')
-            ->assertSee('Kelola data');
+            ->assertSee('Kelola data')
+            ->assertSee('Kakao · Tulang Bawang Barat');
 
         $this->post(route('logout'))->assertRedirect(route('map'));
         $this->assertGuest();

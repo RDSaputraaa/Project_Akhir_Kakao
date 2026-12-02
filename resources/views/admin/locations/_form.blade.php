@@ -22,7 +22,7 @@
         @endforeach
         <div class="field">
             <label for="luas_lahan_ha">Luas lahan (ha) *</label>
-            <input id="luas_lahan_ha" name="luas_lahan_ha" type="number" min="0.01" step="0.01" value="{{ old('luas_lahan_ha', $location?->luas_lahan_ha) }}" required>
+            <input id="luas_lahan_ha" name="luas_lahan_ha" type="number" min="0.001" step="0.001" value="{{ old('luas_lahan_ha', $location?->luas_lahan_ha) }}" required>
             @error('luas_lahan_ha')<span class="field-error">{{ $message }}</span>@enderror
         </div>
         <div class="field">
@@ -37,7 +37,7 @@
         </div>
         <div class="field">
             <label for="hok">Tenaga kerja (HOK)</label>
-            <input id="hok" name="hok" type="number" min="0" step="1" value="{{ old('hok', $location?->hok) }}">
+            <input id="hok" name="hok" type="number" min="0" step="0.001" value="{{ old('hok', $location?->hok) }}">
             @error('hok')<span class="field-error">{{ $message }}</span>@enderror
         </div>
         <div class="field wide">
