@@ -33,7 +33,7 @@ class CocoaLocationCrudTest extends TestCase
     public function test_admin_can_create_edit_delete_and_publish_locations_to_the_map(): void
     {
         $this->seed(CocoaLocationSeeder::class);
-        $this->assertDatabaseCount('cocoa_locations', 208);
+        $this->assertDatabaseCount('cocoa_locations', 250);
         $this->getJson(route('map.cocoa-locations', [
             'kabupaten' => 'Mesuji',
             'program' => 'perluasan',
@@ -55,6 +55,17 @@ class CocoaLocationCrudTest extends TestCase
             ->assertJsonPath('features.0.properties.koordinat_sumber', '-4.3614838, 105.80528')
             ->assertJsonPath('features.2.geometry.coordinates.0', 105.1560406)
             ->assertJsonPath('features.2.properties.perlu_verifikasi', true);
+        $this->getJson(route('map.cocoa-locations', [
+            'kabupaten' => 'Lampung Timur',
+            'program' => 'peremajaan',
+        ]))
+            ->assertOk()
+            ->assertJsonCount(42, 'features')
+            ->assertJsonPath('features.0.properties.nama_poktan', 'Mahligai Jaya I')
+            ->assertJsonPath('features.0.properties.perlu_verifikasi', true)
+            ->assertJsonPath('features.0.geometry.type', 'Point')
+            ->assertJsonPath('features.0.geometry.coordinates.0', 105.789868)
+            ->assertJsonPath('features.0.geometry.coordinates.1', -5.349081);
         $this->assertSame(45, CocoaLocation::query()
             ->where('kabupaten', 'Tulang Bawang Barat')
             ->whereNotNull('latitude')
@@ -149,7 +160,7 @@ class CocoaLocationCrudTest extends TestCase
 
         $this->seed(CocoaLocationSeeder::class);
 
-        $this->assertDatabaseCount('cocoa_locations', 207);
+        $this->assertDatabaseCount('cocoa_locations', 249);
     }
 
     public function test_only_admin_accounts_can_log_in_to_the_management_area(): void
@@ -165,7 +176,8 @@ class CocoaLocationCrudTest extends TestCase
             ->assertOk()
             ->assertSee('+ Tambah titik')
             ->assertSee('Kelola data')
-            ->assertSee('Kakao · Tulang Bawang Barat');
+            ->assertSee('Kakao · Tulang Bawang Barat')
+            ->assertSee('Kakao · Lampung Timur');
 
         $this->post(route('logout'))->assertRedirect(route('map'));
         $this->assertGuest();
