@@ -1,0 +1,166 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\CocoaLocation;
+use App\Models\User;
+use Database\Seeders\CocoaLocationSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class CocoaLocationCrudTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_map_data_is_public_and_management_requires_an_admin_login(): void
+    {
+        $this->getJson(route('map.cocoa-locations', [
+            'kabupaten' => 'Mesuji',
+            'program' => 'perluasan',
+        ]))
+            ->assertOk()
+            ->assertJsonPath('type', 'FeatureCollection')
+            ->assertJsonCount(0, 'features');
+
+        $this->get(route('admin.locations.index'))
+            ->assertRedirect(route('login'));
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.locations.index'))
+            ->assertForbidden();
+    }
+
+    public function test_admin_can_create_edit_delete_and_publish_locations_to_the_map(): void
+    {
+        $this->seed(CocoaLocationSeeder::class);
+        $this->assertDatabaseCount('cocoa_locations', 163);
+        $this->getJson(route('map.cocoa-locations', [
+            'kabupaten' => 'Mesuji',
+            'program' => 'perluasan',
+        ]))
+            ->assertOk()
+            ->assertJsonCount(53, 'features')
+            ->assertJsonPath('features.0.properties.program', 'perluasan');
+
+        $this->actingAs($this->createAdmin());
+        $this->get(route('admin.locations.index'))
+            ->assertOk()
+            ->assertSee('Data lokasi kakao');
+        $this->get(route('admin.locations.create'))
+            ->assertOk()
+            ->assertSee('Tambah lokasi kakao')
+            ->assertSee('coordinate-map')
+            ->assertSee('Klik lokasi yang tepat pada peta');
+
+        $data = [
+            'program' => 'perluasan',
+            'kabupaten' => 'Kabupaten Contoh',
+            'kecamatan' => 'Kecamatan Contoh',
+            'desa' => 'Desa Contoh',
+            'nama_poktan' => 'Kelompok Contoh',
+            'luas_lahan_ha' => 12.5,
+            'jumlah_benih_batang' => 12500,
+            'varietas_benih' => 'MCC 02',
+            'hok' => 162,
+            'latitude' => -4.1234,
+            'longitude' => 105.2345,
+        ];
+
+        $this->post(route('admin.locations.store'), $data)
+            ->assertRedirect(route('admin.locations.index'));
+
+        $location = CocoaLocation::query()->where('nama_poktan', 'Kelompok Contoh')->firstOrFail();
+        $this->assertDatabaseHas('cocoa_locations', [
+            'id' => $location->id,
+            'luas_lahan_ha' => 12.5,
+        ]);
+        $this->get(route('admin.locations.edit', $location))
+            ->assertOk()
+            ->assertSee('Ubah lokasi kakao');
+
+        $this->getJson(route('map.cocoa-locations', [
+            'kabupaten' => 'Kabupaten Contoh',
+            'program' => 'perluasan',
+        ]))
+            ->assertOk()
+            ->assertJsonPath('features.0.properties.nama_poktan', 'Kelompok Contoh')
+            ->assertJsonPath('features.0.geometry.coordinates.0', 105.2345);
+
+        $this->put(route('admin.locations.update', $location), [...$data, 'nama_poktan' => 'Kelompok Diperbarui'])
+            ->assertRedirect(route('admin.locations.index'));
+        $this->assertDatabaseHas('cocoa_locations', [
+            'id' => $location->id,
+            'nama_poktan' => 'Kelompok Diperbarui',
+        ]);
+
+        $this->delete(route('admin.locations.destroy', $location))
+            ->assertRedirect(route('admin.locations.index'));
+        $this->assertDatabaseMissing('cocoa_locations', ['id' => $location->id]);
+    }
+
+    public function test_admin_cannot_save_only_one_coordinate(): void
+    {
+        $this->actingAs($this->createAdmin());
+
+        $this->from(route('admin.locations.create'))
+            ->post(route('admin.locations.store'), [
+                'program' => 'perluasan',
+                'kabupaten' => 'Kabupaten Contoh',
+                'kecamatan' => 'Kecamatan Contoh',
+                'desa' => 'Desa Contoh',
+                'nama_poktan' => 'Kelompok Contoh',
+                'luas_lahan_ha' => 10,
+                'latitude' => -4.1,
+            ])
+            ->assertRedirect(route('admin.locations.create'))
+            ->assertSessionHasErrors('longitude');
+
+        $this->assertDatabaseCount('cocoa_locations', 0);
+    }
+
+    public function test_legacy_location_import_is_idempotent_and_preserves_deletions(): void
+    {
+        $this->seed(CocoaLocationSeeder::class);
+
+        $location = CocoaLocation::query()->firstOrFail();
+        $location->delete();
+
+        $this->seed(CocoaLocationSeeder::class);
+
+        $this->assertDatabaseCount('cocoa_locations', 162);
+    }
+
+    public function test_only_admin_accounts_can_log_in_to_the_management_area(): void
+    {
+        $admin = $this->createAdmin();
+
+        $this->post(route('login.store'), [
+            'email' => $admin->email,
+            'password' => 'password',
+        ])->assertRedirect(route('admin.locations.index'));
+        $this->assertAuthenticatedAs($admin);
+        $this->get(route('map'))
+            ->assertOk()
+            ->assertSee('+ Tambah titik')
+            ->assertSee('Kelola data');
+
+        $this->post(route('logout'))->assertRedirect(route('map'));
+        $this->assertGuest();
+
+        $regularUser = User::factory()->create();
+        $this->post(route('login.store'), [
+            'email' => $regularUser->email,
+            'password' => 'password',
+        ])->assertSessionHasErrors('email');
+        $this->assertGuest();
+    }
+
+    private function createAdmin(): User
+    {
+        $admin = User::factory()->create();
+        $admin->is_admin = true;
+        $admin->save();
+
+        return $admin;
+    }
+}

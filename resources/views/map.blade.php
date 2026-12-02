@@ -42,6 +42,8 @@
         }
         .brand-mark svg { width: 21px; height: 21px; }
         .topbar-note { color: #708078; font-size: 13px; }
+        .topbar-action { padding: 9px 12px; border: 1px solid #dfe6dd; border-radius: 9px; color: #26734d; font-size: 12px; font-weight: 650; }
+        .topbar-actions { display: flex; align-items: center; gap: 8px; }
         main { width: min(1440px, 100%); margin: 0 auto; padding: 34px clamp(18px, 4vw, 56px) 48px; }
         .intro { margin-bottom: 24px; }
         .eyebrow { margin: 0 0 8px; color: #37815b; font-size: 11px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
@@ -124,7 +126,9 @@
         .leaflet-control-zoom a { color: #345743 !important; }
 
         @media (max-width: 760px) {
-            .topbar { height: 62px; }
+            .topbar { height: auto; min-height: 62px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+            .topbar-actions { flex-wrap: wrap; justify-content: flex-end; }
+            .topbar-action { padding: 8px 9px; font-size: 11px; }
             .topbar-note { display: none; }
             main { padding-top: 26px; }
             .workspace { grid-template-columns: 1fr; }
@@ -149,7 +153,14 @@
             </span>
             SIG LAMPUNG
         </div>
-        <span class="topbar-note">Batas wilayah dan lokasi kakao</span>
+        <nav class="topbar-actions" aria-label="Pengelolaan lokasi">
+            @if (auth()->check() && auth()->user()->is_admin)
+                <a class="topbar-action" href="{{ route('admin.locations.create') }}">+ Tambah titik</a>
+                <a class="topbar-action" href="{{ route('admin.locations.index') }}">Kelola data</a>
+            @else
+                <a class="topbar-action" href="{{ route('login') }}">Kelola lokasi</a>
+            @endif
+        </nav>
     </header>
 
     <main>
@@ -246,6 +257,7 @@
         const mesujiExpansionSitesToggle = document.getElementById('mesuji-expansion-sites-toggle');
         const mesujiExpansionSiteStatus = document.getElementById('mesuji-expansion-site-status');
         const dataBase = @json(asset('data'));
+        const cocoaLocationsUrl = @json(route('map.cocoa-locations', [], false));
         const districtColors = new Map();
         const districtCache = new Map();
         const villageCache = new Map();
@@ -290,6 +302,22 @@
 
             return geojson;
         };
+        const loadCocoaGeoJSON = async (kabupaten, program) => {
+            const url = new URL(cocoaLocationsUrl, window.location.href);
+            url.searchParams.set('kabupaten', kabupaten);
+            url.searchParams.set('program', program);
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`Data lokasi kakao ${kabupaten} tidak dapat dimuat (HTTP ${response.status}).`);
+            }
+
+            const geojson = await response.json();
+            if (geojson.type !== 'FeatureCollection' || !Array.isArray(geojson.features)) {
+                throw new Error(`Data lokasi kakao ${kabupaten} tidak valid.`);
+            }
+
+            return geojson;
+        };
         const createPopup = (properties) => {
             const content = document.createElement('div');
             const title = document.createElement('p');
@@ -330,6 +358,7 @@
                 content.appendChild(title);
 
                 const rows = [
+                    ['Kabupaten', properties.kabupaten],
                     ['Kecamatan', properties.kecamatan],
                     ['Desa', properties.desa],
                     ['Luas lahan', `${Number(properties.luas_lahan_ha).toLocaleString('id-ID')} ha`],
@@ -338,7 +367,8 @@
                     ['Varietas', properties.varietas_benih],
                     ['Koordinat', `${properties.latitude}, ${properties.longitude}`],
                     ['Koordinat pada dokumen', properties.catatan_koordinat ? properties.koordinat_sumber : null],
-                    ['Catatan koordinat', properties.catatan_koordinat]
+                    ['Catatan koordinat', properties.catatan_koordinat],
+                    ['Status koordinat', properties.perlu_verifikasi ? 'Perlu verifikasi' : null]
                 ];
                 for (const [label, value] of rows) {
                     if (!value) continue;
@@ -581,7 +611,7 @@
         westExpansionSitesToggle.addEventListener('change', updateWestExpansionVisibility);
         mesujiExpansionSitesToggle.addEventListener('change', updateMesujiExpansionVisibility);
         resultCount.textContent = 'Memuat batas kabupaten/kota...';
-        loadGeoJSON('lokasi-kakao.geojson')
+        loadCocoaGeoJSON('Way Kanan', 'perluasan')
             .then((geojson) => {
                 const totalArea = geojson.features.reduce(
                     (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),
@@ -596,7 +626,7 @@
                 siteStatus.textContent = `Titik kakao gagal dimuat: ${error.message}`;
                 cocoaSitesToggle.disabled = true;
             });
-        loadGeoJSON('lokasi-peremajaan-kakao-lampung-selatan.geojson')
+        loadCocoaGeoJSON('Lampung Selatan', 'peremajaan')
             .then((geojson) => {
                 const totalArea = geojson.features.reduce(
                     (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),
@@ -612,7 +642,7 @@
                 rejuvenationSiteStatus.textContent = `Titik peremajaan gagal dimuat: ${error.message}`;
                 rejuvenationSitesToggle.disabled = true;
             });
-        loadGeoJSON('lokasi-peremajaan-kakao-lampung-barat.geojson')
+        loadCocoaGeoJSON('Lampung Barat', 'peremajaan')
             .then((geojson) => {
                 const totalArea = geojson.features.reduce(
                     (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),
@@ -630,7 +660,7 @@
                 westRejuvenationSiteStatus.textContent = `Titik peremajaan gagal dimuat: ${error.message}`;
                 westRejuvenationSitesToggle.disabled = true;
             });
-        loadGeoJSON('lokasi-perluasan-kakao-lampung-barat.geojson')
+        loadCocoaGeoJSON('Lampung Barat', 'perluasan')
             .then((geojson) => {
                 const totalArea = geojson.features.reduce(
                     (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),
@@ -646,7 +676,7 @@
                 westExpansionSiteStatus.textContent = `Titik perluasan gagal dimuat: ${error.message}`;
                 westExpansionSitesToggle.disabled = true;
             });
-        loadGeoJSON('lokasi-perluasan-kakao-mesuji.geojson')
+        loadCocoaGeoJSON('Mesuji', 'perluasan')
             .then((geojson) => {
                 const totalArea = geojson.features.reduce(
                     (total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0),

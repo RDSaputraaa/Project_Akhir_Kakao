@@ -14,5 +14,6 @@ sed -i "s/<VirtualHost \\*:80>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-avai
 
 php artisan migrate --force
 php artisan db:seed --class='Database\Seeders\KecamatanSeeder' --force
+php artisan db:seed --class='Database\Seeders\CocoaLocationSeeder' --force
 
 exec apache2-foreground

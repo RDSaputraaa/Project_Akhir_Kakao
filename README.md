@@ -9,14 +9,19 @@
 
 ## Database SIG Kakao
 
-Database menggunakan koneksi yang diatur di `.env`. Setelah menyiapkan database, jalankan:
+Database menggunakan koneksi yang diatur di `.env`. Setelah menyiapkan database, jalankan migrasi dan isi data awal:
 
 ```bash
 php artisan migrate
-php artisan db:seed --class='Database\Seeders\KecamatanSeeder'
+php artisan db:seed
+php artisan admin:create
 ```
 
-Seeder mengimpor 229 kecamatan berkode wilayah dari `public/data/kecamatan.geojson`. Empat area yang tidak memiliki kode kecamatan dilewati. Data batas geometri tetap disajikan dari GeoJSON untuk peta.
+Seeder mengimpor 229 kecamatan berkode wilayah dari `public/data/kecamatan.geojson` dan memuat lokasi kakao awal dari GeoJSON di `public/data`. Empat area yang tidak memiliki kode kecamatan dilewati. Data batas geometri tetap disajikan dari GeoJSON untuk peta. Seeder lokasi mencatat sumber impor agar menjalankan seeder lagi tidak menimpa perubahan atau menghidupkan kembali data yang telah dihapus.
+
+Perintah `php artisan admin:create` akan meminta nama, email, dan kata sandi admin secara interaktif; kata sandi tidak disimpan di repository. Tidak ada pendaftaran publik. Masuk dari tombol **Kelola lokasi** di halaman peta. Akun non-admin tidak dapat mengakses halaman pengelolaan.
+
+Halaman pengelolaan menyediakan tambah, ubah, hapus, pencarian, dan filter program/kabupaten. Setiap lokasi menyimpan nama kelompok, program, wilayah, luas, jumlah benih, varietas, HOK, koordinat, sumber, dan catatan verifikasi. Pada formulir tambah/ubah, klik peta atau geser marker untuk mengisi koordinat, atau masukkan latitude dan longitude secara manual. Keduanya harus diisi berpasangan dan berada dalam rentang yang valid. Tanpa koordinat, lokasi tetap tersimpan tetapi tidak ditampilkan sebagai titik peta.
 
 Tabel `kecamatan` menyimpan kode wilayah, nama kecamatan, kabupaten/kota, dan provinsi. Tabel `produksi_kakao` menyimpan satu baris per kecamatan per tahun: luas tanam (ha), luas panen (ha), produksi (ton), sumber data, dan catatan. Belum ada angka produksi yang dimasukkan; isi hanya menggunakan data dengan sumber yang dapat diverifikasi.
 
@@ -38,19 +43,19 @@ $kecamatan->produksiKakao()->create([
 
 Di halaman utama, klik poligon kabupaten/kota untuk melihat kecamatannya. Klik poligon kecamatan untuk melihat desa/kelurahan; breadcrumb di panel dapat digunakan untuk kembali ke tingkat sebelumnya. Layer peta dimuat saat dibutuhkan dari GeoJSON terkompresi di `public/data`.
 
-Peta juga menampilkan 18 titik usulan lokasi perluasan kakao di Kabupaten Way Kanan dari dokumen CPCL Tahun Anggaran 2026. Klik titik untuk melihat nama kelompok, desa, kecamatan, luas lahan, jumlah benih, varietas, dan koordinat. Koordinat DMS dinormalisasi ke derajat desimal; untuk dua entri tanpa tanda lintang selatan, lintang selatan disimpulkan dari lokasi Way Kanan. Data titik disimpan di `public/data/lokasi-kakao.geojson` dan tidak memuat NIK atau nomor telepon.
+Peta juga menampilkan lokasi program kakao dari database: Way Kanan, Lampung Selatan, Lampung Barat, dan Mesuji. Klik titik untuk melihat nama kelompok, kabupaten, desa, kecamatan, luas lahan, jumlah benih, varietas, HOK, dan koordinat. Data awal diimpor dari GeoJSON sumber; setelahnya database menjadi sumber data untuk peta dan perubahan dilakukan melalui halaman pengelolaan. NIK dan nomor telepon tidak disimpan.
 
-Layer kedua menampilkan 48 lokasi peremajaan kakao di Kabupaten Lampung Selatan dari tabel Tahun Anggaran 2026, dengan total luas 500 ha. Klik titik untuk melihat kelompok, kecamatan, desa, luas lahan, dan koordinat. Dua kelompok dengan koordinat yang sama ditampilkan bersama dalam satu popup. Data lokasi disimpan di `public/data/lokasi-peremajaan-kakao-lampung-selatan.geojson`; NIK dan nomor telepon tidak dimasukkan. Tujuh titik yang koordinatnya ambigu atau tidak cocok dengan batas administrasi pada peta ditandai untuk diverifikasi. Pengguna mengklarifikasi bahwa komoditas pada tabel adalah kakao.
+Layer Lampung Selatan menampilkan 48 lokasi peremajaan dari tabel Tahun Anggaran 2026, dengan total luas 500 ha. Dua kelompok dengan koordinat yang sama ditampilkan bersama dalam satu popup. Tujuh titik yang koordinatnya ambigu atau tidak cocok dengan batas administrasi pada peta ditandai untuk diverifikasi.
 
-Kabupaten Lampung Barat memiliki dua layer terpisah dari dokumen Tahun Anggaran 2026: 19 lokasi peremajaan dengan total 500 ha dan 25 lokasi perluasan dengan total 1.400 ha. Layer peremajaan disimpan di `public/data/lokasi-peremajaan-kakao-lampung-barat.geojson`, sedangkan perluasan disimpan di `public/data/lokasi-perluasan-kakao-lampung-barat.geojson`. NIK dan nomor telepon tidak disertakan. Koordinat yang memiliki format ambigu ditandai untuk diverifikasi; satu lokasi peremajaan dengan bujur 140.25936 E tidak ditampilkan sebagai titik sampai koordinat sumber dikonfirmasi. Beberapa titik lain memakai normalisasi yang dicatat pada popup dan tetap perlu diverifikasi.
+Kabupaten Lampung Barat memiliki dua layer terpisah dari dokumen Tahun Anggaran 2026: 19 lokasi peremajaan dengan total 500 ha dan 25 lokasi perluasan dengan total 1.400 ha. Koordinat yang memiliki format ambigu ditandai untuk diverifikasi; satu lokasi peremajaan dengan bujur 140.25936 E tidak ditampilkan sebagai titik sampai koordinat sumber dikonfirmasi. Beberapa titik lain memakai normalisasi yang dicatat pada popup dan tetap perlu diverifikasi.
 
-Layer perluasan kakao Mesuji dari dokumen CPCL Tahun Anggaran 2026 memuat 53 kelompok dengan total 1.200 ha, 1.200.000 benih, dan 15.600 HOK. Data disimpan di `public/data/lokasi-perluasan-kakao-mesuji.geojson`; NIK dan nomor telepon tidak disertakan. Empat koordinat sumber yang tidak valid atau menyimpang tidak dipetakan dan ditandai untuk verifikasi. Dokumen CPCL Mesuji terbitan Juli 2026 memuat 10 kelompok seluas 200 ha tanpa koordinat, sehingga tidak dimasukkan sebagai titik peta.
+Layer perluasan kakao Mesuji dari dokumen CPCL Tahun Anggaran 2026 memuat 53 kelompok dengan total 1.200 ha, 1.200.000 benih, dan 15.600 HOK. Empat koordinat sumber yang tidak valid atau menyimpang tidak dipetakan dan ditandai untuk verifikasi. Dokumen CPCL Mesuji terbitan Juli 2026 memuat 10 kelompok seluas 200 ha tanpa koordinat, sehingga tidak dimasukkan sebagai titik peta.
 
 Sebanyak 15 desa/kelurahan tanpa kode kecamatan pada shapefile tidak dimasukkan ke tampilan bertingkat karena hubungan induknya tidak dapat dipastikan.
 
 ## Deploy ke Render dengan Neon
 
-Repository ini menyertakan `Dockerfile` untuk menjalankan Laravel di Render. Container akan menjalankan migrasi dan mengisi tabel kecamatan dari `public/data/kecamatan.geojson` saat mulai. File `.env` lokal tidak dimasukkan ke image.
+Repository ini menyertakan `Dockerfile` untuk menjalankan Laravel di Render. Container akan menjalankan migrasi dan mengisi tabel kecamatan serta mengimpor lokasi awal dari GeoJSON saat mulai. File `.env` lokal tidak dimasukkan ke image.
 
 1. Pastikan perubahan proyek dan seluruh folder `public/data` sudah di-push ke GitHub.
 2. Di Render, pilih **New + > Web Service**, hubungkan repository GitHub, lalu pilih **Docker** sebagai runtime.
@@ -70,6 +75,7 @@ Repository ini menyertakan `Dockerfile` untuk menjalankan Laravel di Render. Con
    | `QUEUE_CONNECTION` | `sync` |
 
 4. Klik **Create Web Service**. Setelah deploy berhasil, buka URL Render untuk memeriksa peta.
+5. Buat akun admin melalui shell deployment dengan `php artisan admin:create`, lalu masukkan nama, email, dan kata sandi ketika diminta.
 
 Jangan masukkan connection string Neon atau nilai rahasia lainnya ke GitHub maupun file `.env` yang di-commit.
 
