@@ -207,7 +207,7 @@
             title.textContent = properties.nama || 'Wilayah tidak bernama';
             content.appendChild(title);
 
-            for (const [label, value] of [['Kabupaten / kota', properties.kabupaten], ['Provinsi', properties.provinsi], ['Kode wilayah', properties.kode_kabupaten]]) {
+            for (const [label, value] of [['Kabupaten / kota', properties.kabupaten], ['Provinsi', properties.provinsi], ['Kode kecamatan', properties.kode_kecamatan], ['Kode kabupaten', properties.kode_kabupaten]]) {
                 if (!value) continue;
                 const row = document.createElement('p');
                 row.className = 'popup-row';

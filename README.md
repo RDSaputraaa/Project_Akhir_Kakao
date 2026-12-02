@@ -7,6 +7,33 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Database SIG Kakao
+
+Database menggunakan koneksi yang diatur di `.env`. Setelah menyiapkan database, jalankan:
+
+```bash
+php artisan migrate
+php artisan db:seed --class='Database\Seeders\KecamatanSeeder'
+```
+
+Seeder mengimpor 229 kecamatan berkode wilayah dari `public/data/kecamatan.geojson`. Empat area yang tidak memiliki kode kecamatan dilewati. Data batas geometri tetap disajikan dari GeoJSON untuk peta.
+
+Tabel `kecamatan` menyimpan kode wilayah, nama kecamatan, kabupaten/kota, dan provinsi. Tabel `produksi_kakao` menyimpan satu baris per kecamatan per tahun: luas tanam (ha), luas panen (ha), produksi (ton), sumber data, dan catatan. Belum ada angka produksi yang dimasukkan; isi hanya menggunakan data dengan sumber yang dapat diverifikasi.
+
+Contoh memasukkan data setelah menjalankan `php artisan tinker`:
+
+```php
+$kecamatan = App\Models\Kecamatan::where('kode_kecamatan', '18.01.04')->firstOrFail();
+
+$kecamatan->produksiKakao()->create([
+    'tahun' => 2025,
+    'luas_tanam_ha' => 120.5,
+    'luas_panen_ha' => 110,
+    'produksi_ton' => 45.75,
+    'sumber_data' => 'Nama sumber data',
+]);
+```
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
