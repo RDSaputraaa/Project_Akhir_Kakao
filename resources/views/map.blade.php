@@ -19,39 +19,105 @@
         }
 
         * { box-sizing: border-box; }
-        body { margin: 0; min-width: 320px; min-height: 100vh; }
+        body { margin: 0; min-width: 320px; min-height: 100vh; overflow: hidden; }
         button, input, select { font: inherit; }
         .topbar {
-            height: 72px;
+            position: fixed;
+            z-index: 1200;
+            inset: 0 0 auto;
+            min-height: 64px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 clamp(20px, 5vw, 72px);
-            background: rgba(255, 255, 255, .9);
-            border-bottom: 1px solid #e8ece5;
+            gap: 12px;
+            padding: 8px clamp(12px, 2vw, 24px);
+            background: transparent;
+            border-bottom: 0;
+            box-shadow: none;
+            backdrop-filter: none;
         }
-        .brand { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 750; letter-spacing: .08em; }
+        .topbar-leading { display: flex; align-items: center; gap: 18px; }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 4px 11px 4px 5px;
+            border: 1px solid #dce7dc;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .8);
+        }
         .brand-mark {
             display: grid;
-            width: 36px;
-            height: 36px;
+            width: 40px;
+            height: 40px;
             place-items: center;
-            border-radius: 12px;
-            background: #e7f2e8;
-            color: #26734d;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #37815b, #1d5e3d);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(38, 115, 77, .22);
         }
-        .brand-mark svg { width: 21px; height: 21px; }
+        .brand-mark svg { width: 22px; height: 22px; }
+        .brand-copy { display: grid; gap: 3px; }
+        .brand-copy strong { color: #20382b; font-size: 13px; font-weight: 800; letter-spacing: .09em; }
+        .brand-copy small { color: #7a877f; font-size: 9px; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; }
         .topbar-note { color: #708078; font-size: 13px; }
-        .topbar-action { padding: 9px 12px; border: 1px solid #dfe6dd; border-radius: 9px; color: #26734d; font-size: 12px; font-weight: 650; }
+        .topbar-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 38px;
+            padding: 0 13px;
+            border: 1px solid #dfe6dd;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .82);
+            color: #315d43;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background .18s ease, border-color .18s ease, transform .18s ease;
+        }
+        .topbar-action:hover { transform: translateY(-1px); border-color: #b8d2bf; background: #f0f7f1; }
+        .topbar-action-primary { border-color: #26734d; background: #26734d; color: #fff; box-shadow: 0 4px 12px rgba(38, 115, 77, .18); }
+        .topbar-action-primary:hover { border-color: #1d5e3d; background: #1d5e3d; color: #fff; }
         .topbar-actions { display: flex; align-items: center; gap: 8px; }
-        main { width: min(1440px, 100%); margin: 0 auto; padding: 34px clamp(18px, 4vw, 56px) 48px; }
+        .panel-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 38px;
+            padding: 0 12px;
+            border: 1px solid #dce7dc;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .8);
+            color: #315d43;
+            font-size: 12px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .18s ease, border-color .18s ease;
+        }
+        .panel-toggle:hover { border-color: #b8d2bf; background: #f0f7f1; }
+        .panel-toggle-icon { display: grid; gap: 3px; width: 15px; }
+        .panel-toggle-icon i { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+        main { position: fixed; inset: 0; width: auto; margin: 0; padding: 0; }
         .intro { margin-bottom: 24px; }
         .eyebrow { margin: 0 0 8px; color: #37815b; font-size: 11px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
         h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -.04em; }
         .subtitle { margin: 10px 0 0; color: #68766e; font-size: 14px; line-height: 1.6; }
-        .workspace { display: grid; grid-template-columns: 292px minmax(0, 1fr); gap: 18px; align-items: stretch; }
+        .workspace { position: absolute; inset: 0; display: block; }
         .panel, .map-card { overflow: hidden; border: 1px solid #e4e9e1; border-radius: 18px; background: white; box-shadow: 0 10px 35px rgba(27, 47, 34, .045); }
-        .panel { padding: 20px; }
+        .panel {
+            position: absolute;
+            z-index: 1100;
+            top: 76px;
+            bottom: 14px;
+            left: 14px;
+            width: min(340px, calc(100vw - 28px));
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 20px;
+            transition: transform .24s ease, visibility .24s ease;
+        }
+        body.panel-collapsed .panel { visibility: hidden; transform: translateX(calc(-100% - 20px)); }
         .panel h2 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
         .panel-copy { margin: 6px 0 20px; color: #7a877f; font-size: 12px; line-height: 1.5; }
         .field { display: block; margin: 0 0 16px; }
@@ -129,13 +195,13 @@
         .site-marker-legend-database { background: #d94f4f; box-shadow: 0 0 0 1px #d94f4f; }
         .site-polygon-legend { width: 14px; height: 11px; flex: 0 0 auto; border: 1.5px dashed #1b5e20; border-radius: 3px; background: rgba(76, 175, 80, .28); }
         .source-note { margin: 16px 0 0; color: #869189; font-size: 10px; line-height: 1.6; }
-        .map-card { position: relative; min-height: 570px; }
-        #map { position: absolute; inset: 0; min-height: 570px; background: #edf2eb; }
+        .map-card { position: absolute; inset: 0; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+        #map { position: absolute; inset: 0; min-height: 0; background: #edf2eb; }
         .map-tag {
             position: absolute;
             z-index: 500;
-            top: 14px;
-            left: 14px;
+            top: 76px;
+            right: 16px;
             padding: 9px 12px;
             border: 1px solid rgba(226, 232, 224, .9);
             border-radius: 10px;
@@ -145,6 +211,7 @@
             font-weight: 650;
             box-shadow: 0 3px 12px rgba(30, 48, 36, .08);
             pointer-events: none;
+            transition: top .2s ease;
         }
         .map-error { display: none; position: absolute; z-index: 600; inset: 0; place-items: center; padding: 24px; background: rgba(255,255,255,.92); text-align: center; }
         .map-error.visible { display: grid; }
@@ -162,32 +229,48 @@
         .leaflet-control-zoom a { color: #345743 !important; }
 
         @media (max-width: 760px) {
-            .topbar { height: auto; min-height: 62px; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
-            .topbar-actions { flex-wrap: wrap; justify-content: flex-end; }
+            .topbar { min-height: 60px; flex-wrap: wrap; gap: 7px; padding-top: 8px; padding-bottom: 8px; }
+            .topbar-leading { width: 100%; justify-content: space-between; }
+            .topbar-actions { width: 100%; flex-wrap: wrap; justify-content: flex-start; }
             .topbar-action { padding: 8px 9px; font-size: 11px; }
             .topbar-note { display: none; }
-            main { padding-top: 26px; }
-            .workspace { grid-template-columns: 1fr; }
+            .panel { top: 108px; bottom: 12px; left: 12px; width: min(360px, calc(100vw - 24px)); }
+            .map-tag { top: 108px; right: 12px; }
             .panel { padding: 17px; }
-            .map-card, #map { min-height: 62vh; }
-            .map-card { min-height: 62vh; }
             .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
             .filter-row .field { min-width: 0; }
         }
         @media (max-width: 430px) {
+            .topbar-leading { gap: 8px; }
+            .brand { gap: 8px; }
+            .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
+            .brand-copy strong { font-size: 11px; }
+            .brand-copy small { font-size: 8px; }
+            .panel-toggle { min-height: 34px; padding: 0 9px; font-size: 11px; }
+            .topbar-actions { gap: 5px; }
+            .topbar-action { padding: 7px 8px; font-size: 10px; }
+            .panel { top: 104px; }
+            .map-tag { top: 104px; }
             .filter-row { grid-template-columns: 1fr; gap: 0; }
-            .map-card, #map { min-height: 58vh; }
-            .map-card { min-height: 58vh; }
         }
     </style>
 </head>
 <body>
     <header class="topbar">
-        <div class="brand">
-            <span class="brand-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 6.5 8.5 4l7 3 5-2.5v13L15.5 20l-7-3-5 2.5v-13Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 4v13m7-10v13" stroke="currentColor" stroke-width="1.7"/></svg>
-            </span>
-            SIG LAMPUNG
+        <div class="topbar-leading">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 6.5 8.5 4l7 3 5-2.5v13L15.5 20l-7-3-5 2.5v-13Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 4v13m7-10v13" stroke="currentColor" stroke-width="1.7"/></svg>
+                </span>
+                <span class="brand-copy">
+                    <strong>SIG KAKAO LAMPUNG</strong>
+                    <small>Peta &amp; informasi spasial</small>
+                </span>
+            </div>
+            <button class="panel-toggle" id="panel-toggle" type="button" aria-controls="map-panel" aria-expanded="true" aria-label="Sembunyikan panel fitur peta">
+                <span class="panel-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="panel-toggle-label">Panel fitur</span>
+            </button>
         </div>
         <nav class="topbar-actions" aria-label="Navigasi peta dan data">
             @if (auth()->check() && auth()->user()->is_admin)
@@ -195,20 +278,14 @@
                 <a class="topbar-action" href="{{ route('admin.locations.index') }}">Kelola lokasi</a>
                 <a class="topbar-action" href="{{ route('admin.climate.index') }}">Runtun waktu</a>
             @else
-                <a class="topbar-action" href="{{ route('login') }}">Kelola lokasi</a>
+                <a class="topbar-action topbar-action-primary" href="{{ route('login') }}">Login</a>
             @endif
         </nav>
     </header>
 
     <main>
-        <section class="intro">
-            <p class="eyebrow">Sistem Informasi Geografis</p>
-            <h1>Peta Administrasi Lampung</h1>
-            <p class="subtitle">Peta lokasi kakao dari database beserta batas administrasi kabupaten/kota, kecamatan, dan desa di Provinsi Lampung.</p>
-        </section>
-
         <section class="workspace" aria-label="Peta administrasi kecamatan">
-            <aside class="panel">
+            <aside class="panel" id="map-panel" aria-label="Panel fitur peta" aria-hidden="false">
                 <h2>Jelajahi wilayah</h2>
                 <p class="panel-copy">Pilih batas wilayah di peta untuk masuk ke tingkat administrasi berikutnya.</p>
 
@@ -332,7 +409,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script>
         const map = L.map('map', { scrollWheelZoom: false, zoomControl: false });
-        L.control.zoom({ position: 'topright' }).addTo(map);
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -342,6 +419,8 @@
         const searchLabel = document.getElementById('search-label');
         const resultCount = document.getElementById('result-count');
         const spatialAnalysisStatus = document.getElementById('spatial-analysis-status');
+        const mapPanel = document.getElementById('map-panel');
+        const panelToggle = document.getElementById('panel-toggle');
         const breadcrumbs = document.getElementById('breadcrumbs');
         const cocoaSitesToggle = document.getElementById('cocoa-sites-toggle');
         const siteStatus = document.getElementById('site-status');
@@ -430,6 +509,14 @@
             document.getElementById('map-error').classList.add('visible');
             resultCount.textContent = 'Data peta gagal dimuat.';
         };
+        panelToggle.addEventListener('click', () => {
+            const expanded = panelToggle.getAttribute('aria-expanded') !== 'true';
+            document.body.classList.toggle('panel-collapsed', !expanded);
+            panelToggle.setAttribute('aria-expanded', String(expanded));
+            panelToggle.setAttribute('aria-label', `${expanded ? 'Sembunyikan' : 'Tampilkan'} panel fitur peta`);
+            mapPanel.setAttribute('aria-hidden', String(!expanded));
+            requestAnimationFrame(() => map.invalidateSize({ pan: false }));
+        });
         const loadGeoJSON = async (path) => {
             const response = await fetch(`${dataBase}/${path}`);
             if (!response.ok) {
