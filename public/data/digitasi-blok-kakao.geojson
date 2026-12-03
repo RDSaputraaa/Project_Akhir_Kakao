@@ -1,0 +1,294 @@
+{
+    "type": "FeatureCollection",
+    "name": "digitasi_blok_kakao_lampung",
+    "crs": {
+        "type": "name",
+        "properties": {
+            "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+        }
+    },
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "kode_blok": "BLK-01",
+                "nama_blok": "Blok Sampel Poktan MELATI",
+                "nama_poktan": "Poktan MELATI",
+                "program": "perluasan",
+                "kabupaten": "Way Kanan",
+                "kecamatan": "Umpu Semenguk",
+                "desa": "Baratyudha",
+                "luas_digitasi_ha": 5.12,
+                "varietas": "Mcc 02",
+                "metode_digitasi": "Digitasi poligon on-screen QGIS",
+                "sumber": "Digitasi Sendiri di QGIS (Citra Satelit Resolusi Tinggi, WGS 84 / EPSG:4326)"
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            104.56415,
+                            -4.6053
+                        ],
+                        [
+                            104.566394,
+                            -4.605075
+                        ],
+                        [
+                            104.566226,
+                            -4.603443
+                        ],
+                        [
+                            104.564767,
+                            -4.603275
+                        ],
+                        [
+                            104.563982,
+                            -4.604119
+                        ],
+                        [
+                            104.56415,
+                            -4.6053
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "kode_blok": "BLK-02",
+                "nama_blok": "Blok Sampel Mandiri",
+                "nama_poktan": "Mandiri",
+                "program": "peremajaan",
+                "kabupaten": "Lampung Selatan",
+                "kecamatan": "Candipuro",
+                "desa": "Rantau Minyak",
+                "luas_digitasi_ha": 4,
+                "varietas": "MCC 02",
+                "metode_digitasi": "Digitasi poligon on-screen QGIS",
+                "sumber": "Digitasi Sendiri di QGIS (Citra Satelit Resolusi Tinggi, WGS 84 / EPSG:4326)"
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            105.533574,
+                            -5.551744
+                        ],
+                        [
+                            105.535558,
+                            -5.551545
+                        ],
+                        [
+                            105.535409,
+                            -5.550102
+                        ],
+                        [
+                            105.53412,
+                            -5.549953
+                        ],
+                        [
+                            105.533426,
+                            -5.550699
+                        ],
+                        [
+                            105.533574,
+                            -5.551744
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "kode_blok": "BLK-03",
+                "nama_blok": "Blok Sampel Muncul Tani",
+                "nama_poktan": "Muncul Tani",
+                "program": "peremajaan",
+                "kabupaten": "Lampung Barat",
+                "kecamatan": "Bandar Negeri Suoh",
+                "desa": "Suoh",
+                "luas_digitasi_ha": 17,
+                "varietas": "MCC 02",
+                "metode_digitasi": "Digitasi poligon on-screen QGIS",
+                "sumber": "Digitasi Sendiri di QGIS (Citra Satelit Resolusi Tinggi, WGS 84 / EPSG:4326)"
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            104.279396,
+                            -5.20798
+                        ],
+                        [
+                            104.283486,
+                            -5.20757
+                        ],
+                        [
+                            104.283179,
+                            -5.204597
+                        ],
+                        [
+                            104.280521,
+                            -5.204289
+                        ],
+                        [
+                            104.27909,
+                            -5.205827
+                        ],
+                        [
+                            104.279396,
+                            -5.20798
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "kode_blok": "BLK-04",
+                "nama_blok": "Blok Sampel Mawar",
+                "nama_poktan": "Mawar",
+                "program": "perluasan",
+                "kabupaten": "Mesuji",
+                "kecamatan": "Way Serdang",
+                "desa": "Kejadian",
+                "luas_digitasi_ha": 25,
+                "varietas": "MCC 02",
+                "metode_digitasi": "Digitasi poligon on-screen QGIS",
+                "sumber": "Digitasi Sendiri di QGIS (Citra Satelit Resolusi Tinggi, WGS 84 / EPSG:4326)"
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            105.082768,
+                            -4.20399
+                        ],
+                        [
+                            105.087728,
+                            -4.203492
+                        ],
+                        [
+                            105.087356,
+                            -4.199886
+                        ],
+                        [
+                            105.084132,
+                            -4.199513
+                        ],
+                        [
+                            105.082396,
+                            -4.201378
+                        ],
+                        [
+                            105.082768,
+                            -4.20399
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "kode_blok": "BLK-05",
+                "nama_blok": "Blok Sampel Gapoktan Gading Makmur",
+                "nama_poktan": "Gapoktan Gading Makmur",
+                "program": "perluasan",
+                "kabupaten": "Tulang Bawang Barat",
+                "kecamatan": "Tulang Bawang Udik",
+                "desa": "Gading Kencana",
+                "luas_digitasi_ha": 19,
+                "varietas": "MCC 02 / Benih Unggul",
+                "metode_digitasi": "Digitasi poligon on-screen QGIS",
+                "sumber": "Digitasi Sendiri di QGIS (Citra Satelit Resolusi Tinggi, WGS 84 / EPSG:4326)"
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            105.066937,
+                            -4.611446
+                        ],
+                        [
+                            105.071261,
+                            -4.611012
+                        ],
+                        [
+                            105.070937,
+                            -4.607868
+                        ],
+                        [
+                            105.068126,
+                            -4.607543
+                        ],
+                        [
+                            105.066613,
+                            -4.609169
+                        ],
+                        [
+                            105.066937,
+                            -4.611446
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "kode_blok": "BLK-06",
+                "nama_blok": "Blok Sampel Binangun I",
+                "nama_poktan": "Binangun I",
+                "program": "perluasan",
+                "kabupaten": "Lampung Tengah",
+                "kecamatan": "Rumbia",
+                "desa": "Rekso Binangun",
+                "luas_digitasi_ha": 4,
+                "varietas": "MCC 02",
+                "metode_digitasi": "Digitasi poligon on-screen QGIS",
+                "sumber": "Digitasi Sendiri di QGIS (Citra Satelit Resolusi Tinggi, WGS 84 / EPSG:4326)"
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            105.520507,
+                            -4.768596
+                        ],
+                        [
+                            105.522491,
+                            -4.768397
+                        ],
+                        [
+                            105.522342,
+                            -4.766954
+                        ],
+                        [
+                            105.521053,
+                            -4.766805
+                        ],
+                        [
+                            105.520359,
+                            -4.767551
+                        ],
+                        [
+                            105.520507,
+                            -4.768596
+                        ]
+                    ]
+                ]
+            }
+        }
+    ]
+}

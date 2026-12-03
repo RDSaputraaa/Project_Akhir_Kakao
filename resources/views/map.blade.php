@@ -127,6 +127,7 @@
         .site-marker-legend-lampung-timur { background: #6d5aa5; box-shadow: 0 0 0 1px #6d5aa5; }
         .site-marker-legend-lampung-tengah { background: #c4872b; box-shadow: 0 0 0 1px #c4872b; }
         .site-marker-legend-database { background: #d94f4f; box-shadow: 0 0 0 1px #d94f4f; }
+        .site-polygon-legend { width: 14px; height: 11px; flex: 0 0 auto; border: 1.5px dashed #1b5e20; border-radius: 3px; background: rgba(76, 175, 80, .28); }
         .source-note { margin: 16px 0 0; color: #869189; font-size: 10px; line-height: 1.6; }
         .map-card { position: relative; min-height: 570px; }
         #map { position: absolute; inset: 0; min-height: 570px; background: #edf2eb; }
@@ -154,6 +155,7 @@
         .popup-row { margin: 4px 0; color: #617168; font-size: 11px; }
         .popup-row strong { color: #344a3c; }
         .leaflet-tooltip.map-label { max-width: 130px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #17231d; box-shadow: none; font-size: 10px; font-weight: 800; line-height: 1.2; text-align: center; white-space: normal; text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff, 0 1px 3px rgba(255, 255, 255, .95); pointer-events: none; }
+        .leaflet-tooltip.map-label small { display: block; margin-top: 1px; font-size: 8.5px; font-weight: 700; color: #204632; }
         .leaflet-tooltip.map-label::before { display: none; }
         .leaflet-tooltip.map-label-kecamatan { font-size: 9px; }
         .leaflet-tooltip.map-label-desa { max-width: 100px; font-size: 8px; font-weight: 800; }
@@ -305,7 +307,12 @@
                             <span class="site-marker-legend site-marker-legend-database"></span>
                             <span class="site-toggle-copy"><strong>Lokasi tambahan</strong><small>Data admin di luar layer utama</small><small class="site-status" id="additional-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
                         </label>
-                        <p class="source-note"><strong>Sumber Data:</strong> (1) Batas administrasi <a href="https://tanahair.indonesia.go.id/" target="_blank" rel="noopener">BIG / Inageoportal</a>, (2) Data CPCL Kakao 2026 Dinas Perkebunan/Kementan, (3) Citra <a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED" target="_blank" rel="noopener">Sentinel-2 SR (NDVI)</a> &amp; <a href="https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY" target="_blank" rel="noopener">CHIRPS Daily</a> via Google Earth Engine, (4) Digitasi poligon sampel CPCL di QGIS, dan (5) Peta dasar <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
+                        <label class="site-toggle" for="digitized-blocks-toggle">
+                            <input id="digitized-blocks-toggle" type="checkbox" checked>
+                            <span class="site-polygon-legend"></span>
+                            <span class="site-toggle-copy"><strong>Digitasi Blok Kebun (QGIS)</strong><small>Poligon sampel area CPCL hasil digitasi sendiri</small><small class="site-status" id="digitized-blocks-status" aria-live="polite">Memuat poligon digitasi...</small></span>
+                        </label>
+                        <p class="source-note"><strong>Sumber Data:</strong> (1) Batas administrasi <a href="https://tanahair.indonesia.go.id/" target="_blank" rel="noopener">BIG / Inageoportal</a>, (2) Data CPCL Kakao 2026 <a href="https://ditjenbun.pertanian.go.id/" target="_blank" rel="noopener">Ditjenbun Kementan</a> / Dinas Perkebunan, (3) Citra <a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED" target="_blank" rel="noopener">Sentinel-2 SR (NDVI)</a> &amp; <a href="https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY" target="_blank" rel="noopener">CHIRPS Daily</a> via Google Earth Engine, (4) Digitasi poligon blok kebun di QGIS (<code>digitasi-blok-kakao.geojson</code>), dan (5) Peta dasar <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
                         <p class="source-note">Lampiran Tulang Bawang Barat mencantumkan total 844,635 ha, sedangkan 45 baris yang tersedia berjumlah 837,635 ha; nomor 10 tidak tercantum.</p>
                     </div>
                 </details>
@@ -355,6 +362,8 @@
         const additionalSitesToggle = document.getElementById('additional-sites-toggle');
         const additionalSitesToggleRow = document.getElementById('additional-sites-toggle-row');
         const additionalSiteStatus = document.getElementById('additional-site-status');
+        const digitizedBlocksToggle = document.getElementById('digitized-blocks-toggle');
+        const digitizedBlocksStatus = document.getElementById('digitized-blocks-status');
         const dataBase = @json(asset('data'));
         const cocoaLocationsUrl = @json(route('map.cocoa-locations', [], false));
         const climateIndicesUrl = @json(route('map.climate-indices', [], false));
@@ -365,13 +374,19 @@
         const mapLegend = document.getElementById('map-legend');
         const radiusModeToggle = document.getElementById('radius-mode-toggle');
         const radiusKmSelect = document.getElementById('radius-km-select');
-        let activeThematicMap = 'p1';
-        let activePeriode = null;
-        let climateData = { periodes: [], active_periode: null, by_kecamatan: {}, by_kabupaten: {} };
+        const urlParams = new URLSearchParams(window.location.search);
+        const requestedThematic = urlParams.get('thematic');
+        const requestedPeriode = urlParams.get('periode');
+        let activeThematicMap = ['p1', 'p2', 'p3', 'p4', 'p5'].includes(requestedThematic) ? requestedThematic : 'p1';
+        thematicSelect.value = activeThematicMap;
+        let activePeriode = requestedPeriode || null;
+        let userSelectedPeriode = Boolean(requestedPeriode);
+        let climateData = { periodes: [], active_periode: null, latest_ndvi_periode: null, latest_chirps_periode: null, by_kecamatan: {}, by_kabupaten: {} };
         const climateCache = new Map();
         let allCocoaFeatures = [];
         let radiusCircleLayer = null;
         let radiusCenterMarker = null;
+        let nearestLineLayer = null;
         const cocoaLocationSources = [
             ['Way Kanan', 'perluasan'],
             ['Lampung Selatan', 'peremajaan'],
@@ -397,6 +412,7 @@
         let lampungTimurRejuvenationLayer = null;
         let lampungTengahExpansionLayer = null;
         let additionalCocoaLayer = null;
+        let digitizedBlocksLayer = null;
         let activeLayers = [];
         let activeLevel = 'kabupaten';
         let selectedDistrict = null;
@@ -459,6 +475,9 @@
         const cocoaLocationsReady = loadCocoaGeoJSON()
             .then((geojson) => {
                 allCocoaFeatures = geojson.features || [];
+                if (activeThematicMap === 'p5') {
+                    refreshThematicMap();
+                }
                 return geojson;
             })
             .catch((error) => {
@@ -589,6 +608,7 @@
                     <div class="legend-item"><span class="legend-circle" style="width:11px;height:11px;background:#267f8f;"></span>Tulang Bawang Barat (Perluasan)</div>
                     <div class="legend-item"><span class="legend-circle" style="width:11px;height:11px;background:#6d5aa5;"></span>Lampung Timur (Peremajaan)</div>
                     <div class="legend-item"><span class="legend-circle" style="width:11px;height:11px;background:#c4872b;"></span>Lampung Tengah (Perluasan)</div>
+                    <div class="legend-item"><span class="site-polygon-legend"></span>Digitasi Blok Kebun (QGIS)</div>
                 `;
             } else if (activeThematicMap === 'p2') {
                 mapLegend.innerHTML = `
@@ -664,12 +684,58 @@
             });
         };
 
+        const buildPolygonLabel = (feature) => {
+            const container = document.createElement('span');
+            const props = feature.properties || {};
+            container.textContent = props.nama || 'Wilayah tidak bernama';
+
+            if (activeThematicMap === 'p2') {
+                const climate = getFeatureClimate(props);
+                const val = climate?.ndvi !== null && climate?.ndvi !== undefined
+                    ? Number(climate.ndvi).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 3 })
+                    : '—';
+                const sub = document.createElement('small');
+                sub.textContent = `NDVI: ${val}`;
+                container.appendChild(sub);
+            } else if (activeThematicMap === 'p3') {
+                const climate = getFeatureClimate(props);
+                const val = climate?.chirps !== null && climate?.chirps !== undefined
+                    ? `${Number(climate.chirps).toLocaleString('id-ID', { maximumFractionDigits: 0 })} mm`
+                    : '—';
+                const sub = document.createElement('small');
+                sub.textContent = val;
+                container.appendChild(sub);
+            } else if (activeThematicMap === 'p5') {
+                const areaSum = getPolygonAreaSum(feature);
+                const sub = document.createElement('small');
+                sub.textContent = `${areaSum.toLocaleString('id-ID', { maximumFractionDigits: 1 })} ha`;
+                container.appendChild(sub);
+            }
+
+            return container;
+        };
+
+        const updatePolygonTooltips = () => {
+            if (!activeLayer) return;
+            activeLayer.eachLayer((layer) => {
+                if (layer.feature) {
+                    layer.setTooltipContent(buildPolygonLabel(layer.feature));
+                }
+            });
+        };
+
+        const hasMetricDataForCurrentPeriod = (metric) => {
+            const entries = Object.values(climateData.by_kecamatan || {});
+            return entries.some((item) => item[metric] !== null && item[metric] !== undefined);
+        };
+
         const refreshThematicMap = () => {
             const showPeriode = activeThematicMap === 'p2' || activeThematicMap === 'p3';
             periodeField.hidden = !showPeriode;
             thematicDesc.textContent = thematicDescriptions[activeThematicMap] || '';
             if (activeLayer) {
                 activeLayer.setStyle(getPolygonStyle);
+                updatePolygonTooltips();
             }
             updatePointSymbology();
             updateLegend();
@@ -681,6 +747,7 @@
 
             if (radiusCircleLayer) map.removeLayer(radiusCircleLayer);
             if (radiusCenterMarker) map.removeLayer(radiusCenterMarker);
+            if (nearestLineLayer) map.removeLayer(nearestLineLayer);
 
             radiusCircleLayer = L.circle(latlng, {
                 radius: radiusMeters,
@@ -705,15 +772,41 @@
                 return;
             }
 
-            const matched = data.features.filter((loc) => {
-                if (loc.geometry?.type !== 'Point') return false;
+            let nearestFeature = null;
+            let nearestDistance = Infinity;
+            const matched = [];
+
+            for (const loc of data.features) {
+                if (loc.geometry?.type !== 'Point') continue;
                 const [lng, lat] = loc.geometry.coordinates;
-                return map.distance(latlng, L.latLng(lat, lng)) <= radiusMeters;
-            });
+                const dist = map.distance(latlng, L.latLng(lat, lng));
+                if (dist < nearestDistance) {
+                    nearestDistance = dist;
+                    nearestFeature = loc;
+                }
+                if (dist <= radiusMeters) {
+                    matched.push(loc);
+                }
+            }
+
+            if (nearestFeature && nearestFeature.geometry?.type === 'Point') {
+                const [nLng, nLat] = nearestFeature.geometry.coordinates;
+                nearestLineLayer = L.polyline([latlng, [nLat, nLng]], {
+                    color: '#d94801',
+                    weight: 2,
+                    dashArray: '4, 4'
+                }).addTo(map);
+            }
 
             const totalArea = matched.reduce((sum, loc) => sum + Number(loc.properties?.luas_lahan_ha || 0), 0);
             const totalSeeds = matched.reduce((sum, loc) => sum + Number(loc.properties?.jumlah_benih_batang || 0), 0);
-            spatialAnalysisStatus.textContent = `Radius ${radiusKm} km dari titik klik (${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)}): ditemukan ${matched.length.toLocaleString('id-ID')} titik kakao · ${totalArea.toLocaleString('id-ID')} ha · ${totalSeeds.toLocaleString('id-ID')} batang benih.`;
+            const peremajaanCount = matched.filter((loc) => loc.properties?.program === 'peremajaan').length;
+            const perluasanCount = matched.filter((loc) => loc.properties?.program === 'perluasan').length;
+            const nearestNote = nearestFeature
+                ? ` Titik terdekat: ${nearestFeature.properties?.nama_poktan} (${nearestFeature.properties?.kabupaten}) berjarak ${(nearestDistance / 1000).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} km.`
+                : '';
+
+            spatialAnalysisStatus.textContent = `Radius ${radiusKm} km (${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)}): ${matched.length.toLocaleString('id-ID')} titik kakao (${peremajaanCount} peremajaan, ${perluasanCount} perluasan) · ${totalArea.toLocaleString('id-ID')} ha · ${totalSeeds.toLocaleString('id-ID')} batang benih.${nearestNote}`;
         };
         const pointInRing = (point, ring) => {
             let inside = false;
@@ -769,11 +862,14 @@
                     (total, location) => total + Number(location.properties?.luas_lahan_ha || 0),
                     0
                 );
+                const verifiedCount = locations.filter((location) => !location.properties?.perlu_verifikasi).length;
+                const reviewCount = locations.length - verifiedCount;
                 const climate = getFeatureClimate(properties);
                 const climateInfo = climate
                     ? ` | NDVI (${activePeriode}): ${climate.ndvi !== null && climate.ndvi !== undefined ? Number(climate.ndvi).toLocaleString('id-ID', { minimumFractionDigits: 3, maximumFractionDigits: 4 }) : '—'}, CHIRPS: ${climate.chirps !== null && climate.chirps !== undefined ? `${Number(climate.chirps).toLocaleString('id-ID', { maximumFractionDigits: 1 })} mm` : '—'}`
                     : '';
-                spatialAnalysisStatus.textContent = `${locations.length.toLocaleString('id-ID')} titik kakao · ${totalArea.toLocaleString('id-ID')} ha berada di dalam batas ${regionName}.${climateInfo}`;
+                const verificationInfo = locations.length > 0 ? ` (${verifiedCount} terverifikasi, ${reviewCount} perlu verifikasi)` : '';
+                spatialAnalysisStatus.textContent = `${locations.length.toLocaleString('id-ID')} titik kakao${verificationInfo} · ${totalArea.toLocaleString('id-ID')} ha berada di dalam batas ${regionName}.${climateInfo}`;
             } catch (error) {
                 if (request !== spatialAnalysisRequest) return;
                 console.error(`Analisis spasial gagal untuk ${regionName}:`, error);
@@ -921,6 +1017,45 @@
             if (additionalSitesToggle.checked) additionalCocoaLayer.addTo(map).bringToFront();
             else map.removeLayer(additionalCocoaLayer);
         };
+        const updateDigitizedBlocksVisibility = () => {
+            if (!digitizedBlocksLayer) return;
+            if (digitizedBlocksToggle.checked) {
+                digitizedBlocksLayer.addTo(map);
+                if (activeLayer) activeLayer.bringToBack();
+            } else {
+                map.removeLayer(digitizedBlocksLayer);
+            }
+        };
+        const createDigitizedPopup = (properties) => {
+            const content = document.createElement('div');
+            const title = document.createElement('p');
+            title.className = 'popup-title';
+            title.textContent = properties.nama_blok || 'Blok Digitasi';
+            content.appendChild(title);
+
+            const rows = [
+                ['Kode blok', properties.kode_blok],
+                ['Kelompok tani', properties.nama_poktan],
+                ['Program', properties.program ? properties.program.charAt(0).toUpperCase() + properties.program.slice(1) : null],
+                ['Kabupaten', properties.kabupaten],
+                ['Kecamatan', properties.kecamatan],
+                ['Desa', properties.desa],
+                ['Luas digitasi', properties.luas_digitasi_ha ? `${Number(properties.luas_digitasi_ha).toLocaleString('id-ID')} ha` : null],
+                ['Varietas', properties.varietas],
+                ['Metode', properties.metode_digitasi],
+                ['Sumber', properties.sumber]
+            ];
+            for (const [label, value] of rows) {
+                if (!value) continue;
+                const row = document.createElement('p');
+                row.className = 'popup-row';
+                const heading = document.createElement('strong');
+                heading.textContent = `${label}: `;
+                row.append(heading, document.createTextNode(value));
+                content.appendChild(row);
+            }
+            return content;
+        };
         const renderBreadcrumbs = () => {
             breadcrumbs.replaceChildren();
             const addCrumb = (label, action, isCurrent) => {
@@ -995,9 +1130,7 @@
             layerGroup = L.geoJSON(geojson, {
                 style: getPolygonStyle,
                 onEachFeature: (feature, layer) => {
-                    const label = document.createElement('span');
-                    label.textContent = feature.properties?.nama || 'Wilayah tidak bernama';
-                    layer.bindTooltip(label, {
+                    layer.bindTooltip(buildPolygonLabel(feature), {
                         permanent: true,
                         direction: 'center',
                         className: `map-label map-label-${level}`
@@ -1046,6 +1179,7 @@
                 map.removeLayer(activeLayer);
             }
             activeLayer = layerGroup.addTo(map);
+            if (digitizedBlocksLayer && digitizedBlocksToggle.checked) digitizedBlocksLayer.bringToFront();
             if (cocoaLayer && cocoaSitesToggle.checked) cocoaLayer.bringToFront();
             if (rejuvenationLayer && rejuvenationSitesToggle.checked) rejuvenationLayer.bringToFront();
             if (westRejuvenationLayer && westRejuvenationSitesToggle.checked) westRejuvenationLayer.bringToFront();
@@ -1053,6 +1187,8 @@
             if (mesujiExpansionLayer && mesujiExpansionSitesToggle.checked) mesujiExpansionLayer.bringToFront();
             if (tubabaExpansionLayer && tubabaExpansionSitesToggle.checked) tubabaExpansionLayer.bringToFront();
             if (lampungTimurRejuvenationLayer && lampungTimurRejuvenationSitesToggle.checked) lampungTimurRejuvenationLayer.bringToFront();
+            if (lampungTengahExpansionLayer && lampungTengahExpansionSitesToggle.checked) lampungTengahExpansionLayer.bringToFront();
+            if (additionalCocoaLayer && additionalSitesToggle.checked) additionalCocoaLayer.bringToFront();
             activeLayer.eachLayer((layer) => activeLayers.push(layer));
             const bounds = activeLayer.getBounds();
             if (bounds.isValid()) {
@@ -1120,10 +1256,20 @@
         searchInput.addEventListener('input', updateVisibleFeatures);
         thematicSelect.addEventListener('change', async () => {
             activeThematicMap = thematicSelect.value;
-            if ((activeThematicMap === 'p2' || activeThematicMap === 'p3') && climateData.periodes.length === 0) {
+            if (activeThematicMap === 'p2' || activeThematicMap === 'p3') {
                 try {
-                    const data = await loadClimateIndices();
-                    populatePeriodeOptions(data.periodes, data.active_periode);
+                    if (climateData.periodes.length === 0) {
+                        const data = await loadClimateIndices(activePeriode);
+                        populatePeriodeOptions(data.periodes, data.active_periode);
+                    }
+                    const metric = activeThematicMap === 'p2' ? 'ndvi' : 'chirps';
+                    const targetPeriode = activeThematicMap === 'p2'
+                        ? climateData.latest_ndvi_periode
+                        : climateData.latest_chirps_periode;
+                    if (!hasMetricDataForCurrentPeriod(metric) && targetPeriode && targetPeriode !== activePeriode) {
+                        const data = await loadClimateIndices(targetPeriode);
+                        populatePeriodeOptions(data.periodes, data.active_periode);
+                    }
                 } catch (error) {
                     console.error(error);
                 }
@@ -1136,6 +1282,7 @@
         periodeSelect.addEventListener('change', async () => {
             const selected = periodeSelect.value;
             if (!selected) return;
+            userSelectedPeriode = true;
             try {
                 await loadClimateIndices(selected);
                 refreshThematicMap();
@@ -1145,10 +1292,11 @@
         });
         radiusModeToggle.addEventListener('change', () => {
             if (radiusModeToggle.checked) {
-                spatialAnalysisStatus.textContent = `Mode analisis radius aktif (${radiusKmSelect.value} km). Klik di mana saja pada peta untuk menghitung titik kakao dalam radius.`;
+                spatialAnalysisStatus.textContent = `Mode analisis radius aktif (${radiusKmSelect.value} km). Klik di mana saja pada peta untuk menghitung titik kakao dalam radius & jarak terdekat.`;
             } else {
                 if (radiusCircleLayer) map.removeLayer(radiusCircleLayer);
                 if (radiusCenterMarker) map.removeLayer(radiusCenterMarker);
+                if (nearestLineLayer) map.removeLayer(nearestLineLayer);
                 spatialAnalysisStatus.textContent = 'Klik poligon kabupaten, kecamatan, atau desa untuk menghitung titik kakao di dalam batasnya.';
             }
         });
@@ -1164,9 +1312,13 @@
         });
 
         updateLegend();
-        loadClimateIndices()
-            .then((data) => {
-                populatePeriodeOptions(data.periodes, data.active_periode);
+        loadClimateIndices(activePeriode)
+            .then(async (data) => {
+                if (activeThematicMap === 'p3' && !userSelectedPeriode && !hasMetricDataForCurrentPeriod('chirps') && data.latest_chirps_periode) {
+                    await loadClimateIndices(data.latest_chirps_periode);
+                }
+                populatePeriodeOptions(climateData.periodes, climateData.active_periode);
+                refreshThematicMap();
             })
             .catch((error) => {
                 console.error('Gagal memuat daftar periode:', error);
@@ -1180,6 +1332,7 @@
         lampungTimurRejuvenationSitesToggle.addEventListener('change', updateLampungTimurRejuvenationVisibility);
         lampungTengahExpansionSitesToggle.addEventListener('change', updateLampungTengahExpansionVisibility);
         additionalSitesToggle.addEventListener('change', updateAdditionalCocoaVisibility);
+        digitizedBlocksToggle.addEventListener('change', updateDigitizedBlocksVisibility);
         resultCount.textContent = 'Memuat batas kabupaten/kota...';
         loadCocoaGeoJSON()
             .then((geojson) => {
@@ -1338,6 +1491,32 @@
                 console.error('Gagal memuat titik perluasan kakao Lampung Tengah:', error);
                 lampungTengahExpansionSiteStatus.textContent = `Titik perluasan gagal dimuat: ${error.message}`;
                 lampungTengahExpansionSitesToggle.disabled = true;
+            });
+        loadGeoJSON('digitasi-blok-kakao.geojson')
+            .then((geojson) => {
+                const totalArea = geojson.features.reduce(
+                    (total, feature) => total + Number(feature.properties?.luas_digitasi_ha || 0),
+                    0
+                );
+                digitizedBlocksLayer = L.geoJSON(geojson, {
+                    style: {
+                        color: '#1b5e20',
+                        weight: 2,
+                        dashArray: '4, 3',
+                        fillColor: '#4caf50',
+                        fillOpacity: 0.28
+                    },
+                    onEachFeature: (feature, layer) => {
+                        layer.bindPopup(() => createDigitizedPopup(feature.properties || {}));
+                    }
+                });
+                digitizedBlocksStatus.textContent = `${geojson.features.length.toLocaleString('id-ID')} blok poligon · ${totalArea.toLocaleString('id-ID')} ha (QGIS)`;
+                updateDigitizedBlocksVisibility();
+            })
+            .catch((error) => {
+                console.error('Gagal memuat poligon digitasi:', error);
+                digitizedBlocksStatus.textContent = `Poligon digitasi gagal dimuat: ${error.message}`;
+                digitizedBlocksToggle.disabled = true;
             });
         loadGeoJSON('kabupaten.geojson.gz')
             .then((geojson) => {

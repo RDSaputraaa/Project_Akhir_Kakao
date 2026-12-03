@@ -17,15 +17,25 @@ class MapClimateIndexController extends Controller
             ->pluck('periode')
             ->values();
 
+        $latestNdviPeriode = KecamatanClimateIndex::query()
+            ->whereNotNull('ndvi')
+            ->max('periode');
+
+        $latestChirpsPeriode = KecamatanClimateIndex::query()
+            ->whereNotNull('chirps')
+            ->max('periode');
+
         $requestedPeriode = $request->query('periode');
         $activePeriode = is_string($requestedPeriode) && $periodes->contains($requestedPeriode)
             ? $requestedPeriode
-            : ($periodes->last() ?? null);
+            : ($latestNdviPeriode ?? $periodes->last() ?? null);
 
         if ($activePeriode === null) {
             return response()->json([
                 'periodes' => [],
                 'active_periode' => null,
+                'latest_ndvi_periode' => null,
+                'latest_chirps_periode' => null,
                 'by_kecamatan' => new \stdClass(),
                 'by_kabupaten' => new \stdClass(),
             ]);
@@ -85,6 +95,8 @@ class MapClimateIndexController extends Controller
         return response()->json([
             'periodes' => $periodes,
             'active_periode' => $activePeriode,
+            'latest_ndvi_periode' => $latestNdviPeriode,
+            'latest_chirps_periode' => $latestChirpsPeriode,
             'by_kecamatan' => $byKecamatan,
             'by_kabupaten' => $byKabupaten,
         ]);

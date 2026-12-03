@@ -77,7 +77,12 @@
     </header>
     <main>
         @if (session('status'))
-            <div class="notice" role="status">{{ session('status') }}</div>
+            <div class="notice" role="status">
+                {{ session('status') }}
+                @if (session('map_url'))
+                    <a href="{{ session('map_url') }}" style="margin-left: 10px; font-weight: 700; text-decoration: underline;">Lihat perubahan di peta →</a>
+                @endif
+            </div>
         @endif
         @if ($errors->any())
             <ul class="error-list" role="alert">

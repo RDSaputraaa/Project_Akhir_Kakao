@@ -49,7 +49,11 @@ class KecamatanClimateIndexController extends Controller
 
         return redirect()
             ->route('admin.climate.index', ['periode' => $data['periode']])
-            ->with('status', "Data periode {$data['periode']} untuk {$data['kecamatan']} berhasil ditambahkan.");
+            ->with('status', "Data periode {$data['periode']} untuk {$data['kecamatan']} berhasil ditambahkan.")
+            ->with('map_url', route('map', [
+                'thematic' => $data['ndvi'] !== null ? 'p2' : 'p3',
+                'periode' => $data['periode'],
+            ]));
     }
 
     public function edit(KecamatanClimateIndex $climateIndex): View
@@ -67,7 +71,11 @@ class KecamatanClimateIndexController extends Controller
 
         return redirect()
             ->route('admin.climate.index', ['periode' => $data['periode']])
-            ->with('status', "Data periode {$data['periode']} untuk {$data['kecamatan']} berhasil diperbarui.");
+            ->with('status', "Data periode {$data['periode']} untuk {$data['kecamatan']} berhasil diperbarui.")
+            ->with('map_url', route('map', [
+                'thematic' => $data['ndvi'] !== null ? 'p2' : 'p3',
+                'periode' => $data['periode'],
+            ]));
     }
 
     public function destroy(KecamatanClimateIndex $climateIndex): RedirectResponse
@@ -120,9 +128,9 @@ class KecamatanClimateIndexController extends Controller
             'kabupaten' => $meta['kabupaten'],
             'kecamatan' => $meta['kecamatan'],
             'periode' => $validated['periode'],
-            'ndvi' => $validated['ndvi'] !== null && $validated['ndvi'] !== '' ? round((float) $validated['ndvi'], 4) : null,
-            'chirps' => $validated['chirps'] !== null && $validated['chirps'] !== '' ? round((float) $validated['chirps'], 2) : null,
-            'sumber_data' => $validated['sumber_data'] ?: 'Input Admin WebGIS',
+            'ndvi' => isset($validated['ndvi']) && $validated['ndvi'] !== '' ? round((float) $validated['ndvi'], 4) : null,
+            'chirps' => isset($validated['chirps']) && $validated['chirps'] !== '' ? round((float) $validated['chirps'], 2) : null,
+            'sumber_data' => ($validated['sumber_data'] ?? null) ?: 'Input Admin WebGIS',
         ];
     }
 

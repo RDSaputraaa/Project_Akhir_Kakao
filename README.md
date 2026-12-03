@@ -1,43 +1,61 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
 # WebGIS Dinamis Sebaran & Pemantauan Kakao Provinsi Lampung
 
-Aplikasi Sistem Informasi Geografis (WebGIS) berbasis **Laravel + Leaflet + PostgreSQL/MySQL** untuk memetakan sebaran kelompok tani penerima program peremajaan dan perluasan kakao di Provinsi Lampung, lengkap dengan pemantauan indeks vegetasi (**NDVI**) dan curah hujan (**CHIRPS**) runtun waktu 10 periode (`2026-01` s.d. `2026-10`).
+Aplikasi Sistem Informasi Geografis (WebGIS) berbasis **Laravel + Leaflet + PostgreSQL/MySQL** untuk memetakan sebaran kelompok tani penerima program peremajaan dan perluasan kakao di Provinsi Lampung, lengkap dengan poligon blok kebun hasil digitasi QGIS serta pemantauan indeks vegetasi (**NDVI**) dan curah hujan (**CHIRPS**) runtun waktu 10 periode berurutan (`2026-01` s.d. `2026-10`).
 
 - **Link Hosting:** *(isi dengan URL Render setelah deploy)*
 - **Repository GitHub:** https://github.com/RDSaputraaa/Project_Akhir_Kakao
 
+## Arsitektur Tech Stack
+
+- **Development Workbench (QGIS):** Penyiapan batas administrasi, normalisasi koordinat, serta digitasi poligon sampel blok kebun kakao (`digitasi-blok-kakao.geojson`).
+- **Spatial Database (PostgreSQL / MySQL):** Menyimpan data lokasi program kakao (`cocoa_locations`), data runtun waktu NDVI & CHIRPS (`kecamatan_climate_indices`), serta autentikasi admin (`users`).
+- **Backend API Server (Laravel):** Menyediakan endpoint RESTful/GeoJSON dinamis (`/map-data/cocoa-locations`, `/map-data/climate-indices`) serta antarmuka CRUD Admin (`/admin/locations`, `/admin/climate-indices`).
+- **Web Display (Leaflet Interactive Map):** Menampilkan peta dasar OpenStreetMap, 5 peta tematik (`P1`–`P5`), legenda dinamis, popup atribut, drill-down wilayah, dan analisis spasial di browser.
+
 ## Fitur Utama
 
 1. **5 Peta Tematik (P1–P5) dengan Simbologi Sesuai Sifat Data & Legenda Dinamis:**
-   - **P1 · Sebaran Program Kakao (Nominal/Kategori):** Membedakan titik lokasi program peremajaan & perluasan per kabupaten.
-   - **P2 · Indeks Vegetasi NDVI (Choropleth/Rasio):** Gradasi hijau berdasarkan nilai NDVI Sentinel-2 per wilayah sesuai periode terpilih.
-   - **P3 · Curah Hujan CHIRPS (Choropleth/Rasio):** Gradasi biru berdasarkan curah hujan bulanan (mm) per wilayah sesuai periode terpilih.
+   - **P1 · Sebaran Program Kakao (Nominal/Kategori):** Membedakan titik lokasi program peremajaan & perluasan per kabupaten beserta poligon digitasi blok kebun.
+   - **P2 · Indeks Vegetasi NDVI (Choropleth/Rasio):** Gradasi hijau berdasarkan nilai NDVI Sentinel-2 per kecamatan/kabupaten sesuai periode terpilih.
+   - **P3 · Curah Hujan CHIRPS (Choropleth/Rasio):** Gradasi biru berdasarkan curah hujan bulanan (mm) per kecamatan/kabupaten sesuai periode terpilih (otomatis memilih periode CHIRPS terbaru yang tersedia, mis. `2026-09`).
    - **P4 · Luas Lahan Bantuan (Simbol Proporsional):** Ukuran titik menyesuaikan luas lahan bantuan (`ha`).
-   - **P5 · Kepadatan & Status Verifikasi (Analisis Spasial):** Choropleth total luas bantuan per wilayah serta status verifikasi koordinat lapangan.
+   - **P5 · Kepadatan & Status Verifikasi (Analisis Spasial):** Choropleth total luas bantuan per wilayah serta warna status verifikasi koordinat lapangan.
 2. **Data Dinamis & Runtun Waktu (`2026-01` s.d. `2026-10`):**
    - Admin dapat menambah, mengubah, dan menghapus **lokasi kakao** (`/admin/locations`) maupun **data runtun waktu NDVI & CHIRPS** (`/admin/climate-indices`).
-   - Penambahan periode baru (misalnya `2026-11`) melalui halaman admin langsung memperbarui pilihan periode dan tampilan peta P2/P3.
+   - Penambahan periode baru (misalnya `2026-11`) melalui halaman admin langsung memperbarui pilihan periode dan tampilan peta `P2`/`P3` (tersedia tautan langsung **Lihat perubahan di peta** setelah simpan).
 3. **Analisis Spasial:**
-   - **Point-in-Polygon:** Menghitung jumlah titik kakao dan total luas lahan (`ha`) di dalam batas kabupaten, kecamatan, atau desa yang diklik.
-   - **Analisis Radius / Buffer:** Menggambar lingkaran radius (`5 km`, `10 km`, `25 km`, `50 km`) dari titik klik untuk menghitung jumlah poktan, luas lahan, dan jumlah benih di dalam radius.
+   - **Point-in-Polygon:** Menghitung jumlah titik kakao (terverifikasi & perlu verifikasi), total luas lahan (`ha`), dan ringkasan NDVI/CHIRPS di dalam batas kabupaten, kecamatan, atau desa yang diklik.
+   - **Analisis Radius / Buffer & Jarak Terdekat:** Menggambar lingkaran radius (`5 km`, `10 km`, `25 km`, `50 km`) dari titik klik untuk menghitung jumlah poktan (peremajaan/perluasan), luas lahan, jumlah benih, sekaligus menampilkan garis & jarak ke titik kakao terdekat.
 4. **Navigasi Wilayah Bertingkat:** Drill-down interaktif Provinsi → Kabupaten/Kota → Kecamatan → Desa/Kelurahan dengan pencarian dan breadcrumb.
 
 ## Sumber Data
 
 1. **Batas Administrasi Indonesia (Kabupaten, Kecamatan, Desa):** [BIG / Inageoportal](https://tanahair.indonesia.go.id/)
-2. **Data Lokasi Program Kakao (CPCL Tahun Anggaran 2026):** Dinas Perkebunan / Kementerian Pertanian RI
+2. **Data Lokasi Program Kakao (CPCL Tahun Anggaran 2026):** [Ditjen Perkebunan Kementerian Pertanian RI](https://ditjenbun.pertanian.go.id/) / Dinas Perkebunan
 3. **Indeks Vegetasi (NDVI):** [Copernicus Sentinel-2 SR Harmonized](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED) via Google Earth Engine (`2026-01` s.d. `2026-10`)
 4. **Curah Hujan Bulanan:** [UCSB CHIRPS Daily](https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY) via Google Earth Engine (`2026-01` s.d. `2026-09`)
-5. **Data Digitasi Sendiri:** Poligon sampel area CPCL hasil digitasi di QGIS (`cpcl_poligon.gpkg`)
+5. **Data Digitasi Sendiri:** Poligon sampel blok kebun kakao hasil digitasi di QGIS (`public/data/digitasi-blok-kakao.geojson`, CRS WGS 84 / EPSG:4326)
 6. **Peta Dasar:** [OpenStreetMap](https://www.openstreetmap.org/copyright)
+
+## Struktur Folder Utama
+
+```text
+Project_Akhir_Kakao/
+├── app/
+│   ├── Console/Commands/        # Perintah CLI (admin:create)
+│   ├── Http/Controllers/        # Endpoint GeoJSON/JSON peta & CRUD Admin
+│   └── Models/                  # Model Eloquent (CocoaLocation, KecamatanClimateIndex, User)
+├── database/
+│   ├── data/                    # Dataset CSV NDVI & CHIRPS 2026
+│   ├── migrations/              # Skema migrasi Laravel
+│   ├── seeders/                 # Seeder idempoten (CocoaLocationSeeder, KecamatanClimateIndexSeeder)
+│   └── sql/                     # File SQL skema (PostgreSQL & MySQL) + SQL data lengkap
+├── docker/                      # Konfigurasi Apache & entrypoint deploy Docker/Render
+├── public/data/                 # GeoJSON batas administrasi, titik kakao, dan poligon digitasi QGIS
+├── resources/views/             # Tampilan peta Leaflet (map.blade.php) & halaman Admin
+├── routes/web.php               # Definisi rute publik, API peta, dan admin
+└── tests/Feature/               # Pengujian otomatis PHPUnit
+```
 
 ## Cara Instalasi Lokal
 
@@ -55,11 +73,14 @@ Aplikasi Sistem Informasi Geografis (WebGIS) berbasis **Laravel + Leaflet + Post
    php artisan admin:create
    php artisan serve
    ```
-3. Skema SQL juga tersedia langsung di [`database/sql/sig_kakao_schema.sql`](database/sql/sig_kakao_schema.sql).
+3. **File SQL Skema & Data:** Tersedia juga file SQL siap pakai di folder `database/sql/`:
+   - PostgreSQL (Neon/Render): [`database/sql/sig_kakao_schema.sql`](database/sql/sig_kakao_schema.sql)
+   - MySQL/MariaDB (Laragon): [`database/sql/sig_kakao_mysql.sql`](database/sql/sig_kakao_mysql.sql)
+   - Data awal (314 lokasi kakao + 2.290 baris runtun waktu): [`database/sql/sig_kakao_data.sql`](database/sql/sig_kakao_data.sql)
 
 ## Screenshot
 
-> *(Tambahkan screenshot halaman utama peta P1–P5, analisis radius, dan halaman admin di sini sebelum pengumpulan final)*
+> *(Tambahkan screenshot halaman utama peta P1–P5, analisis radius/jarak terdekat, dan halaman admin di sini sebelum pengumpulan final)*
 
 ---
 
@@ -124,61 +145,3 @@ Repository ini menyertakan `Dockerfile` untuk menjalankan Laravel di Render. Con
 5. Buat akun admin melalui shell deployment dengan `php artisan admin:create`, lalu masukkan nama, email, dan kata sandi ketika diminta.
 
 Jangan masukkan connection string Neon atau nilai rahasia lainnya ke GitHub maupun file `.env` yang di-commit.
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

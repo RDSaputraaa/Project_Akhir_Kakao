@@ -1,9 +1,8 @@
 -- ============================================================================
--- Skema Database WebGIS Kakao Provinsi Lampung
--- Kompatibel dengan PostgreSQL (Neon/Render) & MySQL/MariaDB (Laragon)
--- Data awal (lokasi kakao & runtun waktu NDVI/CHIRPS) dimuat melalui:
---   php artisan migrate --force
---   php artisan db:seed --force
+-- Skema Database WebGIS Kakao Provinsi Lampung (PostgreSQL / Neon / Render)
+-- Untuk MySQL/MariaDB (Laragon), gunakan sig_kakao_mysql.sql
+-- Data awal tersedia di sig_kakao_data.sql atau melalui:
+--   php artisan migrate --force && php artisan db:seed --force
 -- ============================================================================
 
 CREATE TABLE IF NOT EXISTS users (

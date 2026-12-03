@@ -218,4 +218,35 @@ class AdministrativeGeoDataTest extends TestCase
         $this->assertSame(49, $mappedCount);
         $this->assertSame(4, $verificationCount);
     }
+
+    public function test_digitized_qgis_cocoa_block_polygons_have_valid_geometry_and_metadata(): void
+    {
+        $path = public_path('data/digitasi-blok-kakao.geojson');
+        $this->assertFileExists($path);
+
+        $geojson = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertSame('FeatureCollection', $geojson['type']);
+        $this->assertGreaterThanOrEqual(5, count($geojson['features']));
+
+        foreach ($geojson['features'] as $feature) {
+            $properties = $feature['properties'];
+            $this->assertSame('Polygon', $feature['geometry']['type']);
+            $this->assertNotEmpty($properties['kode_blok']);
+            $this->assertNotEmpty($properties['nama_blok']);
+            $this->assertNotEmpty($properties['kabupaten']);
+            $this->assertNotEmpty($properties['metode_digitasi']);
+            $this->assertGreaterThan(0, $properties['luas_digitasi_ha']);
+
+            $ring = $feature['geometry']['coordinates'][0];
+            $this->assertGreaterThanOrEqual(4, count($ring));
+            $this->assertSame($ring[0], $ring[count($ring) - 1]);
+
+            foreach ($ring as [$longitude, $latitude]) {
+                $this->assertGreaterThan(-6.2, $latitude);
+                $this->assertLessThan(-3.7, $latitude);
+                $this->assertGreaterThan(103.5, $longitude);
+                $this->assertLessThan(106.0, $longitude);
+            }
+        }
+    }
 }
