@@ -733,10 +733,17 @@
                     <div class="legend-item"><span class="legend-swatch" style="background:#fd8d3c;"></span>50 – 199 ha</div>
                     <div class="legend-item"><span class="legend-swatch" style="background:#fdd0a2;"></span>&lt; 50 ha</div>
                     <div class="legend-item"><span class="legend-circle" style="width:10px;height:10px;background:#26734d;"></span>Titik Terverifikasi</div>
-                    <div class="legend-item"><span class="legend-circle" style="width:10px;height:10px;background:#d94f4f;"></span>Perlu Verifikasi</div>
                 `;
             }
         };
+
+        const makeCocoaPodIcon = (fillColor, sizePx) => L.divIcon({
+            className: 'cacao-pod-marker',
+            html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${sizePx}" height="${sizePx}" style="display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35));"><path d="M26 28 C18 20, 16 11, 20 5 C28 9, 34 17, 34 26 Z" fill="#65a30d" stroke="#365314" stroke-width="1.6" stroke-linejoin="round"/><path d="M33 27 C30 16, 33 7, 40 3 C45 11, 46 21, 40 29 Z" fill="#4d7c0f" stroke="#365314" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 36 C12 26, 25 22, 37 26 C44 28, 47 34, 43 40 C35 45, 19 46, 10 40 C8 39, 8 37, 9 36 Z" fill="${fillColor}" stroke="#451a03" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 52 C17 42, 27 33, 41 31 C49 30, 54 33, 54 37 C53 45, 45 55, 31 58 C22 59, 16 56, 16 52 Z" fill="${fillColor}" stroke="#451a03" stroke-width="1.9" stroke-linejoin="round"/><path d="M53 35 C56 33, 58 31, 59 29" fill="none" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/><path d="M21 51 C22 43, 30 36, 42 34 C48 33, 50 35, 50 38 C49 44, 42 52, 31 54 C24 55, 20 53, 21 51 Z" fill="#fde68a" stroke="#78350f" stroke-width="1.2"/><g fill="#fffbeb" stroke="#78350f" stroke-width="1.0"><ellipse cx="26" cy="50" rx="2.6" ry="1.9" transform="rotate(-25 26 50)"/><ellipse cx="31" cy="48" rx="2.8" ry="2.0" transform="rotate(-25 31 48)"/><ellipse cx="36" cy="45" rx="2.8" ry="2.0" transform="rotate(-25 36 45)"/><ellipse cx="41" cy="42" rx="2.7" ry="1.9" transform="rotate(-25 41 42)"/><ellipse cx="46" cy="39" rx="2.3" ry="1.7" transform="rotate(-25 46 39)"/><ellipse cx="29" cy="44" rx="2.6" ry="1.9" transform="rotate(-25 29 44)"/><ellipse cx="34" cy="41" rx="2.7" ry="1.9" transform="rotate(-25 34 41)"/><ellipse cx="39" cy="38" rx="2.6" ry="1.8" transform="rotate(-25 39 38)"/><ellipse cx="44" cy="36" rx="2.2" ry="1.6" transform="rotate(-25 44 36)"/></g></svg>`,
+            iconSize: [sizePx, sizePx],
+            iconAnchor: [sizePx / 2, sizePx / 2],
+            popupAnchor: [0, -sizePx / 2]
+        });
 
         const updatePointSymbology = () => {
             const pointLayers = [
@@ -754,18 +761,15 @@
             pointLayers.forEach((group) => {
                 group.eachLayer((marker) => {
                     const meta = marker._cocoaMeta;
-                    if (!meta) return;
+                    if (!meta || !marker.setIcon) return;
                     if (activeThematicMap === 'p4') {
                         const area = meta.totalArea || 0;
-                        const radius = area >= 50 ? 14 : area >= 25 ? 11 : area >= 10 ? 8 : 5;
-                        marker.setStyle({ radius, fillColor: meta.baseColor });
+                        const sizePx = area >= 50 ? 32 : area >= 25 ? 26 : area >= 10 ? 20 : 15;
+                        marker.setIcon(makeCocoaPodIcon(meta.baseColor, sizePx));
                     } else if (activeThematicMap === 'p5') {
-                        marker.setStyle({
-                            radius: 7,
-                            fillColor: meta.needsReview ? '#d94f4f' : '#26734d'
-                        });
+                        marker.setIcon(makeCocoaPodIcon(meta.needsReview ? '#d94f4f' : '#26734d', 20));
                     } else {
-                        marker.setStyle({ radius: 7, fillColor: meta.baseColor });
+                        marker.setIcon(makeCocoaPodIcon(meta.baseColor, 20));
                     }
                 });
             });
@@ -1040,19 +1044,15 @@
                 const [longitude, latitude] = features[0].geometry.coordinates;
                 const totalArea = features.reduce((sum, f) => sum + Number(f.properties?.luas_lahan_ha || 0), 0);
                 const needsReview = features.some((f) => Boolean(f.properties?.perlu_verifikasi));
-                const radius = activeThematicMap === 'p4'
-                    ? (totalArea >= 50 ? 14 : totalArea >= 25 ? 11 : totalArea >= 10 ? 8 : 5)
-                    : 7;
+                const sizePx = activeThematicMap === 'p4'
+                    ? (totalArea >= 50 ? 32 : totalArea >= 25 ? 26 : totalArea >= 10 ? 20 : 15)
+                    : 20;
                 const fillColor = activeThematicMap === 'p5'
                     ? (needsReview ? '#d94f4f' : '#26734d')
                     : color;
 
-                const marker = L.circleMarker([latitude, longitude], {
-                    radius,
-                    color: '#fff',
-                    weight: 2,
-                    fillColor,
-                    fillOpacity: 0.96
+                const marker = L.marker([latitude, longitude], {
+                    icon: makeCocoaPodIcon(fillColor, sizePx)
                 }).bindPopup(() => createCocoaPopup(features.map((feature) => feature.properties || {})));
                 marker._cocoaMeta = { baseColor: color, totalArea, needsReview };
                 return marker;
