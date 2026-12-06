@@ -1,0 +1,385 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 1,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Way Jepara",
+                "desa": "Labuhan Ratu Danau",
+                "nama_poktan": "Maju Bersama Pemula",
+                "luas_lahan_ha": 15,
+                "varietas_benih": "MCC 02",
+                "jumlah_benih_batang": 16665,
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/192/04/18-..., 16 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.61782,
+                    -5.19432
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 2,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Way Jepara",
+                "desa": "Sumur Bandung",
+                "nama_poktan": "Sido Makmur",
+                "luas_lahan_ha": 15,
+                "varietas_benih": "MCC 02",
+                "jumlah_benih_batang": 16665,
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/192/04/18-..., 16 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.4353133,
+                    -5.1236
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 3,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Way Jepara",
+                "desa": "Braja Caka",
+                "nama_poktan": "Suka Maju",
+                "luas_lahan_ha": 10,
+                "varietas_benih": "MCC 02",
+                "jumlah_benih_batang": 11110,
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/192/04/18-..., 16 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.6700612,
+                    -5.19533
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 4,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Labuhan Ratu",
+                "desa": "Rajabasa Baru",
+                "nama_poktan": "Suka Maju 2",
+                "luas_lahan_ha": 10,
+                "varietas_benih": "MCC 02",
+                "jumlah_benih_batang": 11110,
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/192/04/18-..., 16 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.7249338,
+                    -5.2740415
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 5,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Banjar Agung",
+                "nama_poktan": "Karya Tani",
+                "luas_lahan_ha": 4.0,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 6,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Banjar Agung",
+                "nama_poktan": "Sido Makmur III",
+                "luas_lahan_ha": 6.5,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 7,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Banjar Agung",
+                "nama_poktan": "Makmur",
+                "luas_lahan_ha": 8.25,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 8,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Banjar Agung",
+                "nama_poktan": "Maju Makmur",
+                "luas_lahan_ha": 5.0,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 9,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Banjar Agung",
+                "nama_poktan": "Sri Rejeki",
+                "luas_lahan_ha": 5.0,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 10,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Banjar Agung",
+                "nama_poktan": "Panca Tani",
+                "luas_lahan_ha": 6.0,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 11,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Banjar Agung",
+                "nama_poktan": "Muda Lestari",
+                "luas_lahan_ha": 7.5,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 12,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Banjar Agung",
+                "nama_poktan": "Nira Makmur",
+                "luas_lahan_ha": 7.5,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 13,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Gunung Agung",
+                "nama_poktan": "Karya Tunggal 2",
+                "luas_lahan_ha": 2.5,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 14,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Gunung Agung",
+                "nama_poktan": "Agung Makmur Sentosa",
+                "luas_lahan_ha": 1.5,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 15,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Gunung Agung",
+                "nama_poktan": "Dadi Mulyo 2",
+                "luas_lahan_ha": 2.25,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 16,
+                "kabupaten": "Lampung Timur",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Sekampung Udik",
+                "desa": "Gunung Agung",
+                "nama_poktan": "Karya Makmur 3",
+                "luas_lahan_ha": 1.5,
+                "varietas_benih": "Kakao Hibrida",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Sekampung Udik (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK CPCL Peremajaan Tanaman Kakao Kab. Lampung Timur TA 2025 (No. 525/203/04/18-SK/2025, 04 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.550664,
+                    -5.310567
+                ]
+            }
+        }
+    ]
+}

@@ -17,6 +17,7 @@ class CocoaLocationController extends Controller
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
             'program' => ['nullable', Rule::in(['peremajaan', 'perluasan'])],
+            'tahun' => ['nullable', 'integer', 'min:2000', 'max:2100'],
             'kabupaten' => ['nullable', 'string', 'max:255'],
         ]);
 
@@ -29,6 +30,7 @@ class CocoaLocationController extends Controller
                 });
             })
             ->when($filters['program'] ?? null, fn ($query, string $program) => $query->where('program', $program))
+            ->when($filters['tahun'] ?? null, fn ($query, int $tahun) => $query->where('tahun', $tahun))
             ->when($filters['kabupaten'] ?? null, fn ($query, string $kabupaten) => $query->where('kabupaten', $kabupaten))
             ->orderBy('kabupaten')
             ->orderBy('kecamatan')
@@ -86,6 +88,7 @@ class CocoaLocationController extends Controller
 
         $data = $request->validate([
             'program' => ['required', Rule::in(['peremajaan', 'perluasan'])],
+            'tahun' => ['required', 'integer', 'min:2000', 'max:2100'],
             'kabupaten' => ['required', 'string', 'max:255', Rule::in(array_keys($administrativeAreas))],
             'kecamatan' => ['required', 'string', 'max:255', Rule::in($subdistrictOptions)],
             'desa' => ['required', 'string', 'max:255'],

@@ -1,0 +1,741 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 1,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Anak Ratu Aji",
+                "desa": "Karang Jawa",
+                "nama_poktan": "Rizki Tani",
+                "luas_lahan_ha": 4,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Anak Ratu Aji (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.945671,
+                    -4.949488
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 2,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Anak Ratu Aji",
+                "desa": "Srimulyo",
+                "nama_poktan": "Karya Bhakti IV",
+                "luas_lahan_ha": 5,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Anak Ratu Aji (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.945671,
+                    -4.949488
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 3,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Bandar Surabaya",
+                "desa": "Rajawali",
+                "nama_poktan": "Buana Sari",
+                "luas_lahan_ha": 4,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Bandar Surabaya (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.759446,
+                    -4.702746
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 4,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Bandar Surabaya",
+                "desa": "Rajawali",
+                "nama_poktan": "Rukun Karya III",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Bandar Surabaya (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.759446,
+                    -4.702746
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 5,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Bandar Surabaya",
+                "desa": "Rajawali",
+                "nama_poktan": "Rukun Karya IV",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Bandar Surabaya (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.759446,
+                    -4.702746
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 6,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Bandar Surabaya",
+                "desa": "Rajawali",
+                "nama_poktan": "Taruna Mandiri",
+                "luas_lahan_ha": 5,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Bandar Surabaya (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.759446,
+                    -4.702746
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 7,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Bumi Nabung",
+                "desa": "Bumi Nabung Timur",
+                "nama_poktan": "Tri Karso IV",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Bumi Nabung (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.554761,
+                    -4.706445
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 8,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Bumi Nabung",
+                "desa": "Bumi Nabung Timur",
+                "nama_poktan": "Tri Karso III",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Bumi Nabung (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.554761,
+                    -4.706445
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 9,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Kalirejo",
+                "desa": "Sri Way Langsep",
+                "nama_poktan": "Sri Rejeki I",
+                "luas_lahan_ha": 3,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Kalirejo (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.94161,
+                    -5.20949
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 10,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Pubian",
+                "desa": "Sinar Negeri",
+                "nama_poktan": "Gapoktan Negeri Makmur",
+                "luas_lahan_ha": 5,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Pubian (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.828724,
+                    -5.124023
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 11,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Rumbia",
+                "desa": "Restu Baru",
+                "nama_poktan": "Mekar Sari I",
+                "luas_lahan_ha": 3,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Rumbia (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.573554,
+                    -4.762689
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 12,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Rumbia",
+                "desa": "Restu Baru",
+                "nama_poktan": "Tri Karya Mandiri",
+                "luas_lahan_ha": 3,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Rumbia (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.573554,
+                    -4.762689
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 13,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Rumbia",
+                "desa": "Restu Buana",
+                "nama_poktan": "Sido Mulyo",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Rumbia (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.573554,
+                    -4.762689
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 14,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Seputih Banyak",
+                "desa": "Sanggar Buana",
+                "nama_poktan": "Karya Tani",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Seputih Banyak (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.481943,
+                    -4.858463
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 15,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Seputih Raman",
+                "desa": "Rejo Basuki",
+                "nama_poktan": "Sari Bimbingan I",
+                "luas_lahan_ha": 4,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Seputih Raman (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.383319,
+                    -4.912311
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 16,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Trimurjo",
+                "desa": "Liman Benawi",
+                "nama_poktan": "Aman Asri",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Trimurjo (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "Lampiran Usulan CPCL Bantuan Bibit Kakao Kab. Lampung Tengah (24 Juli 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.252643,
+                    -5.10189
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 17,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Komering Putih",
+                "nama_poktan": "Rokal Putih",
+                "luas_lahan_ha": 3,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Gunung Sugih (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.215176,
+                    -4.992795
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 18,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Komering Putih",
+                "nama_poktan": "Waway Jejamo",
+                "luas_lahan_ha": 3,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Gunung Sugih (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.215176,
+                    -4.992795
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 19,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Komering Putih",
+                "nama_poktan": "Tani Maju",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Gunung Sugih (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.215176,
+                    -4.992795
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 20,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Komering Putih",
+                "nama_poktan": "Suasembada",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Gunung Sugih (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.215176,
+                    -4.992795
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 21,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Gunung Sari",
+                "nama_poktan": "Tani Makmur",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Gunung Sugih (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.215176,
+                    -4.992795
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 22,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Gunung Sari",
+                "nama_poktan": "Harapan 2",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Gunung Sugih (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.215176,
+                    -4.992795
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 23,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Padang Ratu",
+                "desa": "Surabaya",
+                "nama_poktan": "Mekar Jaya",
+                "luas_lahan_ha": 1,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Padang Ratu (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.945036,
+                    -5.08017
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 24,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Punggur",
+                "desa": "Astomulyo",
+                "nama_poktan": "Samiroso",
+                "luas_lahan_ha": 2,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Punggur (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.280724,
+                    -5.042538
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 25,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Punggur",
+                "desa": "Badran Sari",
+                "nama_poktan": "Telogo Makmur",
+                "luas_lahan_ha": 5,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Punggur (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.280724,
+                    -5.042538
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 26,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Seputih Banyak",
+                "desa": "Setia Bumi",
+                "nama_poktan": "Lestari",
+                "luas_lahan_ha": 5,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Seputih Banyak (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.481943,
+                    -4.858463
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 27,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Seputih Banyak",
+                "desa": "Sari Bakti",
+                "nama_poktan": "Harapan Maju 1",
+                "luas_lahan_ha": 1,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Seputih Banyak (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.481943,
+                    -4.858463
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 28,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Terbanggi Besar",
+                "desa": "Terbanggi Besar",
+                "nama_poktan": "Karya Agung",
+                "luas_lahan_ha": 5,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Terbanggi Besar (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.268408,
+                    -4.871274
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 29,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Pengubuan",
+                "desa": "Tanjung Ratu Ilir",
+                "nama_poktan": "Ratu Tunggal",
+                "luas_lahan_ha": 1,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Way Pengubuan (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.14244,
+                    -4.838219
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 30,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Seputih",
+                "desa": "Sri Busono",
+                "nama_poktan": "Sumber Rejeki",
+                "luas_lahan_ha": 5,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Way Seputih (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.461256,
+                    -4.790337
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 31,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Seputih",
+                "desa": "Sri Budaya",
+                "nama_poktan": "Budi Daya",
+                "luas_lahan_ha": 5,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Way Seputih (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.461256,
+                    -4.790337
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 32,
+                "kabupaten": "Lampung Tengah",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Seputih",
+                "desa": "Suko Binangun",
+                "nama_poktan": "Sido Makmur",
+                "luas_lahan_ha": 5,
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Pusat Kecamatan Way Seputih (dokumen tidak mencantumkan koordinat)",
+                "sumber_dokumen": "SK Kadisbun Prov. Lampung No. 500.6.14.3/XX/V.22/2025 (19 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.461256,
+                    -4.790337
+                ]
+            }
+        }
+    ]
+}

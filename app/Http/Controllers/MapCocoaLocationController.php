@@ -14,11 +14,13 @@ class MapCocoaLocationController extends Controller
         $filters = $request->validate([
             'kabupaten' => ['sometimes', 'required_with:program', 'string', 'max:255'],
             'program' => ['sometimes', 'required_with:kabupaten', Rule::in(['peremajaan', 'perluasan'])],
+            'tahun' => ['sometimes', 'integer', 'min:2000', 'max:2100'],
         ]);
 
         $features = CocoaLocation::query()
             ->when($filters['kabupaten'] ?? null, fn ($query, string $kabupaten) => $query->where('kabupaten', $kabupaten))
             ->when($filters['program'] ?? null, fn ($query, string $program) => $query->where('program', $program))
+            ->when($filters['tahun'] ?? null, fn ($query, int $tahun) => $query->where('tahun', $tahun))
             ->orderBy('id')
             ->get()
             ->map(static function (CocoaLocation $location): array {
@@ -31,6 +33,7 @@ class MapCocoaLocationController extends Controller
                         'nama_poktan' => $location->nama_poktan,
                         'kabupaten' => $location->kabupaten,
                         'program' => $location->program,
+                        'tahun' => $location->tahun,
                         'kecamatan' => $location->kecamatan,
                         'desa' => $location->desa,
                         'luas_lahan_ha' => $location->luas_lahan_ha,

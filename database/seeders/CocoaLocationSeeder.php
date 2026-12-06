@@ -10,19 +10,23 @@ use RuntimeException;
 class CocoaLocationSeeder extends Seeder
 {
     private const DATASETS = [
-        'lokasi-kakao.geojson' => ['perluasan', 'Way Kanan'],
-        'lokasi-peremajaan-kakao-lampung-selatan.geojson' => ['peremajaan', 'Lampung Selatan'],
-        'lokasi-peremajaan-kakao-lampung-barat.geojson' => ['peremajaan', 'Lampung Barat'],
-        'lokasi-perluasan-kakao-lampung-barat.geojson' => ['perluasan', 'Lampung Barat'],
-        'lokasi-perluasan-kakao-mesuji.geojson' => ['perluasan', 'Mesuji'],
-        'lokasi-perluasan-kakao-tulang-bawang-barat.geojson' => ['perluasan', 'Tulang Bawang Barat'],
-        'lokasi-peremajaan-kakao-lampung-timur.geojson' => ['peremajaan', 'Lampung Timur'],
-        'lokasi-perluasan-kakao-lampung-tengah.geojson' => ['perluasan', 'Lampung Tengah'],
+        'lokasi-kakao.geojson' => ['perluasan', 'Way Kanan', 2026],
+        'lokasi-peremajaan-kakao-lampung-selatan.geojson' => ['peremajaan', 'Lampung Selatan', 2026],
+        'lokasi-peremajaan-kakao-lampung-barat.geojson' => ['peremajaan', 'Lampung Barat', 2026],
+        'lokasi-perluasan-kakao-lampung-barat.geojson' => ['perluasan', 'Lampung Barat', 2026],
+        'lokasi-perluasan-kakao-mesuji.geojson' => ['perluasan', 'Mesuji', 2026],
+        'lokasi-perluasan-kakao-tulang-bawang-barat.geojson' => ['perluasan', 'Tulang Bawang Barat', 2026],
+        'lokasi-peremajaan-kakao-lampung-timur.geojson' => ['peremajaan', 'Lampung Timur', 2026],
+        'lokasi-peremajaan-kakao-lampung-timur-2025.geojson' => ['peremajaan', 'Lampung Timur', 2025],
+        'lokasi-perluasan-kakao-pesawaran-2025.geojson' => ['perluasan', 'Pesawaran', 2025],
+        'lokasi-perluasan-kakao-lampung-tengah-2025.geojson' => ['perluasan', 'Lampung Tengah', 2025],
+        'lokasi-peremajaan-kakao-lampung-tengah-2025.geojson' => ['peremajaan', 'Lampung Tengah', 2025],
+        'lokasi-perluasan-kakao-lampung-tengah.geojson' => ['perluasan', 'Lampung Tengah', 2026],
     ];
 
     public function run(): void
     {
-        foreach (self::DATASETS as $filename => [$program, $kabupaten]) {
+        foreach (self::DATASETS as $filename => [$program, $kabupaten, $tahun]) {
             if (DB::table('cocoa_location_imports')->where('source', $filename)->exists()) {
                 continue;
             }
@@ -37,7 +41,7 @@ class CocoaLocationSeeder extends Seeder
                 throw new RuntimeException("GeoJSON lokasi kakao tidak valid: {$filename}");
             }
 
-            DB::transaction(function () use ($geojson, $filename, $program, $kabupaten): void {
+            DB::transaction(function () use ($geojson, $filename, $program, $kabupaten, $tahun): void {
                 foreach ($geojson['features'] as $feature) {
                     $properties = $feature['properties'] ?? [];
                     foreach (['nomor', 'nama_poktan', 'kecamatan', 'desa', 'luas_lahan_ha'] as $required) {
@@ -53,6 +57,7 @@ class CocoaLocationSeeder extends Seeder
 
                     CocoaLocation::create([
                         'program' => $program,
+                        'tahun' => $properties['tahun'] ?? $tahun,
                         'kabupaten' => $kabupaten,
                         'kecamatan' => $properties['kecamatan'],
                         'desa' => $properties['desa'],

@@ -155,6 +155,12 @@
         .thematic-box .field { margin-bottom: 10px; }
         .thematic-box .field:last-child { margin-bottom: 0; }
         .thematic-desc { margin: 6px 0 0; color: #68766e; font-size: 10px; line-height: 1.45; }
+        .year-filter-box { margin: 10px 0 8px; padding: 10px; border: 1px solid #dfe9df; border-radius: 10px; background: #f8fbf8; }
+        .year-filter-label { display: block; margin-bottom: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #54665b; }
+        .year-filter-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 8px; background: #e8f0e9; }
+        .year-pill-btn { border: 0; border-radius: 6px; padding: 6px 8px; background: transparent; color: #4a5e52; font-size: 11px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+        .year-pill-btn:hover { color: #244530; }
+        .year-pill-btn.is-active { background: #2c5e3b; color: #ffffff; box-shadow: 0 1px 3px rgba(24, 54, 34, 0.22); }
         .map-legend {
             position: absolute;
             z-index: 500;
@@ -337,7 +343,15 @@
                 </section>
 
                 <details class="layer-details">
-                    <summary>Layer lokasi kakao<small>Atur layer titik yang ditampilkan</small></summary>
+                    <summary>Layer lokasi kakao<small>Atur layer titik dan tahun anggaran</small></summary>
+                    <div class="year-filter-box">
+                        <span class="year-filter-label">Tahun Anggaran</span>
+                        <div class="year-filter-pills" id="cocoa-year-filter" role="group" aria-label="Filter Tahun Anggaran">
+                            <button type="button" class="year-pill-btn" data-year="all">Semua</button>
+                            <button type="button" class="year-pill-btn is-active" data-year="2026">2026</button>
+                            <button type="button" class="year-pill-btn" data-year="2025">2025</button>
+                        </div>
+                    </div>
                     <div class="layer-list">
                         <label class="site-toggle" for="cocoa-sites-toggle">
                             <input id="cocoa-sites-toggle" type="checkbox" checked>
@@ -372,7 +386,7 @@
                         <label class="site-toggle" for="lampung-timur-rejuvenation-sites-toggle">
                             <input id="lampung-timur-rejuvenation-sites-toggle" type="checkbox" checked>
                             <span class="site-marker-legend site-marker-legend-lampung-timur"></span>
-                            <span class="site-toggle-copy"><strong>Kakao · Lampung Timur</strong><small>Program peremajaan Tahun Anggaran 2026</small><small class="site-status" id="lampung-timur-rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Lampung Timur</strong><small>Program peremajaan Tahun Anggaran 2025 &amp; 2026</small><small class="site-status" id="lampung-timur-rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
                         </label>
                         <label class="site-toggle" for="lampung-tengah-expansion-sites-toggle">
                             <input id="lampung-tengah-expansion-sites-toggle" type="checkbox" checked>
@@ -423,6 +437,7 @@
         const panelToggle = document.getElementById('panel-toggle');
         const breadcrumbs = document.getElementById('breadcrumbs');
         const cocoaSitesToggle = document.getElementById('cocoa-sites-toggle');
+        const cocoaYearFilter = document.getElementById('cocoa-year-filter');
         const siteStatus = document.getElementById('site-status');
         const rejuvenationSitesToggle = document.getElementById('rejuvenation-sites-toggle');
         const rejuvenationSiteStatus = document.getElementById('rejuvenation-site-status');
@@ -482,6 +497,7 @@
         const villageCache = new Map();
         let districtData = null;
         let activeLayer = null;
+        let activeCocoaYear = '2026';
         let cocoaLayer = null;
         let rejuvenationLayer = null;
         let westRejuvenationLayer = null;
@@ -1051,13 +1067,39 @@
                     ? (needsReview ? '#d94f4f' : '#26734d')
                     : color;
 
+                const years = new Set(features.map((f) => String(f.properties?.tahun ?? 2026)));
                 const marker = L.marker([latitude, longitude], {
                     icon: makeCocoaPodIcon(fillColor, sizePx)
                 }).bindPopup(() => createCocoaPopup(features.map((feature) => feature.properties || {})));
-                marker._cocoaMeta = { baseColor: color, totalArea, needsReview };
+                marker._cocoaMeta = { baseColor: color, totalArea, needsReview, years };
                 return marker;
             });
-            return L.featureGroup(markers);
+            const layer = L.featureGroup(markers);
+            layer._allMarkers = markers;
+            applyCocoaYearFilter(layer);
+            return layer;
+        };
+        const applyCocoaYearFilter = (layer) => {
+            if (!layer || !Array.isArray(layer._allMarkers)) return;
+            layer.clearLayers();
+            for (const marker of layer._allMarkers) {
+                if (activeCocoaYear === 'all' || marker._cocoaMeta?.years?.has(activeCocoaYear)) {
+                    layer.addLayer(marker);
+                }
+            }
+        };
+        const applyAllCocoaYearFilters = () => {
+            [
+                cocoaLayer,
+                rejuvenationLayer,
+                westRejuvenationLayer,
+                westExpansionLayer,
+                mesujiExpansionLayer,
+                tubabaExpansionLayer,
+                lampungTimurRejuvenationLayer,
+                lampungTengahExpansionLayer,
+                additionalCocoaLayer,
+            ].forEach(applyCocoaYearFilter);
         };
         const updateCocoaVisibility = () => {
             if (!cocoaLayer) return;
@@ -1411,6 +1453,15 @@
                 console.error('Gagal memuat daftar periode:', error);
             });
         cocoaSitesToggle.addEventListener('change', updateCocoaVisibility);
+        cocoaYearFilter.querySelectorAll('.year-pill-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeCocoaYear = btn.dataset.year || 'all';
+                cocoaYearFilter.querySelectorAll('.year-pill-btn').forEach((b) => {
+                    b.classList.toggle('is-active', b === btn);
+                });
+                applyAllCocoaYearFilters();
+            });
+        });
         rejuvenationSitesToggle.addEventListener('change', updateRejuvenationVisibility);
         westRejuvenationSitesToggle.addEventListener('change', updateWestRejuvenationVisibility);
         westExpansionSitesToggle.addEventListener('change', updateWestExpansionVisibility);

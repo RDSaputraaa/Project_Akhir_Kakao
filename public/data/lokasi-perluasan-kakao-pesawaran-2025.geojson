@@ -1,0 +1,2561 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 1,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Bumi Asri (RIO FEBRIANTO)",
+                "luas_lahan_ha": 0.4,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.069098,
+                    -5.5939
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 2,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Bumi Asri (SATIJO)",
+                "luas_lahan_ha": 0.25,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.066853,
+                    -5.5952
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 3,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (BAGAS BAYU SAPUTRA)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.071114,
+                    -5.586
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 4,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (MALIK)",
+                "luas_lahan_ha": 0.12,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.055807,
+                    -5.6007
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 5,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (RASNO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.052642,
+                    -5.5997
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 6,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (SAMINGUN)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.062703,
+                    -5.5934
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 7,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (DARMUJI)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.043913,
+                    -5.5907
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 8,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (SATIYEM)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.055962,
+                    -5.5964
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 9,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (SUTARTO)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.061016,
+                    -5.5983
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 10,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (SAFIRMAN)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.049527,
+                    -5.5949
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 11,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (AGUS SUSANTO)",
+                "luas_lahan_ha": 0.16,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.059705,
+                    -5.5936
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 12,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (SARTIYAH)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Disesuaikan ke pusat Desa Taman Asri, Kec. Way Lima",
+                "catatan_koordinat": "Koordinat awal (-5.9513, 105.049902) berada di luar wilayah Desa Taman Asri."
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.059705,
+                    -5.5952
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 13,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (GINO SAJAD)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.042781,
+                    -5.6058
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 14,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (ADITIA NUROHMAN)",
+                "luas_lahan_ha": 0.24,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.064908,
+                    -5.5973
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 15,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (TUSIMAN)",
+                "luas_lahan_ha": 0.3,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.064132,
+                    -5.5991
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 16,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (SIMAN)",
+                "luas_lahan_ha": 0.25,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.036005,
+                    -5.5669
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 17,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (SLAMET)",
+                "luas_lahan_ha": 0.16,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.046697,
+                    -5.5916
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 18,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (IRWANTO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.067621,
+                    -5.5968
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 19,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (RADIMAN)",
+                "luas_lahan_ha": 0.12,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Disesuaikan ke pusat Desa Taman Asri, Kec. Way Lima",
+                "catatan_koordinat": "Koordinat awal (-5.9989, 105.055098) berada di luar wilayah Desa Taman Asri."
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.059705,
+                    -5.5952
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 20,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (IKSANTO)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Disesuaikan ke pusat Desa Taman Asri, Kec. Way Lima",
+                "catatan_koordinat": "Koordinat awal (-5.9004, 105.045019) berada di luar wilayah Desa Taman Asri."
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.059705,
+                    -5.5952
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 21,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Taman Asri",
+                "nama_poktan": "Karya Usaha (PONIRIN)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Disesuaikan ke pusat Desa Taman Asri, Kec. Way Lima",
+                "catatan_koordinat": "Koordinat awal (-5.9706, 105.054519) berada di luar wilayah Desa Taman Asri."
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.059705,
+                    -5.5952
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 22,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (PRADIANTO)",
+                "luas_lahan_ha": 0.8,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.075034,
+                    -5.5507
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 23,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (MUGI RIANTO)",
+                "luas_lahan_ha": 0.3,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)",
+                "perlu_verifikasi": true,
+                "koordinat_sumber": "Disesuaikan ke pusat Desa Sidomukti, Kec. Way Lima",
+                "catatan_koordinat": "Koordinat awal (-5.5872, 105.116428) berada di luar wilayah Desa Sidomukti."
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0640175,
+                    -5.5855
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 24,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (JUMIYANTO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.065274,
+                    -5.5898
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 25,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (KHAFID RIFAI)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.089948,
+                    -5.6189
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 26,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (KAYAT)",
+                "luas_lahan_ha": 0.24,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.063526,
+                    -5.5879
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 27,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (ANWAR MUJIONO)",
+                "luas_lahan_ha": 0.1,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.062616,
+                    -5.5793
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 28,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (JUMIATI)",
+                "luas_lahan_ha": 0.12,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.062374,
+                    -5.5792
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 29,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (SUNOTO)",
+                "luas_lahan_ha": 0.3,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.063774,
+                    -5.5868
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 30,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (MARYANTO)",
+                "luas_lahan_ha": 0.26,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.061218,
+                    -5.5802
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 31,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (JAMIL IRAWAN)",
+                "luas_lahan_ha": 0.16,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.064261,
+                    -5.5854
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 32,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (AHMAD)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.067058,
+                    -5.5787
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 33,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (TAMIJO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.060263,
+                    -5.5856
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 34,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (IPUT NGATIPAH)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.062314,
+                    -5.5871
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 35,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (SELAMET MUJIONO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.067395,
+                    -5.5788
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 36,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (SUMARDI)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.060673,
+                    -5.587
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 37,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (TEGUH BUDIONO)",
+                "luas_lahan_ha": 0.16,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.063639,
+                    -5.5869
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 38,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (REDI IRAWAN)",
+                "luas_lahan_ha": 0.28,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.06263,
+                    -5.5374
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 39,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (TRIONO)",
+                "luas_lahan_ha": 0.25,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.068226,
+                    -5.5813
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 40,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (SUPARSIH)",
+                "luas_lahan_ha": 0.12,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.065472,
+                    -5.5852
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 41,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Sidomukti",
+                "nama_poktan": "Bukit Permai (AHMAD SAID)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.067006,
+                    -5.5902
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 42,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Bukit Mas (ALEK SUMANTO)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.03516,
+                    -5.5675
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 43,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Bukit Mas (SUTARYO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.040041,
+                    -5.5752
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 44,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Bukit Mas (SUPARDI)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.03516,
+                    -5.5775
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 45,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Bukit Mas (NUR AKHYAR)",
+                "luas_lahan_ha": 0.6,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.032177,
+                    -5.5684
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 46,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Bukit Mas (SUWONO)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.036201,
+                    -5.5683
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 47,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Bukit Mas (ALDI YANSAH)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.033475,
+                    -5.5666
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 48,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Bukit Mas (DARYANTO)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.03477,
+                    -5.5636
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 49,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Bukit Mas (SUKANI)",
+                "luas_lahan_ha": 0.3,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.034022,
+                    -5.5682
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 50,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Bukit Mas (SULISYANTO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.035331,
+                    -5.567
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 51,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Bukit Mas (ROHAIDA)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.03575,
+                    -5.5677
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 52,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (ARI IRAWAN)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.036942,
+                    -5.5668
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 53,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (TUKIMAN)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.03622,
+                    -5.5674
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 54,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (LATOIP)",
+                "luas_lahan_ha": 0.25,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.040353,
+                    -5.5788
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 55,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (SULHANI)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.044279,
+                    -5.5749
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 56,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (WARIS)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.042246,
+                    -5.5794
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 57,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (SAI'IN)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.041559,
+                    -5.5782
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 58,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (ALI)",
+                "luas_lahan_ha": 0.25,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.041013,
+                    -5.5749
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 59,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (PONIDI)",
+                "luas_lahan_ha": 0.25,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.052289,
+                    -5.5831
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 60,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (SUMARNO)",
+                "luas_lahan_ha": 0.75,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.040139,
+                    -5.5734
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 61,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (MUHTADI)",
+                "luas_lahan_ha": 0.25,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.047409,
+                    -5.5803
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 62,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (BUDIYANTO)",
+                "luas_lahan_ha": 0.25,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.034014,
+                    -5.5692
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 63,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (HABIBUSALAM)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.042705,
+                    -5.5807
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 64,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (NURSALIM)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.045238,
+                    -5.5858
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 65,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (ARWIN)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.042147,
+                    -5.5809
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 66,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banyumas",
+                "nama_poktan": "Karya Mandiri (GIYANTO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.033895,
+                    -5.569
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 67,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Lebak Sari",
+                "nama_poktan": "Karya Mandiri (EDUWARTO TAMBUNAN)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.07475,
+                    -5.5602
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 68,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Gunungsari",
+                "nama_poktan": "Karya Mandiri (SUTANTO)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.073371,
+                    -5.5521
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 69,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Wonorejo",
+                "nama_poktan": "Karya Mandiri (SENDI)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.080388,
+                    -5.5252
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 70,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Lebak Sari",
+                "nama_poktan": "Karya Mandiri (LILIN PURWANI)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.070151,
+                    -5.5605
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 71,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Selorejo",
+                "nama_poktan": "Karya Mandiri (DASWAN)",
+                "luas_lahan_ha": 0.25,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.076111,
+                    -5.5806
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 72,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Selorejo",
+                "nama_poktan": "Karya Mandiri (DWI CAHYO EDI M)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.076869,
+                    -5.5838
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 73,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Selorejo",
+                "nama_poktan": "Karya Mandiri (PARYONO)",
+                "luas_lahan_ha": 0.3,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.074357,
+                    -5.5804
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 74,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Selorejo",
+                "nama_poktan": "Karya Mandiri (SUKIMAN)",
+                "luas_lahan_ha": 0.4,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.074429,
+                    -5.5812
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 75,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (DARMAWAN)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05962365,
+                    -5.5994
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 76,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (DARYANTO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05054296,
+                    -5.5643
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 77,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (HERMAWAN)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05054123,
+                    -5.5644
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 78,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (IQRO CAHYO SAPUTRA)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05954194,
+                    -5.5644
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 79,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (JAIS SUSENO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05962345,
+                    -5.5994
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 80,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (KASLAM)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05962132,
+                    -5.5993
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 81,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (KUSNO)",
+                "luas_lahan_ha": 1.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05054286,
+                    -5.5643
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 82,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (NURYANTO)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05739,
+                    -5.5596
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 83,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (SADIKIN)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0572,
+                    -5.5597
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 84,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (SALIKUN)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05023,
+                    -5.5506
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 85,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (SAMYONO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05054218,
+                    -5.5642
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 86,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (SARYONO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0500932,
+                    -5.5649
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 87,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (SUMOJO)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0568576,
+                    -5.5974
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 88,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (SUPARDI)",
+                "luas_lahan_ha": 1.0,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05727,
+                    -5.5597
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 89,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (SUYONO)",
+                "luas_lahan_ha": 1.06,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05054296,
+                    -5.5643
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 90,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (TUTUR MUHAMAD EI)",
+                "luas_lahan_ha": 0.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05009292,
+                    -5.5649
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 91,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Toto Harjo 2",
+                "nama_poktan": "Sidototo (UNTUNG ISWANDI)",
+                "luas_lahan_ha": 1.5,
+                "sumber_dokumen": "SK Sekda Kab. Pesawaran No. 800/160/IV.20/SKCPCL/VII/2025 (Gapoktan Langgeng Mandiri)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05678576,
+                    -5.5974
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 92,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Banjar Negeri",
+                "nama_poktan": "Karya Utama",
+                "luas_lahan_ha": 1,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.045953,
+                    -5.409682
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 93,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Khilau",
+                "desa": "Suka Jaya",
+                "nama_poktan": "Makmur Jaya",
+                "luas_lahan_ha": 1,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.05462,
+                    -5.429405
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 94,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Lima",
+                "desa": "Tanjung Agung",
+                "nama_poktan": "Sinar Tanjung 1",
+                "luas_lahan_ha": 1,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.207508,
+                    -5.458997
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 95,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gedong Tataan",
+                "desa": "Taman Sari",
+                "nama_poktan": "Makmur 1",
+                "luas_lahan_ha": 1,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.1445128,
+                    -5.3677835
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 96,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gedong Tataan",
+                "desa": "Bogorejo",
+                "nama_poktan": "Sedio Maju 4",
+                "luas_lahan_ha": 1,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.09479,
+                    -5.40241
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 97,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gedong Tataan",
+                "desa": "Cipadang",
+                "nama_poktan": "Mekar Jaya 8",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.063235,
+                    -5.442562
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 98,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gedong Tataan",
+                "desa": "Wiyono",
+                "nama_poktan": "Sari Wana Pala",
+                "luas_lahan_ha": 10,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.14394,
+                    -5.39118
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 99,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gedong Tataan",
+                "desa": "Wiyono",
+                "nama_poktan": "Guna Mandiri",
+                "luas_lahan_ha": 10,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.13722,
+                    -5.38354
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 100,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gedong Tataan",
+                "desa": "Pampangan",
+                "nama_poktan": "Jaya Mandiri",
+                "luas_lahan_ha": 6.5,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.080659,
+                    -5.40708
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 101,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gedong Tataan",
+                "desa": "Suka Dadi",
+                "nama_poktan": "Sepakat Asri",
+                "luas_lahan_ha": 6,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.099483,
+                    -5.428254
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 102,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gedong Tataan",
+                "desa": "Wiyono",
+                "nama_poktan": "Penangkar 9",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.13399,
+                    -5.38552
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 103,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Gedong Tataan",
+                "desa": "Suka Dadi",
+                "nama_poktan": "Sejahtera",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.097497,
+                    -5.423108
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 104,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Mulyo Sari",
+                "nama_poktan": "Puncak Jaya",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.071849,
+                    -5.564143
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 105,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Mulyo Sari",
+                "nama_poktan": "Lebak Tani",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.074703,
+                    -5.57116
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 106,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Mulyo Sari",
+                "nama_poktan": "Sumber Makmur",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.073604,
+                    -5.552512
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 107,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Mulyo Sari",
+                "nama_poktan": "Sumber Makmur 2",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.076675,
+                    -5.561991
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 108,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Bunut Seberang",
+                "nama_poktan": "Setia Karya",
+                "luas_lahan_ha": 6,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.067664,
+                    -5.627674
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 109,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Bunut Seberang",
+                "nama_poktan": "Harapan Maju",
+                "luas_lahan_ha": 10,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.090829,
+                    -5.616362
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 110,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Bunut Seberang",
+                "nama_poktan": "Sido Tani",
+                "luas_lahan_ha": 11,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.055553,
+                    -5.620724
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 111,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Harapan Jaya",
+                "nama_poktan": "Karya Makmur",
+                "luas_lahan_ha": 10,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.109734,
+                    -5.562593
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 112,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Harapan Jaya",
+                "nama_poktan": "Nusantara Agrikultura",
+                "luas_lahan_ha": 10,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.108647,
+                    -5.55775
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 113,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Harapan Jaya",
+                "nama_poktan": "Karya Subur Tani",
+                "luas_lahan_ha": 10,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.104966,
+                    -5.56211
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 114,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Pesawaran Indah",
+                "nama_poktan": "Usaha Makmur",
+                "luas_lahan_ha": 6,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0856202,
+                    -5.5742833
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 115,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Pesawaran Indah",
+                "nama_poktan": "Suka Makmur",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0909334,
+                    -5.5733306
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 116,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Pesawaran Indah",
+                "nama_poktan": "Karya Subur",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0878002,
+                    -5.5703438
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 117,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Pesawaran Indah",
+                "nama_poktan": "Suka Tani",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0924592,
+                    -5.5664392
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 118,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Pesawaran Indah",
+                "nama_poktan": "Harapan Makmur",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0895792,
+                    -5.561681
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 119,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Way Ratai",
+                "desa": "Pesawaran Indah",
+                "nama_poktan": "Margo Tani",
+                "luas_lahan_ha": 9,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0866043,
+                    -5.5641183
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 120,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Punduh Pedada",
+                "desa": "Suka Maju",
+                "nama_poktan": "Pendawa",
+                "luas_lahan_ha": 10,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.165462,
+                    -5.761899
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 121,
+                "kabupaten": "Pesawaran",
+                "program": "perluasan",
+                "tahun": 2025,
+                "kecamatan": "Punduh Pedada",
+                "desa": "Suka Maju",
+                "nama_poktan": "Gemah Ripah",
+                "luas_lahan_ha": 10,
+                "sumber_dokumen": "Usulan Data CP/CL Komoditi Kakao Kab. Pesawaran TA 2025 (No. 800/234/IV.20/SKCPCL/IX/2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.156048,
+                    -5.769364
+                ]
+            }
+        }
+    ]
+}

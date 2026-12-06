@@ -1,0 +1,1105 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 1,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Kalirejo",
+                "desa": "Kalirejo",
+                "nama_poktan": "Desa Lestari",
+                "luas_lahan_ha": 15,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.970883,
+                    -5.234068
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 2,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Kalirejo",
+                "desa": "Sridadi",
+                "nama_poktan": "Harapan Jaya",
+                "luas_lahan_ha": 10,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.958339,
+                    -5.204059
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 3,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Kalirejo",
+                "desa": "Srimulyo",
+                "nama_poktan": "Guyub Rukun",
+                "luas_lahan_ha": 20,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.951529,
+                    -5.172488
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 4,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Kalirejo",
+                "desa": "Agung Timur",
+                "nama_poktan": "Mekar Jaya",
+                "luas_lahan_ha": 10,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.975494,
+                    -5.216931
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 5,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Kalirejo",
+                "desa": "Kalidadi",
+                "nama_poktan": "Mekar Jaya",
+                "luas_lahan_ha": 10,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.942234,
+                    -5.235609
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 6,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Kalirejo",
+                "desa": "Sukosari",
+                "nama_poktan": "Sri Rejeki",
+                "luas_lahan_ha": 10,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.920405,
+                    -5.238777
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 7,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Kalirejo",
+                "desa": "Sriwaylangsep",
+                "nama_poktan": "Tunas Makmur",
+                "luas_lahan_ha": 10,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.95056,
+                    -5.18995
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 8,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Kalirejo",
+                "desa": "Sripurnomo",
+                "nama_poktan": "Suko Kusumo",
+                "luas_lahan_ha": 10,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.9997,
+                    -5.20092
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 9,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Anak Ratu Aji",
+                "desa": "Bandar Putih Tua",
+                "nama_poktan": "Tani Sejahtera",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.953037,
+                    -4.9346402
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 10,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Anak Ratu Aji",
+                "desa": "Srimulyo",
+                "nama_poktan": "Bangkit Jaya Tani",
+                "luas_lahan_ha": 20,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.9175,
+                    -4.9707965
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 11,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Anak Ratu Aji",
+                "desa": "Gedung Sari",
+                "nama_poktan": "Agro Subur",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.94667,
+                    -4.954923
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 12,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Way Pengubuan",
+                "desa": "Candi Rejo",
+                "nama_poktan": "Manunggal Jaya",
+                "luas_lahan_ha": 2,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0894069,
+                    -4.8838334
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 13,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Buyut Ilir",
+                "nama_poktan": "Jaya Utama",
+                "luas_lahan_ha": 13,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.268972,
+                    -5.005611
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 14,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Terbanggi Subing",
+                "nama_poktan": "Ngudi Makmur II",
+                "luas_lahan_ha": 6,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.2073211,
+                    -5.040955
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 15,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Buyut Utara",
+                "nama_poktan": "Rukun Tani",
+                "luas_lahan_ha": 1,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.293739,
+                    -4.931279
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 16,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Selagai Lingga",
+                "desa": "Tanjung Ratu",
+                "nama_poktan": "Tunas Karya",
+                "luas_lahan_ha": 1,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.82397,
+                    -4.99009
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 17,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Selagai Lingga",
+                "desa": "Mekar Harjo",
+                "nama_poktan": "Manunggal Harjo",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.836002,
+                    -5.064125
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 18,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Selagai Lingga",
+                "desa": "Negeri Jaya",
+                "nama_poktan": "Trikarya",
+                "luas_lahan_ha": 15,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.808051,
+                    -5.064237
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 19,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Terbanggi Besar",
+                "desa": "Bandar Jaya Barat",
+                "nama_poktan": "Rukun Agawe Sentosa",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.2023711,
+                    -4.9418561
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 20,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Terbanggi Besar",
+                "desa": "Bandar Jaya Barat",
+                "nama_poktan": "Tani Maju",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.2236006,
+                    -4.9480022
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 21,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Terbanggi Besar",
+                "desa": "Terbanggi Besar",
+                "nama_poktan": "Karya Abadi",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.2328,
+                    -4.9135
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 22,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Terbanggi Besar",
+                "desa": "Karang Endah",
+                "nama_poktan": "Mekar Jaya",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.26479,
+                    -4.92872
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 23,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Sido Luhur",
+                "nama_poktan": "Budi Luhur",
+                "luas_lahan_ha": 13,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.03215,
+                    -5.13741
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 24,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Sinar Seputih",
+                "nama_poktan": "Seputih Jaya",
+                "luas_lahan_ha": 3,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0435816,
+                    -5.129335
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 25,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Suka Negara",
+                "nama_poktan": "Suka Maju",
+                "luas_lahan_ha": 3,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.025781,
+                    -5.115566
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 26,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Suka Waringin",
+                "nama_poktan": "Waringin Sari",
+                "luas_lahan_ha": 3,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.041966,
+                    -5.069924
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 27,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Suka Negri",
+                "nama_poktan": "Negeri Makmur",
+                "luas_lahan_ha": 3,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.02082,
+                    -5.100104
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 28,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Tanjung Jaya",
+                "nama_poktan": "Mitra Jaya",
+                "luas_lahan_ha": 10,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.067624,
+                    -5.097785
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 29,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Sinar Luas",
+                "nama_poktan": "Bina Tani",
+                "luas_lahan_ha": 3,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.060843,
+                    -5.120918
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 30,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Timbulrejo",
+                "nama_poktan": "Maju Jaya",
+                "luas_lahan_ha": 2,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.99863,
+                    -5.11757
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 31,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Sido Mulyo",
+                "nama_poktan": "Tunas Mulya Tani",
+                "luas_lahan_ha": 2,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.98243,
+                    -5.14702
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 32,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Purwodadi",
+                "nama_poktan": "Mitra Usaha",
+                "luas_lahan_ha": 6,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.95022,
+                    -5.16112
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 33,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Sidodadi",
+                "nama_poktan": "Tani Jaya",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.998115,
+                    -5.154146
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 34,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Sidorejo",
+                "nama_poktan": "Karya Tani",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.035278,
+                    -5.171867
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 35,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Cimarias",
+                "nama_poktan": "Seputih Jaya",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.048752,
+                    -5.156157
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 36,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Bangun Rejo",
+                "nama_poktan": "Tunas Muda",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.026327,
+                    -5.151297
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 37,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Tanjung Pandan",
+                "nama_poktan": "Tunas Karya",
+                "luas_lahan_ha": 2,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.109345,
+                    -5.141813
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 38,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Sri Pendowo",
+                "nama_poktan": "Pendowo Mulyo",
+                "luas_lahan_ha": 8,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.042524,
+                    -5.117975
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 39,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bangun Rejo",
+                "desa": "Mekar Jaya",
+                "nama_poktan": "Mekar Makmur",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.0847458,
+                    -5.090334
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 40,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Seputih Mataram",
+                "desa": "Bandar Agung Mataram",
+                "nama_poktan": "Tani Karyaku",
+                "luas_lahan_ha": 2,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.3891746,
+                    -4.7540581
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 41,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Seputih Mataram",
+                "desa": "Subing Karya",
+                "nama_poktan": "Rahayu",
+                "luas_lahan_ha": 2,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.4170052,
+                    -4.7817837
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 42,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Terusan Nunyai",
+                "desa": "Bandar Sakti",
+                "nama_poktan": "Tri Ngudi Rejo",
+                "luas_lahan_ha": 3,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.25755,
+                    -4.77682
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 43,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Terusan Nunyai",
+                "desa": "Tanjung Anom",
+                "nama_poktan": "Kencana Anom",
+                "luas_lahan_ha": 3,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.26779276,
+                    -4.78663869
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 44,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Seputih Mataram",
+                "desa": "Trimulyo Mataram",
+                "nama_poktan": "Tri Makmur",
+                "luas_lahan_ha": 2,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.3369,
+                    -4.8044
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 45,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Selagai Lingga",
+                "desa": "Taman Sari",
+                "nama_poktan": "Tani Sejahtera",
+                "luas_lahan_ha": 10,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.515211,
+                    -5.246
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 46,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Selagai Lingga",
+                "desa": "Gedung Harta",
+                "nama_poktan": "Berkah Karya Usaha",
+                "luas_lahan_ha": 2,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    104.83183,
+                    -5.03405
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 47,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Terbanggi Subing",
+                "nama_poktan": "Tani Maju",
+                "luas_lahan_ha": 2,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.176324,
+                    -5.037615
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 48,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Bumi Ratu Nuban",
+                "desa": "Bumi Rahayu",
+                "nama_poktan": "Gapoktan Rahayu Makmur",
+                "luas_lahan_ha": 5,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.34062,
+                    -5.074539
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 49,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Buyut Udik",
+                "nama_poktan": "Buyut Makmur",
+                "luas_lahan_ha": 1,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.267446,
+                    -4.977421
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "nomor": 50,
+                "kabupaten": "Lampung Tengah",
+                "program": "peremajaan",
+                "tahun": 2025,
+                "kecamatan": "Gunung Sugih",
+                "desa": "Gunung Sugih Raya",
+                "nama_poktan": "Tunas Muda",
+                "luas_lahan_ha": 2,
+                "varietas_benih": "COKLAT",
+                "sumber_dokumen": "SK Kadisbunnakkan Kab. Lampung Tengah No. 500.8/1523/D.a.VI.21/2025 (10 September 2025)"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.221502,
+                    -5.009939
+                ]
+            }
+        }
+    ]
+}

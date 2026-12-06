@@ -8,6 +8,7 @@ class CocoaLocation extends Model
 {
     protected $fillable = [
         'program',
+        'tahun',
         'kabupaten',
         'kecamatan',
         'desa',
@@ -28,6 +29,7 @@ class CocoaLocation extends Model
     protected function casts(): array
     {
         return [
+            'tahun' => 'integer',
             'luas_lahan_ha' => 'float',
             'jumlah_benih_batang' => 'integer',
             'hok' => 'float',
