@@ -199,7 +199,7 @@
         .site-marker-legend-lampung-timur { background: #6d5aa5; box-shadow: 0 0 0 1px #6d5aa5; }
         .site-marker-legend-lampung-tengah { background: #c4872b; box-shadow: 0 0 0 1px #c4872b; }
         .site-marker-legend-database { background: #d94f4f; box-shadow: 0 0 0 1px #d94f4f; }
-        .site-polygon-legend { width: 14px; height: 11px; flex: 0 0 auto; border: 1.5px dashed #1b5e20; border-radius: 3px; background: rgba(76, 175, 80, .28); }
+        .site-polygon-legend { width: 14px; height: 11px; flex: 0 0 auto; border: 1.5px solid #b45309; border-radius: 3px; background: rgba(250, 204, 21, .63); }
         .source-note { margin: 16px 0 0; color: #869189; font-size: 10px; line-height: 1.6; }
         .map-card { position: absolute; inset: 0; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
         #map { position: absolute; inset: 0; min-height: 0; background: #edf2eb; }
@@ -685,10 +685,17 @@
             if (activeThematicMap === 'p5') {
                 const areaSum = getPolygonAreaSum(feature);
                 const fill = getDensityColor(areaSum);
-                return { color: '#6b4226', weight: 1, opacity: 0.9, fillColor: fill, fillOpacity: 0.68 };
+                const stroke = areaSum <= 0 ? '#cbd5e1' : '#6b4226';
+                return { color: stroke, weight: 1, opacity: 0.9, fillColor: fill, fillOpacity: 0.68 };
+            }
+            if (activeLevel === 'kecamatan') {
+                return { color: '#334155', weight: 1.3, opacity: 0.9, fillColor: 'transparent', fillOpacity: 0.01 };
+            }
+            if (activeLevel === 'desa') {
+                return { color: '#64748b', weight: 1, dashArray: '4, 4', opacity: 0.9, fillColor: 'transparent', fillOpacity: 0.01 };
             }
             const color = districtColors.get(props.kode_kabupaten) || '#758577';
-            return { color, weight: 1, opacity: 0.9, fillColor: color, fillOpacity: 0.38 };
+            return { color: '#1e293b', weight: 1.8, opacity: 0.9, fillColor: color, fillOpacity: 0.38 };
         };
 
         const thematicDescriptions = {
@@ -755,7 +762,7 @@
 
         const makeCocoaPodIcon = (fillColor, sizePx) => L.divIcon({
             className: 'cacao-pod-marker',
-            html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${sizePx}" height="${sizePx}" style="display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35));"><path d="M26 28 C18 20, 16 11, 20 5 C28 9, 34 17, 34 26 Z" fill="#65a30d" stroke="#365314" stroke-width="1.6" stroke-linejoin="round"/><path d="M33 27 C30 16, 33 7, 40 3 C45 11, 46 21, 40 29 Z" fill="#4d7c0f" stroke="#365314" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 36 C12 26, 25 22, 37 26 C44 28, 47 34, 43 40 C35 45, 19 46, 10 40 C8 39, 8 37, 9 36 Z" fill="${fillColor}" stroke="#451a03" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 52 C17 42, 27 33, 41 31 C49 30, 54 33, 54 37 C53 45, 45 55, 31 58 C22 59, 16 56, 16 52 Z" fill="${fillColor}" stroke="#451a03" stroke-width="1.9" stroke-linejoin="round"/><path d="M53 35 C56 33, 58 31, 59 29" fill="none" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/><path d="M21 51 C22 43, 30 36, 42 34 C48 33, 50 35, 50 38 C49 44, 42 52, 31 54 C24 55, 20 53, 21 51 Z" fill="#fde68a" stroke="#78350f" stroke-width="1.2"/><g fill="#fffbeb" stroke="#78350f" stroke-width="1.0"><ellipse cx="26" cy="50" rx="2.6" ry="1.9" transform="rotate(-25 26 50)"/><ellipse cx="31" cy="48" rx="2.8" ry="2.0" transform="rotate(-25 31 48)"/><ellipse cx="36" cy="45" rx="2.8" ry="2.0" transform="rotate(-25 36 45)"/><ellipse cx="41" cy="42" rx="2.7" ry="1.9" transform="rotate(-25 41 42)"/><ellipse cx="46" cy="39" rx="2.3" ry="1.7" transform="rotate(-25 46 39)"/><ellipse cx="29" cy="44" rx="2.6" ry="1.9" transform="rotate(-25 29 44)"/><ellipse cx="34" cy="41" rx="2.7" ry="1.9" transform="rotate(-25 34 41)"/><ellipse cx="39" cy="38" rx="2.6" ry="1.8" transform="rotate(-25 39 38)"/><ellipse cx="44" cy="36" rx="2.2" ry="1.6" transform="rotate(-25 44 36)"/></g></svg>`,
+            html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${sizePx}" height="${sizePx}" style="display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35));"><path d="M26 28 C18 20, 16 11, 20 5 C28 9, 34 17, 34 26 Z" fill="#65a30d" stroke="#365314" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 8 C24 14, 27 20, 30 25" fill="none" stroke="#bef264" stroke-width="1.1" stroke-linecap="round"/><path d="M33 27 C30 16, 33 7, 40 3 C45 11, 46 21, 40 29 Z" fill="#4d7c0f" stroke="#365314" stroke-width="1.6" stroke-linejoin="round"/><path d="M39 6 C38 13, 37 20, 36 26" fill="none" stroke="#a3e635" stroke-width="1.1" stroke-linecap="round"/><path d="M9 36 C12 26, 25 22, 37 26 C44 28, 47 34, 43 40 C35 45, 19 46, 10 40 C8 39, 8 37, 9 36 Z" fill="${fillColor}" stroke="#451a03" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 35 C21 31, 31 31, 39 33" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round"/><path d="M16 52 C17 42, 27 33, 41 31 C49 30, 54 33, 54 37 C53 45, 45 55, 31 58 C22 59, 16 56, 16 52 Z" fill="${fillColor}" stroke="#451a03" stroke-width="1.9" stroke-linejoin="round"/><path d="M53 35 C56 33, 58 31, 59 29" fill="none" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/><path d="M21 51 C22 43, 30 36, 42 34 C48 33, 50 35, 50 38 C49 44, 42 52, 31 54 C24 55, 20 53, 21 51 Z" fill="#fde68a" stroke="#78350f" stroke-width="1.2"/><g fill="#fffbeb" stroke="#78350f" stroke-width="1.0"><ellipse cx="26" cy="50" rx="2.6" ry="1.9" transform="rotate(-25 26 50)"/><ellipse cx="31" cy="48" rx="2.8" ry="2.0" transform="rotate(-25 31 48)"/><ellipse cx="36" cy="45" rx="2.8" ry="2.0" transform="rotate(-25 36 45)"/><ellipse cx="41" cy="42" rx="2.7" ry="1.9" transform="rotate(-25 41 42)"/><ellipse cx="46" cy="39" rx="2.3" ry="1.7" transform="rotate(-25 46 39)"/><ellipse cx="29" cy="44" rx="2.6" ry="1.9" transform="rotate(-25 29 44)"/><ellipse cx="34" cy="41" rx="2.7" ry="1.9" transform="rotate(-25 34 41)"/><ellipse cx="39" cy="38" rx="2.6" ry="1.8" transform="rotate(-25 39 38)"/><ellipse cx="44" cy="36" rx="2.2" ry="1.6" transform="rotate(-25 44 36)"/></g></svg>`,
             iconSize: [sizePx, sizePx],
             iconAnchor: [sizePx / 2, sizePx / 2],
             popupAnchor: [0, -sizePx / 2]
@@ -781,7 +788,7 @@
                     if (activeThematicMap === 'p4') {
                         const area = meta.totalArea || 0;
                         const sizePx = area >= 50 ? 32 : area >= 25 ? 26 : area >= 10 ? 20 : 15;
-                        marker.setIcon(makeCocoaPodIcon(meta.baseColor, sizePx));
+                        marker.setIcon(makeCocoaPodIcon('#37815b', sizePx));
                     } else if (activeThematicMap === 'p5') {
                         marker.setIcon(makeCocoaPodIcon(meta.needsReview ? '#d94f4f' : '#26734d', 20));
                     } else {
@@ -1063,9 +1070,11 @@
                 const sizePx = activeThematicMap === 'p4'
                     ? (totalArea >= 50 ? 32 : totalArea >= 25 ? 26 : totalArea >= 10 ? 20 : 15)
                     : 20;
-                const fillColor = activeThematicMap === 'p5'
-                    ? (needsReview ? '#d94f4f' : '#26734d')
-                    : color;
+                const fillColor = activeThematicMap === 'p4'
+                    ? '#37815b'
+                    : activeThematicMap === 'p5'
+                        ? (needsReview ? '#d94f4f' : '#26734d')
+                        : color;
 
                 const years = new Set(features.map((f) => String(f.properties?.tahun ?? 2026)));
                 const marker = L.marker([latitude, longitude], {
@@ -1638,11 +1647,10 @@
                 );
                 digitizedBlocksLayer = L.geoJSON(geojson, {
                     style: {
-                        color: '#1b5e20',
+                        color: '#b45309',
                         weight: 2,
-                        dashArray: '4, 3',
-                        fillColor: '#4caf50',
-                        fillOpacity: 0.28
+                        fillColor: '#facc15',
+                        fillOpacity: 0.63
                     },
                     onEachFeature: (feature, layer) => {
                         layer.bindPopup(() => createDigitizedPopup(feature.properties || {}));
