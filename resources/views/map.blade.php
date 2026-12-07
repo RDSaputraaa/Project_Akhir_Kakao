@@ -731,15 +731,23 @@
 
         const getPolygonStyle = (feature) => {
             const props = feature.properties || {};
+            const districtColor = districtColors.get(props.kode_kabupaten)
+                || districtColors.get(selectedDistrict?.kode)
+                || '#758577';
+            const boundaryStyle = activeLevel === 'kecamatan'
+                ? { color: '#1e293b', weight: 2.2, opacity: 1 }
+                : activeLevel === 'desa'
+                    ? { color: '#1e293b', weight: 1.5, opacity: 0.95 }
+                    : { color: '#334155', weight: 1, opacity: 0.9 };
             if (activeThematicMap === 'p2') {
                 const climate = getFeatureClimate(props);
                 const fill = getNdviColor(climate?.ndvi);
-                return { color: '#355440', weight: 1, opacity: 0.9, fillColor: fill, fillOpacity: 0.72 };
+                return { ...boundaryStyle, fillColor: fill, fillOpacity: 0.72 };
             }
             if (activeThematicMap === 'p3') {
                 const climate = getFeatureClimate(props);
                 const fill = getChirpsColor(climate?.chirps);
-                return { color: '#2b4f6e', weight: 1, opacity: 0.9, fillColor: fill, fillOpacity: 0.72 };
+                return { ...boundaryStyle, fillColor: fill, fillOpacity: 0.72 };
             }
             if (activeThematicMap === 'p5') {
                 const areaSum = getPolygonAreaSum(feature);
@@ -750,21 +758,20 @@
             if (activeThematicMap === 'p6') {
                 const prio = getFeaturePriority(props);
                 const fill = getRejuvenationScoreColor(prio?.skor_peremajaan);
-                return { color: '#334155', weight: 1, opacity: 0.9, fillColor: fill, fillOpacity: 0.72 };
+                return { ...boundaryStyle, fillColor: fill, fillOpacity: 0.72 };
             }
             if (activeThematicMap === 'p7') {
                 const prio = getFeaturePriority(props);
                 const fill = getExpansionScoreColor(prio?.skor_perluasan);
-                return { color: '#334155', weight: 1, opacity: 0.9, fillColor: fill, fillOpacity: 0.72 };
+                return { ...boundaryStyle, fillColor: fill, fillOpacity: 0.72 };
             }
             if (activeLevel === 'kecamatan') {
-                return { color: '#334155', weight: 1.3, opacity: 0.9, fillColor: 'transparent', fillOpacity: 0.01 };
+                return { ...boundaryStyle, fillColor: districtColor, fillOpacity: 0.42 };
             }
             if (activeLevel === 'desa') {
-                return { color: '#64748b', weight: 1, dashArray: '4, 4', opacity: 0.9, fillColor: 'transparent', fillOpacity: 0.01 };
+                return { ...boundaryStyle, fillColor: districtColor, fillOpacity: 0.42 };
             }
-            const color = districtColors.get(props.kode_kabupaten) || '#758577';
-            return { color: '#1e293b', weight: 1.8, opacity: 0.9, fillColor: color, fillOpacity: 0.38 };
+            return { color: '#1e293b', weight: 1.8, opacity: 0.9, fillColor: districtColor, fillOpacity: 0.38 };
         };
 
         const thematicDescriptions = {
