@@ -297,15 +297,17 @@
 
                 <nav class="breadcrumbs" id="breadcrumbs" aria-label="Navigasi tingkat peta"></nav>
 
-                <section class="thematic-box" aria-label="Pemilih 5 peta tematik dan periode">
+                <section class="thematic-box" aria-label="Pemilih 7 peta tematik dan periode">
                     <label class="field">
-                        <span>Peta Tematik (P1–P5)</span>
+                        <span>Peta Tematik (P1–P7)</span>
                         <select id="thematic-map">
                             <option value="p1">P1 · Sebaran Program Kakao (Nominal)</option>
                             <option value="p2">P2 · Indeks Vegetasi NDVI (Choropleth)</option>
                             <option value="p3">P3 · Curah Hujan CHIRPS (Choropleth)</option>
                             <option value="p4">P4 · Luas Lahan Bantuan (Proporsional)</option>
                             <option value="p5">P5 · Kepadatan &amp; Verifikasi (Spasial)</option>
+                            <option value="p6">P6 · Skor Prioritas Peremajaan</option>
+                            <option value="p7">P7 · Skor Prioritas Perluasan</option>
                         </select>
                     </label>
                     <label class="field" id="periode-field" hidden>
@@ -422,12 +424,21 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script>
-        const map = L.map('map', { scrollWheelZoom: false, zoomControl: false });
+        const map = L.map('map', { scrollWheelZoom: true, zoomControl: false });
         L.control.zoom({ position: 'bottomright' }).addTo(map);
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(map);
+        const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 19,
+            attribution: 'Tiles &copy; Esri'
+        });
+        L.control.layers(
+            { 'OpenStreetMap': osmLayer, 'Citra Satelit (Esri)': satelliteLayer },
+            null,
+            { position: 'bottomright', collapsed: true }
+        ).addTo(map);
 
         const searchInput = document.getElementById('search');
         const searchLabel = document.getElementById('search-label');
@@ -471,13 +482,16 @@
         const urlParams = new URLSearchParams(window.location.search);
         const requestedThematic = urlParams.get('thematic');
         const requestedPeriode = urlParams.get('periode');
-        let activeThematicMap = ['p1', 'p2', 'p3', 'p4', 'p5'].includes(requestedThematic) ? requestedThematic : 'p1';
+        let activeThematicMap = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'].includes(requestedThematic) ? requestedThematic : 'p1';
         thematicSelect.value = activeThematicMap;
         let activePeriode = requestedPeriode || null;
         let userSelectedPeriode = Boolean(requestedPeriode);
         let climateData = { periodes: [], active_periode: null, latest_ndvi_periode: null, latest_chirps_periode: null, by_kecamatan: {}, by_kabupaten: {} };
         const climateCache = new Map();
+        let priorityData = { by_kecamatan: {}, by_kabupaten: {} };
+        let priorityRequest = null;
         let allCocoaFeatures = [];
+        let kabupatenOutlineLayer = null;
         let radiusCircleLayer = null;
         let radiusCenterMarker = null;
         let nearestLineLayer = null;
@@ -649,6 +663,51 @@
             return '#fdd0a2';
         };
 
+        const getRejuvenationScoreColor = (score) => {
+            const v = Number(score || 0);
+            if (v <= 0) return '#f1f5f9';
+            if (v >= 45) return '#16a34a';
+            if (v >= 25) return '#fb923c';
+            return '#fef08a';
+        };
+
+        const getExpansionScoreColor = (score) => {
+            const v = Number(score || 0);
+            if (v <= 0) return '#f1f5f9';
+            if (v >= 45) return '#dc2626';
+            if (v >= 25) return '#fdba74';
+            return '#fef08a';
+        };
+
+        const loadPriorityScores = () => {
+            if (!priorityRequest) {
+                priorityRequest = fetch(`${dataBase}/skor-prioritas.json`)
+                    .then((res) => (res.ok ? res.json() : { by_kecamatan: {}, by_kabupaten: {} }))
+                    .then((json) => {
+                        priorityData = json || { by_kecamatan: {}, by_kabupaten: {} };
+                        return priorityData;
+                    })
+                    .catch(() => priorityData);
+            }
+            return priorityRequest;
+        };
+
+        const getFeaturePriority = (properties) => {
+            if (!properties) return null;
+            if (properties.kode_kecamatan && priorityData.by_kecamatan?.[properties.kode_kecamatan]) {
+                return priorityData.by_kecamatan[properties.kode_kecamatan];
+            }
+            if (properties.kode_kabupaten && priorityData.by_kabupaten?.[properties.kode_kabupaten]) {
+                return priorityData.by_kabupaten[properties.kode_kabupaten];
+            }
+            return null;
+        };
+
+        const matchesActiveYear = (feature) => (
+            activeCocoaYear === 'all'
+            || String(feature?.properties?.tahun ?? 2026) === activeCocoaYear
+        );
+
         const getFeatureClimate = (properties) => {
             if (!properties) return null;
             if (properties.kode_kecamatan && climateData.by_kecamatan?.[properties.kode_kecamatan]) {
@@ -663,7 +722,7 @@
         const getPolygonAreaSum = (feature) => {
             if (!allCocoaFeatures.length) return 0;
             return allCocoaFeatures.reduce((sum, loc) => {
-                if (loc.geometry?.type === 'Point' && pointInGeometry(loc.geometry.coordinates, feature.geometry)) {
+                if (matchesActiveYear(loc) && loc.geometry?.type === 'Point' && pointInGeometry(loc.geometry.coordinates, feature.geometry)) {
                     return sum + Number(loc.properties?.luas_lahan_ha || 0);
                 }
                 return sum;
@@ -688,6 +747,16 @@
                 const stroke = areaSum <= 0 ? '#cbd5e1' : '#6b4226';
                 return { color: stroke, weight: 1, opacity: 0.9, fillColor: fill, fillOpacity: 0.68 };
             }
+            if (activeThematicMap === 'p6') {
+                const prio = getFeaturePriority(props);
+                const fill = getRejuvenationScoreColor(prio?.skor_peremajaan);
+                return { color: '#334155', weight: 1, opacity: 0.9, fillColor: fill, fillOpacity: 0.72 };
+            }
+            if (activeThematicMap === 'p7') {
+                const prio = getFeaturePriority(props);
+                const fill = getExpansionScoreColor(prio?.skor_perluasan);
+                return { color: '#334155', weight: 1, opacity: 0.9, fillColor: fill, fillOpacity: 0.72 };
+            }
             if (activeLevel === 'kecamatan') {
                 return { color: '#334155', weight: 1.3, opacity: 0.9, fillColor: 'transparent', fillOpacity: 0.01 };
             }
@@ -703,7 +772,9 @@
             p2: 'Choropleth NDVI (rasio) dari Sentinel-2 SR menampilkan tingkat kehijauan kanopi per wilayah sesuai periode.',
             p3: 'Choropleth Curah Hujan (rasio) dari CHIRPS Daily (mm/bulan) per wilayah sesuai periode.',
             p4: 'Simbol proporsional (kuantitatif) menyesuaikan ukuran titik berdasarkan luas lahan bantuan (ha).',
-            p5: 'Peta analisis spasial menampilkan kepadatan total luas bantuan per wilayah & status verifikasi titik.'
+            p5: 'Peta analisis spasial menampilkan kepadatan total luas bantuan per wilayah & status verifikasi titik.',
+            p6: 'Skor prioritas peremajaan kakao per wilayah berdasarkan luas usulan, NDVI, dan curah hujan.',
+            p7: 'Skor prioritas perluasan kakao per wilayah berdasarkan luas usulan, NDVI, dan curah hujan.'
         };
 
         const updateLegend = () => {
@@ -748,6 +819,22 @@
                     <div class="legend-item"><span class="legend-circle" style="width:16px;height:16px;background:#37815b;"></span>25 – 49 ha</div>
                     <div class="legend-item"><span class="legend-circle" style="width:20px;height:20px;background:#37815b;"></span>≥ 50 ha</div>
                 `;
+            } else if (activeThematicMap === 'p6') {
+                mapLegend.innerHTML = `
+                    <strong>Legenda P6 · Skor Prioritas Peremajaan</strong>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#16a34a;"></span>≥ 45 (Tinggi)</div>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#fb923c;"></span>25 – 44 (Sedang)</div>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#fef08a;"></span>&lt; 25 (Rendah)</div>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#f1f5f9;"></span>0 (Tidak ada usulan)</div>
+                `;
+            } else if (activeThematicMap === 'p7') {
+                mapLegend.innerHTML = `
+                    <strong>Legenda P7 · Skor Prioritas Perluasan</strong>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#dc2626;"></span>≥ 45 (Tinggi)</div>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#fdba74;"></span>25 – 44 (Sedang)</div>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#fef08a;"></span>&lt; 25 (Rendah)</div>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#f1f5f9;"></span>0 (Tidak ada usulan)</div>
+                `;
             } else {
                 mapLegend.innerHTML = `
                     <strong>Legenda P5 · Kepadatan &amp; Status</strong>
@@ -760,13 +847,20 @@
             }
         };
 
-        const makeCocoaPodIcon = (fillColor, sizePx) => L.divIcon({
-            className: 'cacao-pod-marker',
-            html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${sizePx}" height="${sizePx}" style="display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35));"><path d="M26 28 C18 20, 16 11, 20 5 C28 9, 34 17, 34 26 Z" fill="#65a30d" stroke="#365314" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 8 C24 14, 27 20, 30 25" fill="none" stroke="#bef264" stroke-width="1.1" stroke-linecap="round"/><path d="M33 27 C30 16, 33 7, 40 3 C45 11, 46 21, 40 29 Z" fill="#4d7c0f" stroke="#365314" stroke-width="1.6" stroke-linejoin="round"/><path d="M39 6 C38 13, 37 20, 36 26" fill="none" stroke="#a3e635" stroke-width="1.1" stroke-linecap="round"/><path d="M9 36 C12 26, 25 22, 37 26 C44 28, 47 34, 43 40 C35 45, 19 46, 10 40 C8 39, 8 37, 9 36 Z" fill="${fillColor}" stroke="#451a03" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 35 C21 31, 31 31, 39 33" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round"/><path d="M16 52 C17 42, 27 33, 41 31 C49 30, 54 33, 54 37 C53 45, 45 55, 31 58 C22 59, 16 56, 16 52 Z" fill="${fillColor}" stroke="#451a03" stroke-width="1.9" stroke-linejoin="round"/><path d="M53 35 C56 33, 58 31, 59 29" fill="none" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/><path d="M21 51 C22 43, 30 36, 42 34 C48 33, 50 35, 50 38 C49 44, 42 52, 31 54 C24 55, 20 53, 21 51 Z" fill="#fde68a" stroke="#78350f" stroke-width="1.2"/><g fill="#fffbeb" stroke="#78350f" stroke-width="1.0"><ellipse cx="26" cy="50" rx="2.6" ry="1.9" transform="rotate(-25 26 50)"/><ellipse cx="31" cy="48" rx="2.8" ry="2.0" transform="rotate(-25 31 48)"/><ellipse cx="36" cy="45" rx="2.8" ry="2.0" transform="rotate(-25 36 45)"/><ellipse cx="41" cy="42" rx="2.7" ry="1.9" transform="rotate(-25 41 42)"/><ellipse cx="46" cy="39" rx="2.3" ry="1.7" transform="rotate(-25 46 39)"/><ellipse cx="29" cy="44" rx="2.6" ry="1.9" transform="rotate(-25 29 44)"/><ellipse cx="34" cy="41" rx="2.7" ry="1.9" transform="rotate(-25 34 41)"/><ellipse cx="39" cy="38" rx="2.6" ry="1.8" transform="rotate(-25 39 38)"/><ellipse cx="44" cy="36" rx="2.2" ry="1.6" transform="rotate(-25 44 36)"/></g></svg>`,
-            iconSize: [sizePx, sizePx],
-            iconAnchor: [sizePx / 2, sizePx / 2],
-            popupAnchor: [0, -sizePx / 2]
-        });
+        const cocoaIconCache = new Map();
+        const makeCocoaPodIcon = (fillColor, sizePx) => {
+            const key = `${fillColor}|${sizePx}`;
+            if (cocoaIconCache.has(key)) return cocoaIconCache.get(key);
+            const icon = L.divIcon({
+                className: 'cacao-pod-marker',
+                html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${sizePx}" height="${sizePx}" style="display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35));"><path d="M26 28 C18 20, 16 11, 20 5 C28 9, 34 17, 34 26 Z" fill="#65a30d" stroke="#365314" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 8 C24 14, 27 20, 30 25" fill="none" stroke="#bef264" stroke-width="1.1" stroke-linecap="round"/><path d="M33 27 C30 16, 33 7, 40 3 C45 11, 46 21, 40 29 Z" fill="#4d7c0f" stroke="#365314" stroke-width="1.6" stroke-linejoin="round"/><path d="M39 6 C38 13, 37 20, 36 26" fill="none" stroke="#a3e635" stroke-width="1.1" stroke-linecap="round"/><path d="M9 36 C12 26, 25 22, 37 26 C44 28, 47 34, 43 40 C35 45, 19 46, 10 40 C8 39, 8 37, 9 36 Z" fill="${fillColor}" stroke="#451a03" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 35 C21 31, 31 31, 39 33" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round"/><path d="M16 52 C17 42, 27 33, 41 31 C49 30, 54 33, 54 37 C53 45, 45 55, 31 58 C22 59, 16 56, 16 52 Z" fill="${fillColor}" stroke="#451a03" stroke-width="1.9" stroke-linejoin="round"/><path d="M53 35 C56 33, 58 31, 59 29" fill="none" stroke="#451a03" stroke-width="2.4" stroke-linecap="round"/><path d="M21 51 C22 43, 30 36, 42 34 C48 33, 50 35, 50 38 C49 44, 42 52, 31 54 C24 55, 20 53, 21 51 Z" fill="#fde68a" stroke="#78350f" stroke-width="1.2"/><g fill="#fffbeb" stroke="#78350f" stroke-width="1.0"><ellipse cx="26" cy="50" rx="2.6" ry="1.9" transform="rotate(-25 26 50)"/><ellipse cx="31" cy="48" rx="2.8" ry="2.0" transform="rotate(-25 31 48)"/><ellipse cx="36" cy="45" rx="2.8" ry="2.0" transform="rotate(-25 36 45)"/><ellipse cx="41" cy="42" rx="2.7" ry="1.9" transform="rotate(-25 41 42)"/><ellipse cx="46" cy="39" rx="2.3" ry="1.7" transform="rotate(-25 46 39)"/><ellipse cx="29" cy="44" rx="2.6" ry="1.9" transform="rotate(-25 29 44)"/><ellipse cx="34" cy="41" rx="2.7" ry="1.9" transform="rotate(-25 34 41)"/><ellipse cx="39" cy="38" rx="2.6" ry="1.8" transform="rotate(-25 39 38)"/><ellipse cx="44" cy="36" rx="2.2" ry="1.6" transform="rotate(-25 44 36)"/></g></svg>`,
+                iconSize: [sizePx, sizePx],
+                iconAnchor: [sizePx / 2, sizePx / 2],
+                popupAnchor: [0, -sizePx / 2]
+            });
+            cocoaIconCache.set(key, icon);
+            return icon;
+        };
 
         const updatePointSymbology = () => {
             const pointLayers = [
@@ -823,6 +917,16 @@
                 const areaSum = getPolygonAreaSum(feature);
                 const sub = document.createElement('small');
                 sub.textContent = `${areaSum.toLocaleString('id-ID', { maximumFractionDigits: 1 })} ha`;
+                container.appendChild(sub);
+            } else if (activeThematicMap === 'p6') {
+                const prio = getFeaturePriority(props);
+                const sub = document.createElement('small');
+                sub.textContent = `Skor: ${Number(prio?.skor_peremajaan || 0).toLocaleString('id-ID', { maximumFractionDigits: 1 })}`;
+                container.appendChild(sub);
+            } else if (activeThematicMap === 'p7') {
+                const prio = getFeaturePriority(props);
+                const sub = document.createElement('small');
+                sub.textContent = `Skor: ${Number(prio?.skor_perluasan || 0).toLocaleString('id-ID', { maximumFractionDigits: 1 })}`;
                 container.appendChild(sub);
             }
 
@@ -891,7 +995,7 @@
             const matched = [];
 
             for (const loc of data.features) {
-                if (loc.geometry?.type !== 'Point') continue;
+                if (!matchesActiveYear(loc) || loc.geometry?.type !== 'Point') continue;
                 const [lng, lat] = loc.geometry.coordinates;
                 const dist = map.distance(latlng, L.latLng(lat, lng));
                 if (dist < nearestDistance) {
@@ -969,7 +1073,8 @@
                 if (request !== spatialAnalysisRequest) return;
 
                 const locations = data.features.filter((location) => (
-                    location.geometry?.type === 'Point'
+                    matchesActiveYear(location)
+                    && location.geometry?.type === 'Point'
                     && pointInGeometry(location.geometry.coordinates, feature.geometry)
                 ));
                 const totalArea = locations.reduce(
@@ -1317,6 +1422,16 @@
                 map.removeLayer(activeLayer);
             }
             activeLayer = layerGroup.addTo(map);
+            if (kabupatenOutlineLayer) {
+                map.removeLayer(kabupatenOutlineLayer);
+                kabupatenOutlineLayer = null;
+            }
+            if ((level === 'kecamatan' || level === 'desa') && districtData) {
+                kabupatenOutlineLayer = L.geoJSON(districtData, {
+                    interactive: false,
+                    style: { color: '#1e293b', weight: 2, opacity: 0.85, fillOpacity: 0 }
+                }).addTo(map);
+            }
             if (digitizedBlocksLayer && digitizedBlocksToggle.checked) digitizedBlocksLayer.bringToFront();
             if (cocoaLayer && cocoaSitesToggle.checked) cocoaLayer.bringToFront();
             if (rejuvenationLayer && rejuvenationSitesToggle.checked) rejuvenationLayer.bringToFront();
@@ -1415,6 +1530,9 @@
             if (activeThematicMap === 'p5') {
                 await cocoaLocationsReady;
             }
+            if (activeThematicMap === 'p6' || activeThematicMap === 'p7') {
+                await loadPriorityScores();
+            }
             refreshThematicMap();
         });
         periodeSelect.addEventListener('change', async () => {
@@ -1450,6 +1568,9 @@
         });
 
         updateLegend();
+        if (activeThematicMap === 'p6' || activeThematicMap === 'p7') {
+            loadPriorityScores().then(() => refreshThematicMap());
+        }
         loadClimateIndices(activePeriode)
             .then(async (data) => {
                 if (activeThematicMap === 'p3' && !userSelectedPeriode && !hasMetricDataForCurrentPeriod('chirps') && data.latest_chirps_periode) {
@@ -1469,6 +1590,10 @@
                     b.classList.toggle('is-active', b === btn);
                 });
                 applyAllCocoaYearFilters();
+                refreshThematicMap();
+                if (radiusModeToggle.checked && radiusCenterMarker) {
+                    runRadiusAnalysis(radiusCenterMarker.getLatLng());
+                }
             });
         });
         rejuvenationSitesToggle.addEventListener('change', updateRejuvenationVisibility);
