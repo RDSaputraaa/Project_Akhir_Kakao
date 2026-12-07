@@ -55,6 +55,39 @@ class CocoaLocationCrudTest extends TestCase
         $this->assertSame([105.718346, -5.905209], $feature['geometry']['coordinates']);
     }
 
+    public function test_admin_location_form_exposes_area_highlighting_and_village_options(): void
+    {
+        $this->actingAs($this->createAdmin())
+            ->get(route('admin.locations.create'))
+            ->assertOk()
+            ->assertSee('administrative-map-status')
+            ->assertSee('desa-select')
+            ->assertSee('Nama tidak ada di daftar (isi manual)')
+            ->assertSee('Tahun anggaran *')
+            ->assertSee('name="tahun"', false)
+            ->assertSee('Pilih desa dari daftar untuk menyorot batasnya');
+    }
+
+    public function test_admin_can_create_location_with_budget_year(): void
+    {
+        $this->actingAs($this->createAdmin())
+            ->post(route('admin.locations.store'), [
+                'program' => 'perluasan',
+                'tahun' => 2026,
+                'kabupaten' => 'Kota Bandar Lampung',
+                'kecamatan' => 'Way Halim',
+                'desa' => 'Desa Contoh',
+                'nama_poktan' => 'Kelompok Dengan Tahun Anggaran',
+                'luas_lahan_ha' => 12.5,
+            ])
+            ->assertRedirect(route('admin.locations.index'));
+
+        $this->assertDatabaseHas('cocoa_locations', [
+            'nama_poktan' => 'Kelompok Dengan Tahun Anggaran',
+            'tahun' => 2026,
+        ]);
+    }
+
     public function test_admin_can_create_edit_delete_and_publish_locations_to_the_map(): void
     {
         $this->seed(CocoaLocationSeeder::class);
@@ -135,11 +168,14 @@ class CocoaLocationCrudTest extends TestCase
             ->assertSee('Tambah lokasi kakao')
             ->assertSee('coordinate-map')
             ->assertSee('Klik lokasi yang tepat pada peta')
+            ->assertSee('administrative-map-status')
+            ->assertSee('desa-select')
             ->assertSee('Pilih kabupaten/kota')
             ->assertSee('Way Halim');
 
         $data = [
             'program' => 'perluasan',
+            'tahun' => 2026,
             'kabupaten' => 'Kota Bandar Lampung',
             'kecamatan' => 'Way Halim',
             'desa' => 'Desa Contoh',

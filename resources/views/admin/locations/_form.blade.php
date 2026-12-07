@@ -14,6 +14,11 @@
             @error('program')<span class="field-error">{{ $message }}</span>@enderror
         </div>
         <div class="field">
+            <label for="tahun">Tahun anggaran *</label>
+            <input id="tahun" name="tahun" type="number" min="2000" max="2100" step="1" value="{{ old('tahun', $location?->tahun ?? now()->year) }}" required>
+            @error('tahun')<span class="field-error">{{ $message }}</span>@enderror
+        </div>
+        <div class="field">
             <label for="kabupaten">Kabupaten/kota *</label>
             <select id="kabupaten" name="kabupaten" data-current="{{ old('kabupaten', $location?->kabupaten) }}" required>
                 <option value="" selected disabled>Pilih kabupaten/kota</option>
@@ -30,7 +35,21 @@
             </select>
             @error('kecamatan')<span class="field-error">{{ $message }}</span>@enderror
         </div>
-        @foreach (['desa' => 'Desa/kelurahan', 'nama_poktan' => 'Nama kelompok tani'] as $name => $label)
+        <div class="field">
+            <label for="desa-select">Desa/kelurahan *</label>
+            <select id="desa-select" required disabled>
+                <option value="">Pilih kabupaten/kota dan kecamatan terlebih dahulu</option>
+                <option value="__manual__">Nama tidak ada di daftar (isi manual)</option>
+            </select>
+            <input id="desa" name="desa" type="hidden" value="{{ old('desa', $location?->desa) }}">
+            <div id="desa-manual-field" hidden>
+                <label for="desa-manual">Nama desa/kelurahan manual</label>
+                <input id="desa-manual" maxlength="255">
+            </div>
+            @error('desa')<span class="field-error">{{ $message }}</span>@enderror
+            <p class="coordinate-map-help">Pilih desa dari daftar untuk menyorot batasnya. Gunakan opsi manual jika nama tidak tersedia.</p>
+        </div>
+        @foreach (['nama_poktan' => 'Nama kelompok tani'] as $name => $label)
             <div class="field">
                 <label for="{{ $name }}">{{ $label }} *</label>
                 <input id="{{ $name }}" name="{{ $name }}" value="{{ old($name, $location?->$name) }}" maxlength="255" required>
@@ -60,6 +79,7 @@
         <div class="field wide">
             <label>Pilih titik pada peta</label>
             <p class="coordinate-map-help">Klik lokasi yang tepat pada peta, atau isi latitude dan longitude di bawah. Marker dapat digeser untuk menyesuaikan titik.</p>
+            <p class="coordinate-map-status" id="administrative-map-status" role="status" aria-live="polite">Pilih kabupaten/kota untuk menyorot batas wilayah.</p>
             <p class="coordinate-map-status" id="coordinate-map-status" role="status" aria-live="polite">Memuat peta pemilih koordinat...</p>
             <div class="coordinate-map" id="coordinate-map" role="application" aria-label="Peta untuk memilih koordinat lokasi kakao"></div>
         </div>
@@ -104,7 +124,15 @@
     (() => {
         const districtSelect = document.getElementById('kabupaten');
         const subdistrictSelect = document.getElementById('kecamatan');
+        const villageSelect = document.getElementById('desa-select');
+        const villageInput = document.getElementById('desa');
+        const villageManualField = document.getElementById('desa-manual-field');
+        const villageManualInput = document.getElementById('desa-manual');
+        const manualVillageValue = '__manual__';
+        let villageOptionSubdistrictCode = null;
         const administrativeAreas = @json($administrativeAreas);
+        const administrativeDataBase = @json(asset('data'));
+        const administrativeMapStatus = document.getElementById('administrative-map-status');
         const normalizeAreaName = (value) => String(value || '')
             .trim()
             .toLocaleLowerCase('id-ID')
@@ -112,6 +140,9 @@
             .replace(/\s+/g, ' ');
         const matchingOptionValue = (select, value) => [...select.options]
             .find((option) => option.value && normalizeAreaName(option.value) === normalizeAreaName(value))?.value || '';
+        const matchingFeature = (features, value) => features.find((feature) => (
+            normalizeAreaName(feature.properties?.nama) === normalizeAreaName(value)
+        ));
         const populateSubdistricts = (selectedName = '') => {
             const district = districtSelect.value;
             const names = administrativeAreas[district] || [];
@@ -128,8 +159,8 @@
         };
         const selectedDistrict = matchingOptionValue(districtSelect, districtSelect.dataset.current);
         if (selectedDistrict) districtSelect.value = selectedDistrict;
-        districtSelect.addEventListener('change', () => populateSubdistricts());
         populateSubdistricts(subdistrictSelect.dataset.current);
+        districtSelect.addEventListener('change', () => populateSubdistricts());
 
         const mapElement = document.getElementById('coordinate-map');
         const status = document.getElementById('coordinate-map-status');
@@ -138,6 +169,7 @@
 
         if (!window.L) {
             status.textContent = 'Peta pemilih tidak dapat dimuat. Koordinat tetap bisa diisi secara manual.';
+            administrativeMapStatus.textContent = 'Batas wilayah tidak dapat ditampilkan. Pilihan wilayah tetap bisa digunakan.';
             return;
         }
 
@@ -161,6 +193,297 @@
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(coordinateMap);
+
+        const administrativeContextLayer = L.layerGroup().addTo(coordinateMap);
+        const administrativeSelectionLayer = L.layerGroup().addTo(coordinateMap);
+        const administrativeGeoJSONCache = new Map();
+        let districtGeoJSON = null;
+        let districtContextRendered = false;
+        let administrativeSelectionRequest = 0;
+        const loadAdministrativeGeoJSON = async (path) => {
+            let request = administrativeGeoJSONCache.get(path);
+            if (!request) {
+                request = (async () => {
+                    const response = await fetch(`${administrativeDataBase}/${path}`);
+                    if (!response.ok) {
+                        throw new Error(`Batas wilayah ${path} gagal dimuat (HTTP ${response.status}).`);
+                    }
+                    if (!('DecompressionStream' in window)) {
+                        throw new Error('Browser ini tidak mendukung pembacaan batas wilayah terkompresi.');
+                    }
+
+                    const geojson = await new Response(
+                        response.body.pipeThrough(new DecompressionStream('gzip'))
+                    ).json();
+                    if (geojson.type !== 'FeatureCollection' || !Array.isArray(geojson.features)) {
+                        throw new Error(`Batas wilayah ${path} kosong atau tidak valid.`);
+                    }
+
+                    return geojson;
+                })();
+                administrativeGeoJSONCache.set(path, request);
+            }
+
+            try {
+                return await request;
+            } catch (error) {
+                if (administrativeGeoJSONCache.get(path) === request) {
+                    administrativeGeoJSONCache.delete(path);
+                }
+                throw error;
+            }
+        };
+        const addAdministrativeFeatures = (features, style) => L.geoJSON({
+            type: 'FeatureCollection',
+            features
+        }, {
+            interactive: false,
+            style
+        }).addTo(administrativeSelectionLayer);
+        const fitAdministrativeBounds = (layer) => {
+            const bounds = layer.getBounds();
+            if (bounds.isValid()) {
+                coordinateMap.fitBounds(bounds, { padding: [24, 24], maxZoom: 14 });
+            }
+        };
+        const addDistrictOutline = (feature) => {
+            L.geoJSON(feature, {
+                interactive: false,
+                style: { color: '#1e293b', weight: 2.5, opacity: 0.95, fillOpacity: 0 }
+            }).addTo(administrativeSelectionLayer);
+        };
+        const addSubdistrictOutline = (feature) => {
+            L.geoJSON(feature, {
+                interactive: false,
+                style: { color: '#334155', weight: 2, opacity: 0.9, fillOpacity: 0 }
+            }).addTo(administrativeSelectionLayer);
+        };
+        const setManualVillageMode = (enabled, focus = false) => {
+            villageManualField.hidden = !enabled;
+            villageManualInput.required = enabled;
+            if (focus && enabled) villageManualInput.focus();
+        };
+        const resetVillageSelection = () => {
+            villageInput.value = '';
+            villageManualInput.value = '';
+            villageSelect.replaceChildren(
+                new Option('Pilih kecamatan terlebih dahulu', ''),
+                new Option('Nama tidak ada di daftar (isi manual)', manualVillageValue)
+            );
+            villageSelect.value = '';
+            villageSelect.disabled = true;
+            villageOptionSubdistrictCode = null;
+            setManualVillageMode(false);
+        };
+        const updateAdministrativeHighlight = async () => {
+            const request = ++administrativeSelectionRequest;
+
+            try {
+                districtGeoJSON = districtGeoJSON || await loadAdministrativeGeoJSON('kabupaten.geojson.gz');
+                if (request !== administrativeSelectionRequest) return;
+
+                if (!districtContextRendered) {
+                    const context = L.geoJSON(districtGeoJSON, {
+                        interactive: false,
+                        style: { color: '#64748b', weight: 0.8, opacity: 0.45, fillOpacity: 0 }
+                    }).addTo(administrativeContextLayer);
+                    districtContextRendered = true;
+                    if (!districtSelect.value) fitAdministrativeBounds(context);
+                }
+
+                administrativeSelectionLayer.clearLayers();
+
+                if (!districtSelect.value) {
+                    villageSelect.disabled = true;
+                    administrativeMapStatus.textContent = 'Pilih kabupaten/kota untuk menyorot batas wilayah.';
+                    return;
+                }
+
+                const districtFeature = matchingFeature(
+                    districtGeoJSON.features,
+                    districtSelect.value
+                );
+                if (!districtFeature) {
+                    throw new Error(`Batas ${districtSelect.value} tidak ditemukan.`);
+                }
+
+                const districtCode = districtFeature.properties?.kode_kabupaten
+                    || districtFeature.properties?.kode;
+                if (!districtCode) {
+                    throw new Error(`Kode batas ${districtSelect.value} tidak tersedia.`);
+                }
+
+                if (!subdistrictSelect.value) {
+                    villageSelect.disabled = true;
+                    const highlightedDistrict = addAdministrativeFeatures([districtFeature], {
+                        color: '#b45309',
+                        weight: 3,
+                        opacity: 1,
+                        fillColor: '#facc15',
+                        fillOpacity: 0.42
+                    });
+                    fitAdministrativeBounds(highlightedDistrict);
+                    administrativeMapStatus.textContent = `${districtSelect.value} disorot pada peta.`;
+                    return;
+                }
+
+                const subdistrictGeoJSON = await loadAdministrativeGeoJSON(
+                    `kecamatan/${encodeURIComponent(districtCode)}.geojson.gz`
+                );
+                if (request !== administrativeSelectionRequest) return;
+
+                const subdistrictFeatures = subdistrictGeoJSON.features.filter((feature) => (
+                    feature.properties?.kode_kabupaten === districtCode
+                ));
+                const subdistrictFeature = matchingFeature(subdistrictFeatures, subdistrictSelect.value);
+                if (!subdistrictFeature) {
+                    throw new Error(`Batas Kecamatan ${subdistrictSelect.value} tidak ditemukan.`);
+                }
+
+                const subdistrictCode = subdistrictFeature.properties?.kode_kecamatan;
+                if (!subdistrictCode) {
+                    throw new Error(`Kode Kecamatan ${subdistrictSelect.value} tidak tersedia.`);
+                }
+
+                const villageGeoJSON = await loadAdministrativeGeoJSON(
+                    `desa/${encodeURIComponent(districtCode)}.geojson.gz`
+                );
+                if (request !== administrativeSelectionRequest) return;
+
+                const villageFeatures = villageGeoJSON.features.filter((feature) => (
+                    feature.properties?.kode_kecamatan === subdistrictCode
+                ));
+                const villageNames = [...new Set(villageFeatures
+                    .map((feature) => feature.properties?.nama)
+                    .filter((name) => typeof name === 'string' && name.trim() !== ''))]
+                    .sort((a, b) => a.localeCompare(b, 'id'));
+                if (villageOptionSubdistrictCode !== subdistrictCode) {
+                    const savedVillageName = villageInput.value.trim();
+                    villageSelect.replaceChildren(new Option('Pilih desa/kelurahan', ''));
+                    villageNames.forEach((name) => villageSelect.add(new Option(name, name)));
+                    villageSelect.add(new Option(
+                        'Nama tidak ada di daftar (isi manual)',
+                        manualVillageValue
+                    ));
+                    villageSelect.disabled = false;
+
+                    const savedVillage = matchingFeature(villageFeatures, savedVillageName);
+                    if (savedVillage) {
+                        villageSelect.value = savedVillage.properties.nama;
+                        villageInput.value = savedVillage.properties.nama;
+                        villageManualInput.value = '';
+                        setManualVillageMode(false);
+                    } else if (savedVillageName) {
+                        villageSelect.value = manualVillageValue;
+                        villageManualInput.value = savedVillageName;
+                        setManualVillageMode(true);
+                    } else {
+                        villageSelect.value = '';
+                        villageManualInput.value = '';
+                        setManualVillageMode(false);
+                    }
+                    villageOptionSubdistrictCode = subdistrictCode;
+                }
+
+                const usingManualVillage = villageSelect.value === manualVillageValue;
+                setManualVillageMode(usingManualVillage);
+                villageInput.value = usingManualVillage
+                    ? villageManualInput.value.trim()
+                    : villageSelect.value;
+                const villageFeature = matchingFeature(villageFeatures, villageInput.value);
+                if (villageInput.value && villageFeature) {
+                    addAdministrativeFeatures(villageFeatures, (feature) => (
+                        feature === villageFeature
+                            ? {
+                                color: '#b45309',
+                                weight: 3,
+                                opacity: 1,
+                                fillColor: '#facc15',
+                                fillOpacity: 0.58
+                            }
+                            : {
+                                color: '#64748b',
+                                weight: 1,
+                                opacity: 0.7,
+                                fillColor: '#cbd5e1',
+                                fillOpacity: 0.08
+                            }
+                    ));
+                    addDistrictOutline(districtFeature);
+                    addSubdistrictOutline(subdistrictFeature);
+                    const highlightedVillage = L.geoJSON(villageFeature, {
+                        interactive: false
+                    });
+                    fitAdministrativeBounds(highlightedVillage);
+                    administrativeMapStatus.textContent = `${villageFeature.properties.nama}, Kecamatan ${subdistrictSelect.value}, disorot pada peta.`;
+                    return;
+                }
+
+                const highlightedSubdistricts = addAdministrativeFeatures(subdistrictFeatures, (feature) => (
+                    feature.properties?.kode_kecamatan === subdistrictCode
+                        ? {
+                            color: '#b45309',
+                            weight: 3,
+                            opacity: 1,
+                            fillColor: '#facc15',
+                            fillOpacity: 0.5
+                        }
+                        : {
+                            color: '#64748b',
+                            weight: 1,
+                            opacity: 0.7,
+                            fillColor: '#cbd5e1',
+                            fillOpacity: 0.08
+                        }
+                ));
+                addDistrictOutline(districtFeature);
+                fitAdministrativeBounds(highlightedSubdistricts);
+                administrativeMapStatus.textContent = villageInput.value && !usingManualVillage
+                    ? `Desa "${villageInput.value}" tidak ditemukan pada batas GeoJSON; kecamatan tetap disorot.`
+                    : usingManualVillage && villageInput.value
+                    ? `Desa "${villageInput.value}" tidak ditemukan pada batas GeoJSON; kecamatan tetap disorot dan nama masih bisa disimpan.`
+                    : `Kecamatan ${subdistrictSelect.value} disorot. Pilih desa/kelurahan untuk menyorot batasnya.`;
+            } catch (error) {
+                if (request !== administrativeSelectionRequest) return;
+                console.error('Gagal menyorot batas administrasi:', error);
+                if (subdistrictSelect.value) {
+                    villageSelect.replaceChildren(
+                        new Option('Nama tidak ada di daftar (isi manual)', manualVillageValue)
+                    );
+                    villageSelect.value = manualVillageValue;
+                    villageSelect.disabled = false;
+                    villageManualInput.value = villageInput.value;
+                    villageInput.value = villageManualInput.value;
+                    setManualVillageMode(true);
+                }
+                administrativeMapStatus.textContent = `Batas wilayah gagal dimuat: ${error.message}`;
+            }
+        };
+        const updateAdministrativeHighlightSafely = () => {
+            void updateAdministrativeHighlight();
+        };
+        districtSelect.addEventListener('change', () => {
+            resetVillageSelection();
+            updateAdministrativeHighlightSafely();
+        });
+        subdistrictSelect.addEventListener('change', () => {
+            resetVillageSelection();
+            updateAdministrativeHighlightSafely();
+        });
+        villageSelect.addEventListener('change', () => {
+            const usingManualVillage = villageSelect.value === manualVillageValue;
+            setManualVillageMode(usingManualVillage, usingManualVillage);
+            villageInput.value = usingManualVillage
+                ? villageManualInput.value.trim()
+                : villageSelect.value;
+            if (!usingManualVillage) villageManualInput.value = '';
+            updateAdministrativeHighlightSafely();
+        });
+        villageManualInput.addEventListener('input', () => {
+            villageInput.value = villageManualInput.value.trim();
+            updateAdministrativeHighlightSafely();
+        });
+        updateAdministrativeHighlightSafely();
 
         let marker = null;
         const setInputs = (latitude, longitude) => {
