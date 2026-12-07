@@ -1167,18 +1167,11 @@
             return content;
         };
         const createCocoaLayer = (geojson, color) => {
-            const locations = new Map();
-            for (const feature of geojson.features.filter((item) => item.geometry?.type === 'Point' && item.geometry.coordinates?.length === 2)) {
-                const key = feature.geometry.coordinates.join(',');
-                const records = locations.get(key) || [];
-                records.push(feature);
-                locations.set(key, records);
-            }
-
-            const markers = [...locations.values()].map((features) => {
-                const [longitude, latitude] = features[0].geometry.coordinates;
-                const totalArea = features.reduce((sum, f) => sum + Number(f.properties?.luas_lahan_ha || 0), 0);
-                const needsReview = features.some((f) => Boolean(f.properties?.perlu_verifikasi));
+            const pointFeatures = geojson.features.filter((item) => item.geometry?.type === 'Point' && item.geometry.coordinates?.length === 2);
+            const markers = pointFeatures.map((feature) => {
+                const [longitude, latitude] = feature.geometry.coordinates;
+                const totalArea = Number(feature.properties?.luas_lahan_ha || 0);
+                const needsReview = Boolean(feature.properties?.perlu_verifikasi);
                 const sizePx = activeThematicMap === 'p4'
                     ? (totalArea >= 50 ? 32 : totalArea >= 25 ? 26 : totalArea >= 10 ? 20 : 15)
                     : 20;
@@ -1188,10 +1181,10 @@
                         ? (needsReview ? '#d94f4f' : '#26734d')
                         : color;
 
-                const years = new Set(features.map((f) => String(f.properties?.tahun ?? 2026)));
+                const years = new Set([String(feature.properties?.tahun ?? 2026)]);
                 const marker = L.marker([latitude, longitude], {
                     icon: makeCocoaPodIcon(fillColor, sizePx)
-                }).bindPopup(() => createCocoaPopup(features.map((feature) => feature.properties || {})));
+                }).bindPopup(() => createCocoaPopup([feature.properties || {}]));
                 marker._cocoaMeta = { baseColor: color, totalArea, needsReview, years };
                 return marker;
             });
@@ -1796,14 +1789,32 @@
                 digitizedBlocksStatus.textContent = `Poligon digitasi gagal dimuat: ${error.message}`;
                 digitizedBlocksToggle.disabled = true;
             });
+        const qgisDistrictPalette = {
+            'Kota Bandar Lampung': '#b82e2e',
+            'Kota Metro': '#b8652e',
+            'Lampung Barat': '#b89c2e',
+            'Lampung Tengah': '#9cb82e',
+            'Lampung Timur': '#65b82e',
+            'Lampung Utara': '#2eb82e',
+            'Mesuji': '#2eb865',
+            'Pesawaran': '#2eb89c',
+            'Pesisir Barat': '#2e9cb8',
+            'Pringsewu': '#2e65b8',
+            'Tanggamus': '#2e2eb8',
+            'Tulang Bawang': '#652eb8',
+            'Tulang Bawang Barat': '#9c2eb8',
+            'Way Kanan': '#b82e9c',
+            'Lampung Selatan': '#b82e65'
+        };
         loadGeoJSON('kabupaten.geojson.gz')
             .then((geojson) => {
                 districtData = geojson;
                 const districts = [...geojson.features].sort((a, b) => a.properties.nama.localeCompare(b.properties.nama, 'id'));
                 districts.forEach((feature, index) => {
                     const code = feature.properties.kode_kabupaten;
+                    const nama = feature.properties.nama;
                     const hue = (index * 360) / districts.length;
-                    districtColors.set(code, `hsl(${hue.toFixed(2)} 60% 45%)`);
+                    districtColors.set(code, qgisDistrictPalette[nama] || `hsl(${hue.toFixed(2)} 60% 45%)`);
                 });
                 renderLayer(geojson, 'kabupaten');
             })
