@@ -118,6 +118,134 @@
             transition: transform .24s ease, visibility .24s ease;
         }
         body.panel-collapsed .panel { visibility: hidden; transform: translateX(calc(-100% - 20px)); }
+        .legend-panel {
+            left: auto;
+            right: 14px;
+            width: min(360px, calc(100vw - 28px));
+            transform: translateX(calc(100% + 20px));
+            visibility: hidden;
+        }
+        body.legend-panel-open .legend-panel {
+            visibility: visible;
+            transform: translateX(0);
+        }
+        .legend-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 14px 0 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e4e9e1;
+        }
+        .legend-toolbar-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: #526158;
+        }
+        .legend-bulk-btn {
+            padding: 4px 8px;
+            border: 1px solid #d5e0d7;
+            border-radius: 6px;
+            background: #f5f8f5;
+            color: #2f6b47;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+        .legend-bulk-btn:hover { background: #e8f2ea; border-color: #b8d2bf; }
+        .legend-kabupaten-list { display: grid; gap: 2px; }
+        .legend-kabupaten-item {
+            border-bottom: 1px solid #eef2ec;
+            background: transparent;
+        }
+        .legend-kabupaten-item summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 4px;
+            cursor: pointer;
+            list-style: none;
+            font-size: 12px;
+            font-weight: 650;
+            color: #24352a;
+        }
+        .legend-kabupaten-item summary:hover { background: #f7faf7; border-radius: 6px; }
+        .legend-kabupaten-item summary::-webkit-details-marker { display: none; }
+        .legend-kabupaten-item[open] summary {
+            background: #f3f8f4;
+            border-radius: 6px;
+        }
+        .legend-kab-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .legend-kab-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            flex-shrink: 0;
+            background: #2f6b47;
+        }
+        .legend-kab-meta {
+            font-size: 11px;
+            font-weight: 600;
+            color: #6a786f;
+            white-space: nowrap;
+        }
+        .legend-kecamatan-list {
+            display: grid;
+            gap: 6px;
+            padding: 10px 12px;
+            background: #fff;
+        }
+        .legend-kecamatan-row {
+            display: grid;
+            gap: 5px;
+            font-size: 11.5px;
+            color: #24352a;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: #f7faf7;
+            border: 1px solid #e8efe9;
+        }
+        .legend-kec-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .legend-kec-name { font-weight: 650; }
+        .legend-kec-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+        .legend-prog-badge {
+            padding: 2px 6px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 650;
+            line-height: 1.2;
+        }
+        .legend-prog-peremajaan { background: #e6f2ec; color: #246341; }
+        .legend-prog-perluasan { background: #e8eff8; color: #26548a; }
+        .legend-kec-stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            color: #637369;
+            font-size: 11px;
+        }
+        .legend-kec-bar {
+            height: 4px;
+            border-radius: 999px;
+            background: #e3ebe5;
+            overflow: hidden;
+        }
+        .legend-kec-bar > i {
+            display: block;
+            height: 100%;
+            border-radius: 999px;
+            background: #37815b;
+        }
         .panel h2 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
         .panel-copy { margin: 6px 0 20px; color: #7a877f; font-size: 12px; line-height: 1.5; }
         .field { display: block; margin: 0 0 16px; }
@@ -260,6 +388,8 @@
             .map-tag { top: 104px; }
             .filter-row { grid-template-columns: 1fr; gap: 0; }
         }
+        .leaflet-tooltip-pane { z-index: 550 !important; }
+        .leaflet-marker-pane { z-index: 650 !important; }
     </style>
 </head>
 <body>
@@ -280,6 +410,10 @@
             </button>
         </div>
         <nav class="topbar-actions" aria-label="Navigasi peta dan data">
+            <button class="panel-toggle" id="legend-panel-toggle" type="button" aria-controls="legend-panel" aria-expanded="false" aria-label="Tampilkan panel legenda kakao">
+                <span class="panel-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="panel-toggle-label">Legenda</span>
+            </button>
             @if (auth()->check() && auth()->user()->is_admin)
                 <a class="topbar-action" href="{{ route('admin.locations.create') }}">+ Tambah titik</a>
                 <a class="topbar-action" href="{{ route('admin.locations.index') }}">Kelola lokasi</a>
@@ -345,16 +479,8 @@
                     </div>
                 </section>
 
-                <details class="layer-details">
-                    <summary>Layer lokasi kakao<small>Atur layer titik dan tahun anggaran</small></summary>
-                    <div class="year-filter-box">
-                        <span class="year-filter-label">Tahun Anggaran</span>
-                        <div class="year-filter-pills" id="cocoa-year-filter" role="group" aria-label="Filter Tahun Anggaran">
-                            <button type="button" class="year-pill-btn" data-year="all">Semua</button>
-                            <button type="button" class="year-pill-btn is-active" data-year="2026">2026</button>
-                            <button type="button" class="year-pill-btn" data-year="2025">2025</button>
-                        </div>
-                    </div>
+                <details class="layer-details" hidden>
+                    <summary>Layer lokasi kakao<small>Atur layer titik</small></summary>
                     <div class="layer-list">
                         <label class="site-toggle" for="cocoa-sites-toggle" data-years="2026">
                             <input id="cocoa-sites-toggle" type="checkbox" checked>
@@ -420,6 +546,34 @@
                         <p class="source-note">Lampiran Tulang Bawang Barat mencantumkan total 844,635 ha, sedangkan 45 baris yang tersedia berjumlah 837,635 ha; nomor 10 tidak tercantum.</p>
                     </div>
                 </details>
+            </aside>
+
+            <aside class="panel legend-panel" id="legend-panel" aria-label="Panel legenda sebaran kakao" aria-hidden="true">
+                <h2>Legenda Sebaran Kakao</h2>
+                <p class="panel-copy">Pilih tahun anggaran dan klik kabupaten untuk melihat rincian per kecamatan.</p>
+
+                <div class="year-filter-box">
+                    <span class="year-filter-label">Tahun Anggaran</span>
+                    <div class="year-filter-pills" id="cocoa-year-filter" role="group" aria-label="Filter Tahun Anggaran">
+                        <button type="button" class="year-pill-btn" data-year="all">Semua</button>
+                        <button type="button" class="year-pill-btn is-active" data-year="2026">2026</button>
+                        <button type="button" class="year-pill-btn" data-year="2025">2025</button>
+                    </div>
+                </div>
+
+                <div class="legend-toolbar">
+                    <span class="legend-toolbar-title">Legenda Kabupaten</span>
+                    <button type="button" class="legend-bulk-btn" id="legend-toggle-all-btn">Uncentang semua</button>
+                </div>
+
+                <div class="legend-kabupaten-list" id="legend-kabupaten-list">
+                    <p class="panel-copy">Memuat data legenda...</p>
+                </div>
+                <label class="site-toggle" for="legend-digitized-blocks-toggle" style="margin-top:12px;">
+                    <input id="legend-digitized-blocks-toggle" type="checkbox" checked>
+                    <span class="site-polygon-legend"></span>
+                    <span class="site-toggle-copy"><strong>Digitasi Blok Kebun (QGIS)</strong><small>Tampilkan/sembunyikan poligon digitasi</small></span>
+                </label>
             </aside>
 
             <div class="map-card">
@@ -1196,8 +1350,21 @@
                         ? (needsReview ? '#d94f4f' : '#26734d')
                         : color;
 
+                const coordKey = `${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+                window.__cocoaCoordCounts = window.__cocoaCoordCounts || new Map();
+                const dupIndex = window.__cocoaCoordCounts.get(coordKey) || 0;
+                window.__cocoaCoordCounts.set(coordKey, dupIndex + 1);
+                let plotLat = latitude;
+                let plotLng = longitude;
+                if (dupIndex > 0) {
+                    const angle = dupIndex * 2.3999632; // golden angle
+                    const radius = 0.0007 * Math.sqrt(dupIndex);
+                    plotLat += Math.sin(angle) * radius;
+                    plotLng += Math.cos(angle) * radius;
+                }
+
                 const years = new Set([String(feature.properties?.tahun ?? 2026)]);
-                const marker = L.marker([latitude, longitude], {
+                const marker = L.marker([plotLat, plotLng], {
                     icon: makeCocoaPodIcon(fillColor, sizePx)
                 }).bindPopup(() => createCocoaPopup([feature.properties || {}]));
                 marker._cocoaMeta = { baseColor: color, totalArea, needsReview, years };
@@ -1884,6 +2051,171 @@
                 console.error('Gagal memuat batas kabupaten/kota:', error);
                 mapError(error.message);
             });
+        const legendPanelToggle = document.getElementById('legend-panel-toggle');
+        const legendPanel = document.getElementById('legend-panel');
+        const legendKabupatenList = document.getElementById('legend-kabupaten-list');
+        let legendLocationsCache = [];
+
+        if (legendPanelToggle && legendPanel) {
+            legendPanelToggle.addEventListener('click', () => {
+                const isOpen = document.body.classList.toggle('legend-panel-open');
+                legendPanelToggle.setAttribute('aria-expanded', String(isOpen));
+                legendPanel.setAttribute('aria-hidden', String(!isOpen));
+            });
+        }
+
+        function renderLegendKabupatenList(yearFilter) {
+            if (!legendKabupatenList) return;
+            const filtered = legendLocationsCache.filter((item) => {
+                if (!yearFilter || yearFilter === 'all') return true;
+                return String(item.tahun) === String(yearFilter);
+            });
+
+            if (filtered.length === 0) {
+                legendKabupatenList.innerHTML = '<p class="panel-copy">Tidak ada data untuk tahun anggaran ini.</p>';
+                return;
+            }
+
+            const byKab = new Map();
+            filtered.forEach((item) => {
+                const kab = item.kabupaten || 'Lainnya';
+                const kec = item.kecamatan || 'Lainnya';
+                const luas = Number(item.luas_lahan_ha) || 0;
+                const batang = Number(item.jumlah_benih_batang) || 0;
+                const prog = item.program ? (item.program.charAt(0).toUpperCase() + item.program.slice(1)) : '';
+                if (!byKab.has(kab)) {
+                    byKab.set(kab, { count: 0, luas: 0, batang: 0, programs: new Set(), kecamatans: new Map() });
+                }
+                const kabEntry = byKab.get(kab);
+                kabEntry.count += 1;
+                kabEntry.luas += luas;
+                kabEntry.batang += batang;
+                if (prog) kabEntry.programs.add(prog);
+                if (!kabEntry.kecamatans.has(kec)) {
+                    kabEntry.kecamatans.set(kec, { count: 0, luas: 0, batang: 0, programs: new Set() });
+                }
+                const kecEntry = kabEntry.kecamatans.get(kec);
+                kecEntry.count += 1;
+                kecEntry.luas += luas;
+                kecEntry.batang += batang;
+                if (prog) kecEntry.programs.add(prog);
+            });
+
+            const sortedKabs = [...byKab.entries()].sort((a, b) => a[0].localeCompare(b[0], 'id'));
+            legendKabupatenList.innerHTML = sortedKabs.map(([kab, data]) => {
+                const color = qgisDistrictPalette[kab] || '#2f6b47';
+                const progLabel = [...data.programs].sort().join(' & ');
+                const sortedKecs = [...data.kecamatans.entries()].sort((a, b) => a[0].localeCompare(b[0], 'id'));
+                const kecRows = sortedKecs.map(([kec, kData]) => {
+                    const kProgs = [...kData.programs].sort();
+                    const badges = kProgs.map((p) => {
+                        const cls = p.toLowerCase() === 'peremajaan' ? 'legend-prog-peremajaan' : 'legend-prog-perluasan';
+                        return `<span class="legend-prog-badge ${cls}">${p}</span>`;
+                    }).join('');
+                    const batangText = kData.batang > 0 ? ` · ${kData.batang.toLocaleString('id-ID')} btg` : '';
+                    const pct = data.luas > 0 ? Math.min(100, Math.round((kData.luas / data.luas) * 100)) : 0;
+                    return `
+                        <div class="legend-kecamatan-row">
+                            <div class="legend-kec-top">
+                                <span class="legend-kec-name">${kec}</span>
+                                <span class="legend-kec-badges">${badges}</span>
+                            </div>
+                            <div class="legend-kec-stats">
+                                <span>${kData.count} poktan · ${kData.luas.toLocaleString('id-ID', { maximumFractionDigits: 2 })} ha${batangText}</span>
+                                <span>${pct}%</span>
+                            </div>
+                            <div class="legend-kec-bar"><i style="width:${pct}%;background:${color};"></i></div>
+                        </div>
+                    `;
+                }).join('');
+
+                const kabBatangText = data.batang > 0 ? ` · ${data.batang.toLocaleString('id-ID')} btg` : '';
+                return `
+                    <details class="legend-kabupaten-item">
+                        <summary>
+                            <span class="legend-kab-left">
+                                <input type="checkbox" class="legend-kab-toggle" data-kab="${kab}" checked onclick="event.stopPropagation()" aria-label="Tampilkan ${kab}">
+                                <span class="legend-kab-dot" style="background:${color};"></span>
+                                <span>
+                                    ${kab}
+                                    ${progLabel ? `<small style="display:block;font-weight:500;color:#6a786f;font-size:10.5px;">${progLabel}</small>` : ''}
+                                </span>
+                            </span>
+                            <span class="legend-kab-meta">${data.count} poktan · ${data.luas.toLocaleString('id-ID', { maximumFractionDigits: 2 })} ha${kabBatangText}</span>
+                        </summary>
+                        <div class="legend-kecamatan-list">
+                            ${kecRows}
+                        </div>
+                    </details>
+                `;
+            }).join('');
+
+            legendKabupatenList.querySelectorAll('.legend-kab-toggle').forEach((cb) => {
+                cb.addEventListener('change', (e) => {
+                    const kabName = e.target.dataset.kab;
+                    const checked = e.target.checked;
+                    document.querySelectorAll('.layer-list .site-toggle').forEach((row) => {
+                        const title = row.querySelector('strong')?.textContent || '';
+                        if (title.includes(kabName)) {
+                            const input = row.querySelector('input[type="checkbox"]');
+                            if (input && input.checked !== checked) {
+                                input.checked = checked;
+                                input.dispatchEvent(new Event('change', { bubbles: true }));
+                            }
+                        }
+                    });
+                });
+            });
+        }
+
+        fetch('/map-data/cocoa-locations')
+            .then((res) => res.json())
+            .then((data) => {
+                if (Array.isArray(data?.features)) {
+                    legendLocationsCache = data.features.map((f) => f.properties || {});
+                } else {
+                    legendLocationsCache = Array.isArray(data) ? data : (data.data || []);
+                }
+                const activeBtn = document.querySelector('#cocoa-year-filter .year-pill-btn.is-active');
+                renderLegendKabupatenList(activeBtn ? activeBtn.dataset.year : '2026');
+            })
+            .catch(() => {
+                if (legendKabupatenList) {
+                    legendKabupatenList.innerHTML = '<p class="panel-copy">Gagal memuat data legenda.</p>';
+                }
+            });
+
+        document.querySelectorAll('#cocoa-year-filter .year-pill-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                renderLegendKabupatenList(btn.dataset.year);
+            });
+        });
+
+        const legendToggleAllBtn = document.getElementById('legend-toggle-all-btn');
+        if (legendToggleAllBtn && legendKabupatenList) {
+            legendToggleAllBtn.addEventListener('click', () => {
+                const checkboxes = [...legendKabupatenList.querySelectorAll('.legend-kab-toggle')];
+                if (checkboxes.length === 0) return;
+                const anyChecked = checkboxes.some((cb) => cb.checked);
+                const nextState = !anyChecked;
+                checkboxes.forEach((cb) => {
+                    if (cb.checked !== nextState) {
+                        cb.checked = nextState;
+                        cb.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                });
+                legendToggleAllBtn.textContent = nextState ? 'Uncentang semua' : 'Centang semua';
+            });
+        }
+
+        const legendDigitizedToggle = document.getElementById('legend-digitized-blocks-toggle');
+        const mainDigitizedToggle = document.getElementById('digitized-blocks-toggle');
+        if (legendDigitizedToggle && mainDigitizedToggle) {
+            legendDigitizedToggle.addEventListener('change', () => {
+                mainDigitizedToggle.checked = legendDigitizedToggle.checked;
+                mainDigitizedToggle.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+        }
     </script>
 </body>
 </html>
