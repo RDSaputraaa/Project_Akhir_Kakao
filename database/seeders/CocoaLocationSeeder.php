@@ -22,6 +22,10 @@ class CocoaLocationSeeder extends Seeder
         'lokasi-perluasan-kakao-lampung-tengah-2025.geojson' => ['perluasan', 'Lampung Tengah', 2025],
         'lokasi-peremajaan-kakao-lampung-tengah-2025.geojson' => ['peremajaan', 'Lampung Tengah', 2025],
         'lokasi-perluasan-kakao-lampung-tengah.geojson' => ['perluasan', 'Lampung Tengah', 2026],
+        'lokasi-perluasan-kakao-lampung-selatan.geojson' => ['perluasan', 'Lampung Selatan', 2026],
+        'lokasi-peremajaan-kakao-pesawaran.geojson' => ['peremajaan', 'Pesawaran', 2026],
+        'lokasi-peremajaan-kakao-pringsewu.geojson' => ['peremajaan', 'Pringsewu', 2026],
+        'lokasi-peremajaan-kakao-tanggamus.geojson' => ['peremajaan', 'Tanggamus', 2026],
     ];
 
     public function run(): void

@@ -185,6 +185,7 @@
         .layer-details summary small { display: block; margin-top: 4px; color: #7a877f; font-size: 10px; font-weight: 400; }
         .layer-list { padding-top: 2px; }
         .site-toggle { display: grid; grid-template-columns: 16px 12px minmax(0, 1fr); align-items: center; gap: 9px; margin-top: 8px; padding: 9px; border: 1px solid #e8ece5; border-radius: 11px; cursor: pointer; }
+        .site-toggle[hidden] { display: none !important; }
         .site-toggle input { width: 16px; height: 16px; margin: 0; accent-color: #8a4b2f; }
         .site-toggle-copy strong, .site-toggle-copy small { display: block; }
         .site-toggle-copy strong { color: #344a3c; font-size: 11px; }
@@ -355,45 +356,55 @@
                         </div>
                     </div>
                     <div class="layer-list">
-                        <label class="site-toggle" for="cocoa-sites-toggle">
+                        <label class="site-toggle" for="cocoa-sites-toggle" data-years="2026">
                             <input id="cocoa-sites-toggle" type="checkbox" checked>
                             <span class="site-marker-legend"></span>
                             <span class="site-toggle-copy"><strong>Kakao · Way Kanan</strong><small>Usulan CPCL Tahun Anggaran 2026</small><small class="site-status" id="site-status" aria-live="polite">Memuat titik lokasi...</small></span>
                         </label>
-                        <label class="site-toggle" for="rejuvenation-sites-toggle">
+                        <label class="site-toggle" for="rejuvenation-sites-toggle" data-years="2026">
                             <input id="rejuvenation-sites-toggle" type="checkbox" checked>
                             <span class="site-marker-legend site-marker-legend-south"></span>
                             <span class="site-toggle-copy"><strong>Kakao · Lampung Selatan</strong><small>Program peremajaan Tahun Anggaran 2026</small><small class="site-status" id="rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
                         </label>
-                        <label class="site-toggle" for="west-rejuvenation-sites-toggle">
+                        <label class="site-toggle" for="west-rejuvenation-sites-toggle" data-years="2026">
                             <input id="west-rejuvenation-sites-toggle" type="checkbox" checked>
                             <span class="site-marker-legend site-marker-legend-west-rejuvenation"></span>
                             <span class="site-toggle-copy"><strong>Kakao · Lampung Barat</strong><small>Program peremajaan Tahun Anggaran 2026</small><small class="site-status" id="west-rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
                         </label>
-                        <label class="site-toggle" for="west-expansion-sites-toggle">
+                        <label class="site-toggle" for="west-expansion-sites-toggle" data-years="2026">
                             <input id="west-expansion-sites-toggle" type="checkbox" checked>
                             <span class="site-marker-legend site-marker-legend-west-expansion"></span>
                             <span class="site-toggle-copy"><strong>Kakao · Lampung Barat</strong><small>Program perluasan Tahun Anggaran 2026</small><small class="site-status" id="west-expansion-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
                         </label>
-                        <label class="site-toggle" for="mesuji-expansion-sites-toggle">
+                        <label class="site-toggle" for="mesuji-expansion-sites-toggle" data-years="2026">
                             <input id="mesuji-expansion-sites-toggle" type="checkbox" checked>
                             <span class="site-marker-legend site-marker-legend-mesuji"></span>
                             <span class="site-toggle-copy"><strong>Kakao · Mesuji</strong><small>Program perluasan Tahun Anggaran 2026</small><small class="site-status" id="mesuji-expansion-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
                         </label>
-                        <label class="site-toggle" for="tubaba-expansion-sites-toggle">
+                        <label class="site-toggle" for="tubaba-expansion-sites-toggle" data-years="2026">
                             <input id="tubaba-expansion-sites-toggle" type="checkbox" checked>
                             <span class="site-marker-legend site-marker-legend-tubaba"></span>
                             <span class="site-toggle-copy"><strong>Kakao · Tulang Bawang Barat</strong><small>Program perluasan Tahun Anggaran 2026</small><small class="site-status" id="tubaba-expansion-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
                         </label>
-                        <label class="site-toggle" for="lampung-timur-rejuvenation-sites-toggle">
+                        <label class="site-toggle" for="lampung-timur-rejuvenation-sites-toggle" data-years="2025,2026">
                             <input id="lampung-timur-rejuvenation-sites-toggle" type="checkbox" checked>
                             <span class="site-marker-legend site-marker-legend-lampung-timur"></span>
                             <span class="site-toggle-copy"><strong>Kakao · Lampung Timur</strong><small>Program peremajaan Tahun Anggaran 2025 &amp; 2026</small><small class="site-status" id="lampung-timur-rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
                         </label>
-                        <label class="site-toggle" for="lampung-tengah-expansion-sites-toggle">
+                        <label class="site-toggle" for="lampung-tengah-expansion-sites-toggle" data-years="2025,2026">
                             <input id="lampung-tengah-expansion-sites-toggle" type="checkbox" checked>
                             <span class="site-marker-legend site-marker-legend-lampung-tengah"></span>
-                            <span class="site-toggle-copy"><strong>Kakao · Lampung Tengah</strong><small>Program perluasan Tahun Anggaran 2026</small><small class="site-status" id="lampung-tengah-expansion-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Lampung Tengah</strong><small>Program perluasan Tahun Anggaran 2025 &amp; 2026</small><small class="site-status" id="lampung-tengah-expansion-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                        </label>
+                        <label class="site-toggle" for="lampung-tengah-rejuvenation-sites-toggle" data-years="2025">
+                            <input id="lampung-tengah-rejuvenation-sites-toggle" type="checkbox" checked>
+                            <span class="site-marker-legend" style="background:#b04a6f;"></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Lampung Tengah (2025)</strong><small>Program peremajaan Tahun Anggaran 2025</small><small class="site-status" id="lampung-tengah-rejuvenation-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
+                        </label>
+                        <label class="site-toggle" for="pesawaran-expansion-sites-toggle" data-years="2025">
+                            <input id="pesawaran-expansion-sites-toggle" type="checkbox" checked>
+                            <span class="site-marker-legend" style="background:#3a8f6e;"></span>
+                            <span class="site-toggle-copy"><strong>Kakao · Pesawaran (2025)</strong><small>Program perluasan Tahun Anggaran 2025</small><small class="site-status" id="pesawaran-expansion-site-status" aria-live="polite">Memuat titik lokasi...</small></span>
                         </label>
                         <label class="site-toggle" id="additional-sites-toggle-row" for="additional-sites-toggle" hidden>
                             <input id="additional-sites-toggle" type="checkbox" checked>
@@ -503,7 +514,9 @@
             ['Mesuji', 'perluasan'],
             ['Tulang Bawang Barat', 'perluasan'],
             ['Lampung Timur', 'peremajaan'],
-            ['Lampung Tengah', 'perluasan']
+            ['Lampung Tengah', 'perluasan'],
+            ['Lampung Tengah', 'peremajaan'],
+            ['Pesawaran', 'perluasan']
         ];
         const cocoaGeoJSONRequests = new Map();
         const districtColors = new Map();
@@ -520,6 +533,8 @@
         let tubabaExpansionLayer = null;
         let lampungTimurRejuvenationLayer = null;
         let lampungTengahExpansionLayer = null;
+        let lampungTengahRejuvenationLayer = null;
+        let pesawaranExpansionLayer = null;
         let additionalCocoaLayer = null;
         let digitizedBlocksLayer = null;
         let activeLayers = [];
@@ -1212,8 +1227,14 @@
                 tubabaExpansionLayer,
                 lampungTimurRejuvenationLayer,
                 lampungTengahExpansionLayer,
+                lampungTengahRejuvenationLayer,
+                pesawaranExpansionLayer,
                 additionalCocoaLayer,
             ].forEach(applyCocoaYearFilter);
+            document.querySelectorAll('.site-toggle[data-years]').forEach((el) => {
+                const years = (el.dataset.years || '').split(',');
+                el.hidden = activeCocoaYear !== 'all' && !years.includes(activeCocoaYear);
+            });
         };
         const updateCocoaVisibility = () => {
             if (!cocoaLayer) return;
@@ -1583,6 +1604,7 @@
                 console.error('Gagal memuat daftar periode:', error);
             });
         cocoaSitesToggle.addEventListener('change', updateCocoaVisibility);
+        applyAllCocoaYearFilters();
         cocoaYearFilter.querySelectorAll('.year-pill-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
                 activeCocoaYear = btn.dataset.year || 'all';
@@ -1763,6 +1785,46 @@
                 console.error('Gagal memuat titik perluasan kakao Lampung Tengah:', error);
                 lampungTengahExpansionSiteStatus.textContent = `Titik perluasan gagal dimuat: ${error.message}`;
                 lampungTengahExpansionSitesToggle.disabled = true;
+            });
+        const lampungTengahRejuvenationSitesToggle = document.getElementById('lampung-tengah-rejuvenation-sites-toggle');
+        const lampungTengahRejuvenationSiteStatus = document.getElementById('lampung-tengah-rejuvenation-site-status');
+        const updateLampungTengahRejuvenationVisibility = () => {
+            if (!lampungTengahRejuvenationLayer) return;
+            if (lampungTengahRejuvenationSitesToggle.checked) lampungTengahRejuvenationLayer.addTo(map).bringToFront();
+            else map.removeLayer(lampungTengahRejuvenationLayer);
+        };
+        lampungTengahRejuvenationSitesToggle.addEventListener('change', updateLampungTengahRejuvenationVisibility);
+        loadCocoaGeoJSON('Lampung Tengah', 'peremajaan')
+            .then((geojson) => {
+                const totalArea = geojson.features.reduce((total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0), 0);
+                const reviewCount = geojson.features.filter((feature) => feature.properties?.perlu_verifikasi).length;
+                lampungTengahRejuvenationLayer = createCocoaLayer(geojson, '#b04a6f');
+                lampungTengahRejuvenationSiteStatus.textContent = `${geojson.features.length.toLocaleString('id-ID')} lokasi · ${totalArea.toLocaleString('id-ID')} ha${reviewCount ? ` · ${reviewCount} titik perlu verifikasi` : ''}`;
+                updateLampungTengahRejuvenationVisibility();
+            })
+            .catch((error) => {
+                lampungTengahRejuvenationSiteStatus.textContent = `Titik peremajaan gagal dimuat: ${error.message}`;
+                lampungTengahRejuvenationSitesToggle.disabled = true;
+            });
+        const pesawaranExpansionSitesToggle = document.getElementById('pesawaran-expansion-sites-toggle');
+        const pesawaranExpansionSiteStatus = document.getElementById('pesawaran-expansion-site-status');
+        const updatePesawaranExpansionVisibility = () => {
+            if (!pesawaranExpansionLayer) return;
+            if (pesawaranExpansionSitesToggle.checked) pesawaranExpansionLayer.addTo(map).bringToFront();
+            else map.removeLayer(pesawaranExpansionLayer);
+        };
+        pesawaranExpansionSitesToggle.addEventListener('change', updatePesawaranExpansionVisibility);
+        loadCocoaGeoJSON('Pesawaran', 'perluasan')
+            .then((geojson) => {
+                const totalArea = geojson.features.reduce((total, feature) => total + Number(feature.properties?.luas_lahan_ha || 0), 0);
+                const reviewCount = geojson.features.filter((feature) => feature.properties?.perlu_verifikasi).length;
+                pesawaranExpansionLayer = createCocoaLayer(geojson, '#3a8f6e');
+                pesawaranExpansionSiteStatus.textContent = `${geojson.features.length.toLocaleString('id-ID')} lokasi · ${totalArea.toLocaleString('id-ID')} ha${reviewCount ? ` · ${reviewCount} titik perlu verifikasi` : ''}`;
+                updatePesawaranExpansionVisibility();
+            })
+            .catch((error) => {
+                pesawaranExpansionSiteStatus.textContent = `Titik perluasan gagal dimuat: ${error.message}`;
+                pesawaranExpansionSitesToggle.disabled = true;
             });
         loadGeoJSON('digitasi-blok-kakao.geojson')
             .then((geojson) => {

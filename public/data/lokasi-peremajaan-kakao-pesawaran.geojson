@@ -1,0 +1,3817 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.05945,
+          -5.42495
+        ]
+      },
+      "properties": {
+        "nomor": 1,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Lima",
+        "desa": "Padang Manis",
+        "nama_poktan": "Haga Maju 2",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.42495,
+        "longitude": 105.05945,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.01246,
+          -5.41662
+        ]
+      },
+      "properties": {
+        "nomor": 2,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Lima",
+        "desa": "Batu Raja",
+        "nama_poktan": "Sai Hati",
+        "luas_lahan_ha": 21.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 21500,
+        "hok": 279.5,
+        "latitude": -5.41662,
+        "longitude": 105.01246,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.01153,
+          -5.41582
+        ]
+      },
+      "properties": {
+        "nomor": 3,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Lima",
+        "desa": "Batu Raja",
+        "nama_poktan": "Kilu Bimbing 1",
+        "luas_lahan_ha": 19.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 19500,
+        "hok": 253.5,
+        "latitude": -5.41582,
+        "longitude": 105.01153,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "nomor": 4,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Lima",
+        "desa": "Padang Manis",
+        "nama_poktan": "Hakhap Maju",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 15000,
+        "hok": 195,
+        "latitude": null,
+        "longitude": null,
+        "koordinat_sumber": "perlu_verifikasi",
+        "catatan_koordinat": "Koordinat dokumen tidak lengkap/tidak valid: 5.4241S,105.",
+        "perlu_verifikasi": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.942932,
+          -5.423255
+        ]
+      },
+      "properties": {
+        "nomor": 5,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Pekondoh Gedung",
+        "nama_poktan": "Suka Makmur 1",
+        "luas_lahan_ha": 7.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 7500,
+        "hok": 97.5,
+        "latitude": -5.423255,
+        "longitude": 105.942932,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.041303,
+          -5.417867
+        ]
+      },
+      "properties": {
+        "nomor": 6,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Pekondoh Gedung",
+        "nama_poktan": "Tunas Mekar",
+        "luas_lahan_ha": 6.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 6500,
+        "hok": 84.5,
+        "latitude": -5.417867,
+        "longitude": 105.041303,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.03948,
+          -5.41352
+        ]
+      },
+      "properties": {
+        "nomor": 7,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Pekondoh Gedung",
+        "nama_poktan": "Suka Makmur IV",
+        "luas_lahan_ha": 12.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 12500,
+        "hok": 162.5,
+        "latitude": -5.41352,
+        "longitude": 105.03948,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.038783,
+          -5.428475
+        ]
+      },
+      "properties": {
+        "nomor": 8,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Lima",
+        "desa": "Tanjung Agung",
+        "nama_poktan": "Sinar Tanjung 7",
+        "luas_lahan_ha": 10.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10500,
+        "hok": 136.5,
+        "latitude": -5.428475,
+        "longitude": 105.038783,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.038258,
+          -5.44315
+        ]
+      },
+      "properties": {
+        "nomor": 9,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Pekondoh Gedung",
+        "nama_poktan": "Suka Makmur 2",
+        "luas_lahan_ha": 12,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 12000,
+        "hok": 156,
+        "latitude": -5.44315,
+        "longitude": 105.038258,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.017173,
+          -5.474092
+        ]
+      },
+      "properties": {
+        "nomor": 10,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Tempel Rejo",
+        "nama_poktan": "Gapoktan Tunas Mekar",
+        "luas_lahan_ha": 12,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 12000,
+        "hok": 156,
+        "latitude": -5.474092,
+        "longitude": 105.017173,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.214,
+          -5.3112
+        ]
+      },
+      "properties": {
+        "nomor": 11,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Sinar Harapan",
+        "nama_poktan": "Harapan Jaya",
+        "luas_lahan_ha": 13,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 13000,
+        "hok": 169,
+        "latitude": -5.3112,
+        "longitude": 105.214,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.105,
+          -5.554105
+        ]
+      },
+      "properties": {
+        "nomor": 12,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Babakan Loa",
+        "nama_poktan": "Telaga Jaya",
+        "luas_lahan_ha": 9,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 9000,
+        "hok": 117,
+        "latitude": -5.554105,
+        "longitude": 105.105,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.008386,
+          -5.49142
+        ]
+      },
+      "properties": {
+        "nomor": 13,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Sukamaju",
+        "nama_poktan": "Tani Maju",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.49142,
+        "longitude": 105.008386,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.004167,
+          -5.521944
+        ]
+      },
+      "properties": {
+        "nomor": 14,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Way Kepayang",
+        "nama_poktan": "Tani Jaya",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 15000,
+        "hok": 195,
+        "latitude": -5.521944,
+        "longitude": 105.004167,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.034162,
+          -5.482692
+        ]
+      },
+      "properties": {
+        "nomor": 15,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Gunung Sugih",
+        "nama_poktan": "Pelita Tani",
+        "luas_lahan_ha": 6,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 6000,
+        "hok": 78,
+        "latitude": -5.482692,
+        "longitude": 105.034162,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.04247,
+          -5.478558
+        ]
+      },
+      "properties": {
+        "nomor": 16,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Gunung Sugih",
+        "nama_poktan": "Sido Makmur",
+        "luas_lahan_ha": 6.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 6500,
+        "hok": 84.5,
+        "latitude": -5.478558,
+        "longitude": 105.04247,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.012867,
+          -5.45487
+        ]
+      },
+      "properties": {
+        "nomor": 17,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Teba Jawa",
+        "nama_poktan": "Khanggom",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.45487,
+        "longitude": 105.012867,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.0053,
+          -5.2822
+        ]
+      },
+      "properties": {
+        "nomor": 18,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Tempel Rejo",
+        "nama_poktan": "Anggrek",
+        "luas_lahan_ha": 24,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 24000,
+        "hok": 312,
+        "latitude": -5.2822,
+        "longitude": 105.0053,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.9701,
+          -5.4912
+        ]
+      },
+      "properties": {
+        "nomor": 19,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Tanjung Kerta",
+        "nama_poktan": "Gapoktan Setia Budi",
+        "luas_lahan_ha": 60,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 60000,
+        "hok": 780,
+        "latitude": -5.4912,
+        "longitude": 104.9701,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.98922,
+          -5.48885
+        ]
+      },
+      "properties": {
+        "nomor": 20,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Kubu Batu",
+        "nama_poktan": "Gapoktan Bunga Lestari",
+        "luas_lahan_ha": 85,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 85000,
+        "hok": 1105,
+        "latitude": -5.48885,
+        "longitude": 104.98922,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.956389,
+          -5.494722
+        ]
+      },
+      "properties": {
+        "nomor": 21,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Suka Jaya",
+        "nama_poktan": "Gapoktan Sumber Jaya",
+        "luas_lahan_ha": 47,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 47000,
+        "hok": 611,
+        "latitude": -5.494722,
+        "longitude": 104.956389,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.973436,
+          -5.511178
+        ]
+      },
+      "properties": {
+        "nomor": 22,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Padang Cermin",
+        "nama_poktan": "Bina Tani Sejahtera",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.511178,
+        "longitude": 104.973436,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.966654,
+          -5.511179
+        ]
+      },
+      "properties": {
+        "nomor": 23,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Padang Cermin",
+        "nama_poktan": "Berkah Tani",
+        "luas_lahan_ha": 12.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 12500,
+        "hok": 162.5,
+        "latitude": -5.511179,
+        "longitude": 104.966654,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.964498,
+          -5.505687
+        ]
+      },
+      "properties": {
+        "nomor": 24,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Padang Cermin",
+        "nama_poktan": "Sinar Berkah",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.505687,
+        "longitude": 104.964498,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.049332,
+          -5.426728
+        ]
+      },
+      "properties": {
+        "nomor": 25,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Lima",
+        "desa": "Banjar Negeri",
+        "nama_poktan": "Citra Wahana Lestari",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.426728,
+        "longitude": 105.049332,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.965689,
+          -5.4843
+        ]
+      },
+      "properties": {
+        "nomor": 26,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Kota Jawa",
+        "nama_poktan": "Sejahtera tani",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.4843,
+        "longitude": 104.965689,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.976335,
+          -5.479802
+        ]
+      },
+      "properties": {
+        "nomor": 27,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Kota Jawa",
+        "nama_poktan": "Mekar sari 1",
+        "luas_lahan_ha": 8,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 8000,
+        "hok": 104,
+        "latitude": -5.479802,
+        "longitude": 104.976335,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.03693,
+          -5.51006
+        ]
+      },
+      "properties": {
+        "nomor": 28,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Kota Jawa",
+        "nama_poktan": "Karya Manunggal",
+        "luas_lahan_ha": 10.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10500,
+        "hok": 136.5,
+        "latitude": -5.51006,
+        "longitude": 105.03693,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.04396,
+          -5.51712
+        ]
+      },
+      "properties": {
+        "nomor": 29,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Gunung Sari",
+        "nama_poktan": "Sumber karya",
+        "luas_lahan_ha": 24,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 24000,
+        "hok": 312,
+        "latitude": -5.51712,
+        "longitude": 105.04396,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.9385,
+          -5.5026
+        ]
+      },
+      "properties": {
+        "nomor": 30,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Penengahan",
+        "nama_poktan": "Gapoktan Andan Jejama",
+        "luas_lahan_ha": 45,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 45000,
+        "hok": 585,
+        "latitude": -5.5026,
+        "longitude": 104.9385,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.163544,
+          -5.569852
+        ]
+      },
+      "properties": {
+        "nomor": 31,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Dantar",
+        "nama_poktan": "Gapoktan Damar Jaya",
+        "luas_lahan_ha": 40,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 40000,
+        "hok": 520,
+        "latitude": -5.569852,
+        "longitude": 105.163544,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.165799,
+          -5.625352
+        ]
+      },
+      "properties": {
+        "nomor": 32,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Sanggi Ke.",
+        "nama_poktan": "Ngudi Makmur",
+        "luas_lahan_ha": 18,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 18000,
+        "hok": 234,
+        "latitude": -5.625352,
+        "longitude": 105.165799,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.119217,
+          -5.605406
+        ]
+      },
+      "properties": {
+        "nomor": 33,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Tambangan",
+        "nama_poktan": "Sai Betik",
+        "luas_lahan_ha": 12,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 12000,
+        "hok": 156,
+        "latitude": -5.605406,
+        "longitude": 105.119217,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.131295,
+          -5.626
+        ]
+      },
+      "properties": {
+        "nomor": 34,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Tambangan",
+        "nama_poktan": "Sinar Banten",
+        "luas_lahan_ha": 16.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 16500,
+        "hok": 214.5,
+        "latitude": -5.626,
+        "longitude": 105.131295,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.112,
+          -5.55685
+        ]
+      },
+      "properties": {
+        "nomor": 35,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Paya",
+        "nama_poktan": "Mandiri Jaya",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.55685,
+        "longitude": 105.112,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.62,
+          -5.3349
+        ]
+      },
+      "properties": {
+        "nomor": 36,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Paya",
+        "nama_poktan": "Makmur Tani",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.3349,
+        "longitude": 105.62,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.724498,
+          -5.343441
+        ]
+      },
+      "properties": {
+        "nomor": 37,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Hanau Berak",
+        "nama_poktan": "Rejo Sari",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.343441,
+        "longitude": 105.724498,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.127009,
+          -5.592482
+        ]
+      },
+      "properties": {
+        "nomor": 38,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Hanau Berak",
+        "nama_poktan": "Bahari Sejahtera",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.592482,
+        "longitude": 105.127009,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.117655,
+          -5.576331
+        ]
+      },
+      "properties": {
+        "nomor": 39,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Hanau Berak",
+        "nama_poktan": "Alam Group",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.576331,
+        "longitude": 105.117655,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.117676,
+          -5.576312
+        ]
+      },
+      "properties": {
+        "nomor": 40,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Hanau Berak",
+        "nama_poktan": "Maju Makmur",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.576312,
+        "longitude": 105.117676,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.10703,
+          -5.58079
+        ]
+      },
+      "properties": {
+        "nomor": 41,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Way Urang",
+        "nama_poktan": "Berkah Lestari",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.58079,
+        "longitude": 105.10703,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.110143,
+          -5.592834
+        ]
+      },
+      "properties": {
+        "nomor": 42,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Way Urang",
+        "nama_poktan": "Giat Usaha",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.592834,
+        "longitude": 105.110143,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.10946,
+          -5.58256
+        ]
+      },
+      "properties": {
+        "nomor": 43,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Way Urang",
+        "nama_poktan": "Seandanan",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.58256,
+        "longitude": 105.10946,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.10709,
+          -5.5823
+        ]
+      },
+      "properties": {
+        "nomor": 44,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Way Urang",
+        "nama_poktan": "Jaya Abadi",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.5823,
+        "longitude": 105.10709,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.038731,
+          -5.548431
+        ]
+      },
+      "properties": {
+        "nomor": 45,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Gunung Rejo",
+        "nama_poktan": "Sido Maju",
+        "luas_lahan_ha": 25,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 25000,
+        "hok": 325,
+        "latitude": -5.548431,
+        "longitude": 105.038731,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.060816,
+          -5.55515
+        ]
+      },
+      "properties": {
+        "nomor": 46,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Gunung Rejo",
+        "nama_poktan": "Kapila Tani",
+        "luas_lahan_ha": 25,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 25000,
+        "hok": 325,
+        "latitude": -5.55515,
+        "longitude": 105.060816,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.060587,
+          -5.536977
+        ]
+      },
+      "properties": {
+        "nomor": 47,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Gunung Rejo",
+        "nama_poktan": "Berkah Jaya",
+        "luas_lahan_ha": 25,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 25000,
+        "hok": 325,
+        "latitude": -5.536977,
+        "longitude": 105.060587,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.087417,
+          -5.589291
+        ]
+      },
+      "properties": {
+        "nomor": 48,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Bunut",
+        "nama_poktan": "Tani Makmur",
+        "luas_lahan_ha": 30,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 30000,
+        "hok": 390,
+        "latitude": -5.589291,
+        "longitude": 105.087417,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.035424,
+          -5.603001
+        ]
+      },
+      "properties": {
+        "nomor": 49,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Sumber Jaya",
+        "nama_poktan": "Jaya Tani",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.603001,
+        "longitude": 105.035424,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.063228,
+          -5.591131
+        ]
+      },
+      "properties": {
+        "nomor": 50,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Sumber Jaya",
+        "nama_poktan": "Sido Makmur",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.591131,
+        "longitude": 105.063228,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.046416,
+          -5.59901
+        ]
+      },
+      "properties": {
+        "nomor": 51,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Sumber Jaya",
+        "nama_poktan": "Karya Tani",
+        "luas_lahan_ha": 25,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 25000,
+        "hok": 325,
+        "latitude": -5.59901,
+        "longitude": 105.046416,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.079305,
+          -5.592941
+        ]
+      },
+      "properties": {
+        "nomor": 52,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Bunut",
+        "nama_poktan": "Kebun Makmur",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.592941,
+        "longitude": 105.079305,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.554,
+          -5.3651
+        ]
+      },
+      "properties": {
+        "nomor": 53,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Bunut",
+        "nama_poktan": "Tanjung Makmur",
+        "luas_lahan_ha": 25,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 25000,
+        "hok": 325,
+        "latitude": -5.3651,
+        "longitude": 105.554,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.095607,
+          -5.599835
+        ]
+      },
+      "properties": {
+        "nomor": 54,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Bunut",
+        "nama_poktan": "Taruna Maju Jaya",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.599835,
+        "longitude": 105.095607,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.4906,
+          -5.35626
+        ]
+      },
+      "properties": {
+        "nomor": 55,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Bunut",
+        "nama_poktan": "Batu Payung",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.35626,
+        "longitude": 105.4906,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.066085,
+          -5.562277
+        ]
+      },
+      "properties": {
+        "nomor": 56,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Mulyo Sari",
+        "nama_poktan": "Mulya jaya",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.562277,
+        "longitude": 105.066085,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "nomor": 57,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Mulyo Sari",
+        "nama_poktan": "Tani Jaya",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": null,
+        "longitude": null,
+        "koordinat_sumber": "perlu_verifikasi",
+        "catatan_koordinat": "Koordinat dokumen tidak lengkap/tidak valid: -5.56651313S 10506163432E",
+        "perlu_verifikasi": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "nomor": 58,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Mulyo Sari",
+        "nama_poktan": "Maju Jaya",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": null,
+        "longitude": null,
+        "koordinat_sumber": "perlu_verifikasi",
+        "catatan_koordinat": "Koordinat dokumen tidak lengkap/tidak valid: 5.6031115105015404E",
+        "perlu_verifikasi": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.064311,
+          -5.576884
+        ]
+      },
+      "properties": {
+        "nomor": 59,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Mulyo Sari",
+        "nama_poktan": "Karya Bakti 1",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 15000,
+        "hok": 195,
+        "latitude": -5.576884,
+        "longitude": 105.064311,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.065053,
+          -5.572198
+        ]
+      },
+      "properties": {
+        "nomor": 60,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Mulyo Sari",
+        "nama_poktan": "Karya Tani",
+        "luas_lahan_ha": 18,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 18000,
+        "hok": 234,
+        "latitude": -5.572198,
+        "longitude": 105.065053,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.05013,
+          -5.5535
+        ]
+      },
+      "properties": {
+        "nomor": 61,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Ponco Rejo",
+        "nama_poktan": "Jaya Makmur",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.5535,
+        "longitude": 105.05013,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.072806,
+          -5.60532
+        ]
+      },
+      "properties": {
+        "nomor": 62,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Wates Way",
+        "nama_poktan": "Karya Jaya",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.60532,
+        "longitude": 105.072806,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.073256,
+          -5.582715
+        ]
+      },
+      "properties": {
+        "nomor": 63,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Wates Way",
+        "nama_poktan": "Karya Makmur",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.582715,
+        "longitude": 105.073256,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.073019,
+          -5.575866
+        ]
+      },
+      "properties": {
+        "nomor": 64,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Wates Way",
+        "nama_poktan": "Sido Makmur",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.575866,
+        "longitude": 105.073019,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.094179,
+          -5.556885
+        ]
+      },
+      "properties": {
+        "nomor": 65,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Pesawaran Indah",
+        "nama_poktan": "Suka Subur 1",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 15000,
+        "hok": 195,
+        "latitude": -5.556885,
+        "longitude": 105.094179,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.0485,
+          -5.5553
+        ]
+      },
+      "properties": {
+        "nomor": 66,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Ponco Rejo",
+        "nama_poktan": "Sido Tani",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 15000,
+        "hok": 195,
+        "latitude": -5.5553,
+        "longitude": 105.0485,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.154371,
+          -5.655006
+        ]
+      },
+      "properties": {
+        "nomor": 67,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Sukajaya Punduh",
+        "nama_poktan": "Ranting Jaya",
+        "luas_lahan_ha": 6,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 6000,
+        "hok": 78,
+        "latitude": -5.655006,
+        "longitude": 105.154371,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.170337,
+          -5.65779
+        ]
+      },
+      "properties": {
+        "nomor": 68,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Sukajaya Punduh",
+        "nama_poktan": "Taruna Tani Jejama Jaya",
+        "luas_lahan_ha": 7,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 7000,
+        "hok": 91,
+        "latitude": -5.65779,
+        "longitude": 105.170337,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.163045,
+          -5.67219
+        ]
+      },
+      "properties": {
+        "nomor": 69,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Sukajaya Punduh",
+        "nama_poktan": "Suka Menanti",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.67219,
+        "longitude": 105.163045,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.165,
+          -5.668517
+        ]
+      },
+      "properties": {
+        "nomor": 70,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Tajur",
+        "nama_poktan": "Harapan Jaya",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.668517,
+        "longitude": 105.165,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.139451,
+          -5.670026
+        ]
+      },
+      "properties": {
+        "nomor": 71,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Maja",
+        "nama_poktan": "Sumber Rezeki",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.670026,
+        "longitude": 105.139451,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.144934,
+          -5.675618
+        ]
+      },
+      "properties": {
+        "nomor": 72,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Maja",
+        "nama_poktan": "Jaya Mandiri I",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.675618,
+        "longitude": 105.144934,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.924,
+          -5.41
+        ]
+      },
+      "properties": {
+        "nomor": 73,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Tajur",
+        "nama_poktan": "Ragom Mufakat",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.41,
+        "longitude": 105.924,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.161385,
+          -5.691043
+        ]
+      },
+      "properties": {
+        "nomor": 74,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Pekon Ampai",
+        "nama_poktan": "Karya Mandiri",
+        "luas_lahan_ha": 7,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 7000,
+        "hok": 91,
+        "latitude": -5.691043,
+        "longitude": 105.161385,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.14991,
+          -5.662168
+        ]
+      },
+      "properties": {
+        "nomor": 75,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Maja",
+        "nama_poktan": "Sumber Harapan Jaya",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.662168,
+        "longitude": 105.14991,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.175864,
+          -5.692995
+        ]
+      },
+      "properties": {
+        "nomor": 76,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Kekatang",
+        "nama_poktan": "Bina Usaha 2",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.692995,
+        "longitude": 105.175864,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.156493,
+          -5.686396
+        ]
+      },
+      "properties": {
+        "nomor": 77,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Umbul Limus",
+        "nama_poktan": "Usaha Jejama",
+        "luas_lahan_ha": 7,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 7000,
+        "hok": 91,
+        "latitude": -5.686396,
+        "longitude": 105.156493,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.157008,
+          -5.776874
+        ]
+      },
+      "properties": {
+        "nomor": 78,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Punduh Pidada",
+        "desa": "Suka Maju",
+        "nama_poktan": "Cinta Tani",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 15000,
+        "hok": 195,
+        "latitude": -5.776874,
+        "longitude": 105.157008,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.152949,
+          -5.779852
+        ]
+      },
+      "properties": {
+        "nomor": 79,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Punduh Pidada",
+        "desa": "Suka Maju",
+        "nama_poktan": "Usaha Tani",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.779852,
+        "longitude": 105.152949,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.139068,
+          -5.744112
+        ]
+      },
+      "properties": {
+        "nomor": 80,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Punduh Pidada",
+        "desa": "Bangun Rejo",
+        "nama_poktan": "Mawar Mandiri",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 15000,
+        "hok": 195,
+        "latitude": -5.744112,
+        "longitude": 105.139068,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.150016,
+          -5.726646
+        ]
+      },
+      "properties": {
+        "nomor": 81,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Punduh Pidada",
+        "desa": "Banding Agung",
+        "nama_poktan": "Harapan Jaya",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.726646,
+        "longitude": 105.150016,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.144644,
+          -5.717916
+        ]
+      },
+      "properties": {
+        "nomor": 82,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Punduh Pidada",
+        "desa": "Banding Agung",
+        "nama_poktan": "Mekar Sari",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.717916,
+        "longitude": 105.144644,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.152077,
+          -5.75895
+        ]
+      },
+      "properties": {
+        "nomor": 83,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Ratai",
+        "desa": "Sumber Jaya",
+        "nama_poktan": "Mekar Jaya",
+        "luas_lahan_ha": 30,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 30000,
+        "hok": 390,
+        "latitude": -5.75895,
+        "longitude": 105.152077,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.166517,
+          -5.732168
+        ]
+      },
+      "properties": {
+        "nomor": 84,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Punduh Pidada",
+        "desa": "Kota Jawa",
+        "nama_poktan": "Jaya Mandiri",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.732168,
+        "longitude": 105.166517,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.125,
+          -5.71425
+        ]
+      },
+      "properties": {
+        "nomor": 85,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Punduh Pidada",
+        "desa": "Batu Raja",
+        "nama_poktan": "KTH Wono Letari",
+        "luas_lahan_ha": 9.75,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 9750,
+        "hok": 126.75,
+        "latitude": -5.71425,
+        "longitude": 105.125,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.07456,
+          -5.41572
+        ]
+      },
+      "properties": {
+        "nomor": 86,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Punduh Pidada",
+        "desa": "Penyandingan",
+        "nama_poktan": "Gapoktanhut Alam Pala Lestari",
+        "luas_lahan_ha": 3.0,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 3000,
+        "hok": 39,
+        "latitude": -5.41572,
+        "longitude": 105.07456,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.1242,
+          -5.6653
+        ]
+      },
+      "properties": {
+        "nomor": 87,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Maja",
+        "nama_poktan": "Gapoktanhut Serumpun Jaya",
+        "luas_lahan_ha": 18.36,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 18360,
+        "hok": 238.68,
+        "latitude": -5.6653,
+        "longitude": 105.1242,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.77554,
+          -5.412086
+        ]
+      },
+      "properties": {
+        "nomor": 88,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Marga Punduh",
+        "desa": "Maja",
+        "nama_poktan": "KTH Sumber Rezeki",
+        "luas_lahan_ha": 10.64,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10640,
+        "hok": 138.32,
+        "latitude": -5.412086,
+        "longitude": 105.77554,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.119131,
+          -5.656832
+        ]
+      },
+      "properties": {
+        "nomor": 89,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Padang Cermin",
+        "desa": "Banjaran",
+        "nama_poktan": "Gapoktanhut Pujo Makmur",
+        "luas_lahan_ha": 9.4,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 9400,
+        "hok": 122.2,
+        "latitude": -5.656832,
+        "longitude": 105.119131,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.10924,
+          -5.112921
+        ]
+      },
+      "properties": {
+        "nomor": 90,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Punduh Pidada",
+        "desa": "Bangun Rejo",
+        "nama_poktan": "KTH Sido Makmur",
+        "luas_lahan_ha": 20.8,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 20800,
+        "hok": 270.4,
+        "latitude": -5.112921,
+        "longitude": 105.10924,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.121469,
+          -5.729827
+        ]
+      },
+      "properties": {
+        "nomor": 91,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Punduh Pidada",
+        "desa": "Batu Raja",
+        "nama_poktan": "KTH Tunas Muda",
+        "luas_lahan_ha": 16.0,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 16000,
+        "hok": 208,
+        "latitude": -5.729827,
+        "longitude": 105.121469,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.013482,
+          -5.330245
+        ]
+      },
+      "properties": {
+        "nomor": 92,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Kedondong",
+        "desa": "Harapan Jaya",
+        "nama_poktan": "KTH Agroforestri Lestari",
+        "luas_lahan_ha": 2.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 2500,
+        "hok": 32.5,
+        "latitude": -5.330245,
+        "longitude": 105.013482,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "nomor": 93,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Bayas Jaya",
+        "nama_poktan": "KTH Wana Jaya",
+        "luas_lahan_ha": 0.9,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 900,
+        "hok": 11.7,
+        "latitude": null,
+        "longitude": null,
+        "koordinat_sumber": "perlu_verifikasi",
+        "catatan_koordinat": "Koordinat dokumen tidak lengkap/tidak valid: 57143169, 10513170",
+        "perlu_verifikasi": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.5951,
+          -5.3253
+        ]
+      },
+      "properties": {
+        "nomor": 94,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Way Khilau",
+        "desa": "Bayas Jaya",
+        "nama_poktan": "KTH Kolar Jaya",
+        "luas_lahan_ha": 2.4,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 2400,
+        "hok": 31.2,
+        "latitude": -5.3253,
+        "longitude": 104.5951,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.099121,
+          -5.182285
+        ]
+      },
+      "properties": {
+        "nomor": 95,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Tegineneng",
+        "desa": "Tri Mulyo",
+        "nama_poktan": "Gapoktan Gemah Ripah",
+        "luas_lahan_ha": 22,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 22000,
+        "hok": 286,
+        "latitude": -5.182285,
+        "longitude": 105.099121,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.090615,
+          -5.203872
+        ]
+      },
+      "properties": {
+        "nomor": 96,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Tegineneng",
+        "desa": "Sinar Jati",
+        "nama_poktan": "Gapoktan Bina Karya 2",
+        "luas_lahan_ha": 11,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 11000,
+        "hok": 143,
+        "latitude": -5.203872,
+        "longitude": 105.090615,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2131,
+          -5.174807
+        ]
+      },
+      "properties": {
+        "nomor": 97,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Tegineneng",
+        "desa": "Batang Hari",
+        "nama_poktan": "Gapoktan Binagan Jaya",
+        "luas_lahan_ha": 11,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 11000,
+        "hok": 143,
+        "latitude": -5.174807,
+        "longitude": 105.2131,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.09968,
+          -5.385042
+        ]
+      },
+      "properties": {
+        "nomor": 98,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Sukaraja",
+        "nama_poktan": "Gapoktan Sejahtera",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.385042,
+        "longitude": 105.09968,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.097135,
+          -5.420099
+        ]
+      },
+      "properties": {
+        "nomor": 99,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Sidodadi",
+        "nama_poktan": "Makmur",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.420099,
+        "longitude": 105.097135,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.166375,
+          -5.358435
+        ]
+      },
+      "properties": {
+        "nomor": 100,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Bernung",
+        "nama_poktan": "Agro Gemilang",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.358435,
+        "longitude": 105.166375,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.150247,
+          -5.203919
+        ]
+      },
+      "properties": {
+        "nomor": 101,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Tegineneng",
+        "desa": "Gedung Gumanti",
+        "nama_poktan": "Margo Tani",
+        "luas_lahan_ha": 9,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 9000,
+        "hok": 117,
+        "latitude": -5.203919,
+        "longitude": 105.150247,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.070649,
+          -5.4243
+        ]
+      },
+      "properties": {
+        "nomor": 102,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Cipadang",
+        "nama_poktan": "Jaya Tani",
+        "luas_lahan_ha": 6.25,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 6250,
+        "hok": 81.25,
+        "latitude": -5.4243,
+        "longitude": 105.070649,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.0886,
+          -5.4252
+        ]
+      },
+      "properties": {
+        "nomor": 103,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Cipadang",
+        "nama_poktan": "Sumber Makmur",
+        "luas_lahan_ha": 15.75,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 15750,
+        "hok": 204.75,
+        "latitude": -5.4252,
+        "longitude": 105.0886,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.06777,
+          -5.17702
+        ]
+      },
+      "properties": {
+        "nomor": 104,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Tegineneng",
+        "desa": "Gerning",
+        "nama_poktan": "Tri Makmur 2",
+        "luas_lahan_ha": 39,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 39000,
+        "hok": 507,
+        "latitude": -5.17702,
+        "longitude": 105.06777,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.155302,
+          -5.182363
+        ]
+      },
+      "properties": {
+        "nomor": 105,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Tegineneng",
+        "desa": "Gedung Gumanti",
+        "nama_poktan": "Al-Barokah",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.182363,
+        "longitude": 105.155302,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.06463,
+          -5.26882
+        ]
+      },
+      "properties": {
+        "nomor": 106,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Sidomulyo",
+        "nama_poktan": "Marga Makmur",
+        "luas_lahan_ha": 6,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 6000,
+        "hok": 78,
+        "latitude": -5.26882,
+        "longitude": 105.06463,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.05999,
+          -5.2774
+        ]
+      },
+      "properties": {
+        "nomor": 107,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Sidomulyo",
+        "nama_poktan": "Mega Tani",
+        "luas_lahan_ha": 7,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 7000,
+        "hok": 91,
+        "latitude": -5.2774,
+        "longitude": 105.05999,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.19108,
+          -5.38884
+        ]
+      },
+      "properties": {
+        "nomor": 108,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Kurungan Nyawa",
+        "nama_poktan": "Rukun Jaya",
+        "luas_lahan_ha": 6.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 6500,
+        "hok": 84.5,
+        "latitude": -5.38884,
+        "longitude": 105.19108,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.149,
+          -5.384
+        ]
+      },
+      "properties": {
+        "nomor": 109,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Wiyono",
+        "nama_poktan": "Gapoktan Setia Usaha",
+        "luas_lahan_ha": 14,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 14000,
+        "hok": 182,
+        "latitude": -5.384,
+        "longitude": 105.149,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.13783,
+          -5.3861
+        ]
+      },
+      "properties": {
+        "nomor": 110,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Wiyono",
+        "nama_poktan": "Muji Jaya",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 15000,
+        "hok": 195,
+        "latitude": -5.3861,
+        "longitude": 105.13783,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.14394,
+          -5.39118
+        ]
+      },
+      "properties": {
+        "nomor": 111,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Roworejo",
+        "nama_poktan": "Karya Mandiri",
+        "luas_lahan_ha": 2,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 2000,
+        "hok": 26,
+        "latitude": -5.39118,
+        "longitude": 105.14394,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.06993,
+          -5.31392
+        ]
+      },
+      "properties": {
+        "nomor": 112,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Lumbirejo",
+        "nama_poktan": "Tirta Jaya",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 15000,
+        "hok": 195,
+        "latitude": -5.31392,
+        "longitude": 105.06993,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.06993,
+          -5.31392
+        ]
+      },
+      "properties": {
+        "nomor": 113,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Lumbirejo",
+        "nama_poktan": "Gapoktan Sumber Urip",
+        "luas_lahan_ha": 45,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 45000,
+        "hok": 585,
+        "latitude": -5.31392,
+        "longitude": 105.06993,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.103817,
+          -5.2234
+        ]
+      },
+      "properties": {
+        "nomor": 114,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Sungai Langka",
+        "nama_poktan": "Harapan Maju",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.2234,
+        "longitude": 106.103817,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.103927,
+          -5.2233
+        ]
+      },
+      "properties": {
+        "nomor": 115,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Sungai Langka",
+        "nama_poktan": "Marga Jaya",
+        "luas_lahan_ha": 8.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 8500,
+        "hok": 110.5,
+        "latitude": -5.2233,
+        "longitude": 105.103927,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.18054,
+          -5.37616
+        ]
+      },
+      "properties": {
+        "nomor": 116,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Sungai Langka",
+        "nama_poktan": "Mahesa Jaya",
+        "luas_lahan_ha": 12,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 12000,
+        "hok": 156,
+        "latitude": -5.37616,
+        "longitude": 105.18054,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.17072,
+          -5.38153
+        ]
+      },
+      "properties": {
+        "nomor": 117,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Sungai Langka",
+        "nama_poktan": "Tunas Muda",
+        "luas_lahan_ha": 6,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 6000,
+        "hok": 78,
+        "latitude": -5.38153,
+        "longitude": 105.17072,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.16553,
+          -5.3994
+        ]
+      },
+      "properties": {
+        "nomor": 118,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Sungai Langka",
+        "nama_poktan": "Sumber Rejeki",
+        "luas_lahan_ha": 6,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 6000,
+        "hok": 78,
+        "latitude": -5.3994,
+        "longitude": 105.16553,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.17131,
+          -5.37955
+        ]
+      },
+      "properties": {
+        "nomor": 119,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Sungai Langka",
+        "nama_poktan": "Jaya Makmur",
+        "luas_lahan_ha": 7,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 7000,
+        "hok": 91,
+        "latitude": -5.37955,
+        "longitude": 105.17131,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.16536,
+          -5.38995
+        ]
+      },
+      "properties": {
+        "nomor": 120,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Sungai Langka",
+        "nama_poktan": "Harapan Makmur",
+        "luas_lahan_ha": 6,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 6000,
+        "hok": 78,
+        "latitude": -5.38995,
+        "longitude": 105.16536,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.1039,
+          -5.20054
+        ]
+      },
+      "properties": {
+        "nomor": 121,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Sungai Langka",
+        "nama_poktan": "Bima Sakti",
+        "luas_lahan_ha": 6,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 6000,
+        "hok": 78,
+        "latitude": -5.20054,
+        "longitude": 105.1039,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.17431,
+          -5.38597
+        ]
+      },
+      "properties": {
+        "nomor": 122,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Sungai Langka",
+        "nama_poktan": "Nusa Jaya",
+        "luas_lahan_ha": 8,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 8000,
+        "hok": 104,
+        "latitude": -5.38597,
+        "longitude": 105.17431,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.530125,
+          -5.2327
+        ]
+      },
+      "properties": {
+        "nomor": 123,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Bogorejo",
+        "nama_poktan": "Sumber Laras",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.2327,
+        "longitude": 105.530125,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.69286,
+          -5.2322
+        ]
+      },
+      "properties": {
+        "nomor": 124,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Bogorejo",
+        "nama_poktan": "Sedio Maju 1",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.2322,
+        "longitude": 105.69286,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.63593,
+          -5.2444
+        ]
+      },
+      "properties": {
+        "nomor": 125,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Bogorejo",
+        "nama_poktan": "Sedio Maju 3",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.2444,
+        "longitude": 105.63593,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.6411,
+          -5.2544
+        ]
+      },
+      "properties": {
+        "nomor": 126,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Bogorejo",
+        "nama_poktan": "Karya Taruna",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.2544,
+        "longitude": 105.6411,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.0804,
+          -5.2029
+        ]
+      },
+      "properties": {
+        "nomor": 127,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Tanjung Rejo",
+        "nama_poktan": "Gapoktan Tani Makmur",
+        "luas_lahan_ha": 30,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 30000,
+        "hok": 390,
+        "latitude": -5.2029,
+        "longitude": 105.0804,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.20246,
+          -5.3464
+        ]
+      },
+      "properties": {
+        "nomor": 128,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Ponco Kresno",
+        "nama_poktan": "Gapoktan Multi Guna",
+        "luas_lahan_ha": 36.25,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 36250,
+        "hok": 471.25,
+        "latitude": -5.3464,
+        "longitude": 105.20246,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.13237,
+          -5.24454
+        ]
+      },
+      "properties": {
+        "nomor": 129,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Pejambon",
+        "nama_poktan": "Gapoktan Tani Makmur",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 15000,
+        "hok": 195,
+        "latitude": -5.24454,
+        "longitude": 105.13237,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.08148,
+          -5.39179
+        ]
+      },
+      "properties": {
+        "nomor": 130,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Gedung Tataan",
+        "nama_poktan": "Harapan Jaya",
+        "luas_lahan_ha": 21.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 21500,
+        "hok": 279.5,
+        "latitude": -5.39179,
+        "longitude": 105.08148,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.0634,
+          -5.40587
+        ]
+      },
+      "properties": {
+        "nomor": 131,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Pampangan",
+        "nama_poktan": "Harapan Maju 3",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.40587,
+        "longitude": 105.0634,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.05699,
+          -5.26091
+        ]
+      },
+      "properties": {
+        "nomor": 132,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Sidomulyo",
+        "nama_poktan": "Langgeng",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.26091,
+        "longitude": 105.05699,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.0652,
+          -5.2619
+        ]
+      },
+      "properties": {
+        "nomor": 133,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Sidomulyo",
+        "nama_poktan": "Dwi Mulya",
+        "luas_lahan_ha": 7,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 7000,
+        "hok": 91,
+        "latitude": -5.2619,
+        "longitude": 105.0652,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.05525,
+          -5.27097
+        ]
+      },
+      "properties": {
+        "nomor": 134,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Sidomulyo",
+        "nama_poktan": "Tunas Jaya",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.27097,
+        "longitude": 105.05525,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.05275,
+          -5.28037
+        ]
+      },
+      "properties": {
+        "nomor": 135,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Sidomulyo",
+        "nama_poktan": "Sedio Rukun",
+        "luas_lahan_ha": 7,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 7000,
+        "hok": 91,
+        "latitude": -5.28037,
+        "longitude": 105.05275,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.05511,
+          -5.26504
+        ]
+      },
+      "properties": {
+        "nomor": 136,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Negeri Katon",
+        "desa": "Sidomulyo",
+        "nama_poktan": "Sido Makmur",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.26504,
+        "longitude": 105.05511,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.17677,
+          -5.36014
+        ]
+      },
+      "properties": {
+        "nomor": 137,
+        "program": "peremajaan",
+        "tahun": 2026,
+        "kabupaten": "Pesawaran",
+        "kecamatan": "Gedong Tataan",
+        "desa": "Negeri Sakti",
+        "nama_poktan": "Tunas Karya",
+        "luas_lahan_ha": 11.5,
+        "varietas_benih": "MCC02",
+        "jumlah_benih_batang": 11500,
+        "hok": 149.5,
+        "latitude": -5.36014,
+        "longitude": 105.17677,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    }
+  ]
+}

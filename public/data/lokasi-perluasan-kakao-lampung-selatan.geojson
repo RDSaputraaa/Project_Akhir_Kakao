@@ -1,0 +1,1611 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.53,
+          -5.53
+        ]
+      },
+      "properties": {
+        "nomor": 1,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Way Sulan",
+        "desa": "Talang Way Sulan",
+        "nama_poktan": "Karya Mandiri",
+        "luas_lahan_ha": 2,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 2000,
+        "hok": 26,
+        "latitude": -5.53,
+        "longitude": 105.53,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.3244,
+          -5.2741
+        ]
+      },
+      "properties": {
+        "nomor": 2,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Way Sulan",
+        "desa": "Karang Pucung",
+        "nama_poktan": "Harapan",
+        "luas_lahan_ha": 2,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 2000,
+        "hok": 26,
+        "latitude": -5.2741,
+        "longitude": 105.3244,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.57657,
+          -5.50389
+        ]
+      },
+      "properties": {
+        "nomor": 3,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Way Sulan",
+        "desa": "Purwodadi",
+        "nama_poktan": "Sri Makmur II",
+        "luas_lahan_ha": 2,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 2000,
+        "hok": 26,
+        "latitude": -5.50389,
+        "longitude": 105.57657,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.50056,
+          -5.48105
+        ]
+      },
+      "properties": {
+        "nomor": 4,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Way Sulan",
+        "desa": "Sumber Agung",
+        "nama_poktan": "Surya Agung",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.48105,
+        "longitude": 105.50056,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.53809,
+          -5.558724
+        ]
+      },
+      "properties": {
+        "nomor": 5,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Candipuro",
+        "desa": "Sinar Pasmah",
+        "nama_poktan": "Tani Mandiri",
+        "luas_lahan_ha": 2,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 2000,
+        "hok": 26,
+        "latitude": -5.558724,
+        "longitude": 105.53809,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.612664,
+          -5.496322
+        ]
+      },
+      "properties": {
+        "nomor": 6,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Candipuro",
+        "desa": "Rantau Minyak",
+        "nama_poktan": "Mekar Jaya I",
+        "luas_lahan_ha": 2,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 2000,
+        "hok": 26,
+        "latitude": -5.496322,
+        "longitude": 105.612664,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.53838,
+          -5.55402
+        ]
+      },
+      "properties": {
+        "nomor": 7,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Candipuro",
+        "desa": "Rantau Minyak",
+        "nama_poktan": "Tani Jaya",
+        "luas_lahan_ha": 2,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 2000,
+        "hok": 26,
+        "latitude": -5.55402,
+        "longitude": 105.53838,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.304,
+          -5.30754
+        ]
+      },
+      "properties": {
+        "nomor": 8,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Candipuro",
+        "desa": "Batu Liman",
+        "nama_poktan": "Tani Jaya",
+        "luas_lahan_ha": 2,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 2000,
+        "hok": 26,
+        "latitude": -5.30754,
+        "longitude": 105.304,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.594167,
+          -5.526389
+        ]
+      },
+      "properties": {
+        "nomor": 9,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Candipuro",
+        "desa": "Titiwangi",
+        "nama_poktan": "Mekar Sari",
+        "luas_lahan_ha": 1,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 1000,
+        "hok": 13,
+        "latitude": -5.526389,
+        "longitude": 105.594167,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.253213,
+          -5.3119
+        ]
+      },
+      "properties": {
+        "nomor": 10,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Katibung",
+        "desa": "Pardasuka",
+        "nama_poktan": "Tunas Jaya",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.3119,
+        "longitude": 105.253213,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.254814,
+          -5.3122
+        ]
+      },
+      "properties": {
+        "nomor": 11,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Katibung",
+        "desa": "Pardasuka",
+        "nama_poktan": "Maju Jaya II",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.3122,
+        "longitude": 105.254814,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.253514,
+          -5.3123
+        ]
+      },
+      "properties": {
+        "nomor": 12,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Katibung",
+        "desa": "Pardasuka",
+        "nama_poktan": "Mulya Tani",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.3123,
+        "longitude": 105.253514,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.38536,
+          -5.57445
+        ]
+      },
+      "properties": {
+        "nomor": 13,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Katibung",
+        "desa": "Tarahan",
+        "nama_poktan": "Sejahtera",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.57445,
+        "longitude": 105.38536,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "nomor": 14,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Katibung",
+        "desa": "Tanjung Agung",
+        "nama_poktan": "Sido Makmur",
+        "luas_lahan_ha": 2,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 2000,
+        "hok": 26,
+        "latitude": null,
+        "longitude": null,
+        "koordinat_sumber": "perlu_verifikasi",
+        "catatan_koordinat": "Koordinat dokumen tidak lengkap/tidak valid: -",
+        "perlu_verifikasi": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.4965,
+          -5.503671
+        ]
+      },
+      "properties": {
+        "nomor": 15,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Katibung",
+        "desa": "Tanjung Agung",
+        "nama_poktan": "Sido Makmur III",
+        "luas_lahan_ha": 1,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 1000,
+        "hok": 13,
+        "latitude": -5.503671,
+        "longitude": 105.4965,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.43715,
+          -5.83828
+        ]
+      },
+      "properties": {
+        "nomor": 16,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Katibung",
+        "desa": "Sukajaya",
+        "nama_poktan": "Tunas Karya",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.83828,
+        "longitude": 105.43715,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.426394,
+          -5.455527
+        ]
+      },
+      "properties": {
+        "nomor": 17,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Merbau Mataram",
+        "desa": "Triharjo",
+        "nama_poktan": "Rukun Makmur II",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.455527,
+        "longitude": 105.426394,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.48425,
+          -5.38147
+        ]
+      },
+      "properties": {
+        "nomor": 18,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Merbau Mataram",
+        "desa": "Tanjung Harapan",
+        "nama_poktan": "Maju Jaya III",
+        "luas_lahan_ha": 13,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 13000,
+        "hok": 169,
+        "latitude": -5.38147,
+        "longitude": 105.48425,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.50499,
+          -5.39407
+        ]
+      },
+      "properties": {
+        "nomor": 19,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Merbau Mataram",
+        "desa": "Tanjung Harapan",
+        "nama_poktan": "Sinar Jaya I",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.39407,
+        "longitude": 105.50499,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.50151,
+          -5.42495
+        ]
+      },
+      "properties": {
+        "nomor": 20,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Merbau Mataram",
+        "desa": "Sinar Karya",
+        "nama_poktan": "Tani Maju",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.42495,
+        "longitude": 105.50151,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.481634,
+          -5.43466
+        ]
+      },
+      "properties": {
+        "nomor": 21,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Merbau Mataram",
+        "desa": "Sinar Karya",
+        "nama_poktan": "Harapan II",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.43466,
+        "longitude": 105.481634,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.50408,
+          -5.42226
+        ]
+      },
+      "properties": {
+        "nomor": 22,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Merbau Mataram",
+        "desa": "Lebung Sari",
+        "nama_poktan": "Marga Usaha",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.42226,
+        "longitude": 105.50408,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.69497,
+          -5.70102
+        ]
+      },
+      "properties": {
+        "nomor": 23,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Palas",
+        "desa": "Sukabakti",
+        "nama_poktan": "Budi Bakti",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.70102,
+        "longitude": 105.69497,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.68832,
+          -5.68837
+        ]
+      },
+      "properties": {
+        "nomor": 24,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Palas",
+        "desa": "Sukabakti",
+        "nama_poktan": "Sukamakmur I",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.68837,
+        "longitude": 105.68832,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.4114,
+          -5.4142
+        ]
+      },
+      "properties": {
+        "nomor": 25,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Palas",
+        "desa": "Sukabakti",
+        "nama_poktan": "Purnama Jaya",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.4142,
+        "longitude": 105.4114,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.66673,
+          -5.71204
+        ]
+      },
+      "properties": {
+        "nomor": 26,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Palas",
+        "desa": "Sukabakti",
+        "nama_poktan": "Enggal Tuwuh",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.71204,
+        "longitude": 105.66673,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.416,
+          -5.428
+        ]
+      },
+      "properties": {
+        "nomor": 27,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Palas",
+        "desa": "Sukabakti",
+        "nama_poktan": "Usaha Maju",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.428,
+        "longitude": 105.416,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.68349,
+          -5.6984
+        ]
+      },
+      "properties": {
+        "nomor": 28,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Palas",
+        "desa": "Sukaraja",
+        "nama_poktan": "Karya Setia",
+        "luas_lahan_ha": 7,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 7000,
+        "hok": 91,
+        "latitude": -5.6984,
+        "longitude": 105.68349,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.66036,
+          -5.6953
+        ]
+      },
+      "properties": {
+        "nomor": 29,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Palas",
+        "desa": "Sukaraja",
+        "nama_poktan": "Sido Rukun",
+        "luas_lahan_ha": 4,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 4000,
+        "hok": 52,
+        "latitude": -5.6953,
+        "longitude": 105.66036,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.67609,
+          -5.69639
+        ]
+      },
+      "properties": {
+        "nomor": 30,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Palas",
+        "desa": "Sukaraja",
+        "nama_poktan": "Karya Bahagia",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.69639,
+        "longitude": 105.67609,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.667917,
+          -5.755405
+        ]
+      },
+      "properties": {
+        "nomor": 31,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Penengahan",
+        "desa": "Ruang Tengah",
+        "nama_poktan": "Puakhi Mandiri",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.755405,
+        "longitude": 105.667917,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.702511,
+          -5.777227
+        ]
+      },
+      "properties": {
+        "nomor": 32,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Penengahan",
+        "desa": "Sukabaru",
+        "nama_poktan": "Hanggum Bertani",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.777227,
+        "longitude": 105.702511,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.72104,
+          -5.6898
+        ]
+      },
+      "properties": {
+        "nomor": 33,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Penengahan",
+        "desa": "Rawi",
+        "nama_poktan": "Mulya Jaya III",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.6898,
+        "longitude": 105.72104,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.72104,
+          -5.6898
+        ]
+      },
+      "properties": {
+        "nomor": 34,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Penengahan",
+        "desa": "Gandri",
+        "nama_poktan": "Tani Berkah",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.6898,
+        "longitude": 105.72104,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.6231,
+          -5.68331
+        ]
+      },
+      "properties": {
+        "nomor": 35,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Penengahan",
+        "desa": "Kelau",
+        "nama_poktan": "Khagom Darma",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.68331,
+        "longitude": 105.6231,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.64763,
+          -5.67595
+        ]
+      },
+      "properties": {
+        "nomor": 36,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Penengahan",
+        "desa": "Kelau",
+        "nama_poktan": "Legundi Jaya",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.67595,
+        "longitude": 105.64763,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.6903,
+          -5.73778
+        ]
+      },
+      "properties": {
+        "nomor": 37,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Penengahan",
+        "desa": "Klaten",
+        "nama_poktan": "Tunas Harapan",
+        "luas_lahan_ha": 15,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 15000,
+        "hok": 195,
+        "latitude": -5.73778,
+        "longitude": 105.6903,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.243182,
+          -5.215
+        ]
+      },
+      "properties": {
+        "nomor": 38,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Tanjung Bintang",
+        "desa": "Purwodadi",
+        "nama_poktan": "Mekar Sari",
+        "luas_lahan_ha": 30,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 30000,
+        "hok": 390,
+        "latitude": -5.215,
+        "longitude": 105.243182,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "nomor": 39,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Tanjung Bintang",
+        "desa": "Sindang Sari",
+        "nama_poktan": "Mugi Lestari",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": null,
+        "longitude": null,
+        "koordinat_sumber": "perlu_verifikasi",
+        "catatan_koordinat": "Koordinat dokumen tidak lengkap/tidak valid: -5.2142276, 105233.996, 310°",
+        "perlu_verifikasi": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2121,
+          -5.2217
+        ]
+      },
+      "properties": {
+        "nomor": 40,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Tanjung Bintang",
+        "desa": "Way Galih",
+        "nama_poktan": "Setia Karya",
+        "luas_lahan_ha": 19,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 19000,
+        "hok": 247,
+        "latitude": -5.2217,
+        "longitude": 105.2121,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.212175,
+          -5.2217
+        ]
+      },
+      "properties": {
+        "nomor": 41,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Tanjung Bintang",
+        "desa": "Sindang Sari",
+        "nama_poktan": "Jaya Tani",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.2217,
+        "longitude": 105.212175,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.363981,
+          -5.41554
+        ]
+      },
+      "properties": {
+        "nomor": 42,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Tanjung Bintang",
+        "desa": "Galih Lunik",
+        "nama_poktan": "Harapan Tani",
+        "luas_lahan_ha": 20,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 20000,
+        "hok": 260,
+        "latitude": -5.41554,
+        "longitude": 105.363981,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.17096,
+          -5.244902
+        ]
+      },
+      "properties": {
+        "nomor": 43,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Natar",
+        "desa": "Branti Raya",
+        "nama_poktan": "Usaha Makmur",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.244902,
+        "longitude": 105.17096,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.263676,
+          -5.306849
+        ]
+      },
+      "properties": {
+        "nomor": 44,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Natar",
+        "desa": "Krawang Sari",
+        "nama_poktan": "Harapan Jaya",
+        "luas_lahan_ha": 3,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 3000,
+        "hok": 39,
+        "latitude": -5.306849,
+        "longitude": 105.263676,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.231678,
+          -5.209188
+        ]
+      },
+      "properties": {
+        "nomor": 45,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Natar",
+        "desa": "Rulung Raya",
+        "nama_poktan": "Sinar Tani",
+        "luas_lahan_ha": 35,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 35000,
+        "hok": 455,
+        "latitude": -5.209188,
+        "longitude": 105.231678,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.222364,
+          -5.189448
+        ]
+      },
+      "properties": {
+        "nomor": 46,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Natar",
+        "desa": "Rulung Helok",
+        "nama_poktan": "Harapan Bersama",
+        "luas_lahan_ha": 37,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 37000,
+        "hok": 481,
+        "latitude": -5.189448,
+        "longitude": 105.222364,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.161561,
+          -5.1153
+        ]
+      },
+      "properties": {
+        "nomor": 47,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Natar",
+        "desa": "Rulung Mulya",
+        "nama_poktan": "Karya Mulya",
+        "luas_lahan_ha": 13,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 13000,
+        "hok": 169,
+        "latitude": -5.1153,
+        "longitude": 105.161561,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.535811,
+          -5.578044
+        ]
+      },
+      "properties": {
+        "nomor": 48,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Sidomulyo",
+        "desa": "Sidomulyo",
+        "nama_poktan": "Mulyo Sari",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.578044,
+        "longitude": 105.535811,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.3246,
+          -5.3544
+        ]
+      },
+      "properties": {
+        "nomor": 49,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Sidomulyo",
+        "desa": "Sidowaluyo",
+        "nama_poktan": "Sido Karyo",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.3544,
+        "longitude": 105.3246,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.780706,
+          -5.762537
+        ]
+      },
+      "properties": {
+        "nomor": 50,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Ketapang",
+        "desa": "Tridharmayoga",
+        "nama_poktan": "Mulya jaya",
+        "luas_lahan_ha": 9,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 9000,
+        "hok": 117,
+        "latitude": -5.762537,
+        "longitude": 105.780706,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.780571,
+          -5.762545
+        ]
+      },
+      "properties": {
+        "nomor": 51,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Ketapang",
+        "desa": "Tridharmayoga",
+        "nama_poktan": "Mulya Sari",
+        "luas_lahan_ha": 9,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 9000,
+        "hok": 117,
+        "latitude": -5.762545,
+        "longitude": 105.780571,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.76824,
+          -5.81978
+        ]
+      },
+      "properties": {
+        "nomor": 52,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Ketapang",
+        "desa": "Sumur",
+        "nama_poktan": "Merta Sari",
+        "luas_lahan_ha": 4.5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 4500,
+        "hok": 58.5,
+        "latitude": -5.81978,
+        "longitude": 105.76824,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.76831,
+          -5.81935
+        ]
+      },
+      "properties": {
+        "nomor": 53,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Ketapang",
+        "desa": "Sumur",
+        "nama_poktan": "Perintis",
+        "luas_lahan_ha": 4.5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 4500,
+        "hok": 58.5,
+        "latitude": -5.81935,
+        "longitude": 105.76831,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.76896,
+          -5.81915
+        ]
+      },
+      "properties": {
+        "nomor": 54,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Ketapang",
+        "desa": "Sumur",
+        "nama_poktan": "Mekar Sari I",
+        "luas_lahan_ha": 5,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 5000,
+        "hok": 65,
+        "latitude": -5.81915,
+        "longitude": 105.76896,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.51515,
+          -5.3745
+        ]
+      },
+      "properties": {
+        "nomor": 55,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Tanjung Sari",
+        "desa": "Bangun Sari",
+        "nama_poktan": "Tani Jaya",
+        "luas_lahan_ha": 10,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 10000,
+        "hok": 130,
+        "latitude": -5.3745,
+        "longitude": 105.51515,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.3015,
+          -5.2224
+        ]
+      },
+      "properties": {
+        "nomor": 56,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Tanjung Sari",
+        "desa": "Wawasan",
+        "nama_poktan": "Marga Jaya",
+        "luas_lahan_ha": 9,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 9000,
+        "hok": 117,
+        "latitude": -5.2224,
+        "longitude": 105.3015,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2952,
+          -5.2224
+        ]
+      },
+      "properties": {
+        "nomor": 57,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Tanjung Sari",
+        "desa": "Wonodadi",
+        "nama_poktan": "Jaya Sentosa",
+        "luas_lahan_ha": 8,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 8000,
+        "hok": 104,
+        "latitude": -5.2224,
+        "longitude": 105.2952,
+        "koordinat_sumber": "dokumen_cpcl",
+        "catatan_koordinat": null,
+        "perlu_verifikasi": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "nomor": 58,
+        "program": "perluasan",
+        "tahun": 2026,
+        "kabupaten": "Lampung Selatan",
+        "kecamatan": "Jati Agung",
+        "desa": "Karang Rejo",
+        "nama_poktan": "Tri Tunas Muda",
+        "luas_lahan_ha": 12,
+        "varietas_benih": "MCC 02",
+        "jumlah_benih_batang": 12000,
+        "hok": 156,
+        "latitude": null,
+        "longitude": null,
+        "koordinat_sumber": "perlu_verifikasi",
+        "catatan_koordinat": "Koordinat tidak tersedia di dokumen",
+        "perlu_verifikasi": true
+      }
+    }
+  ]
+}
