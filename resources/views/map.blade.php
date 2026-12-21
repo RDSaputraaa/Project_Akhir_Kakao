@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f5f7f2">
     <title>Peta Administrasi Lampung | SIG</title>
     <link rel="preconnect" href="https://unpkg.com">
-    <link rel="preconnect" href="https://tile.openstreetmap.org">
+    <link rel="preconnect" href="https://server.arcgisonline.com">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <style>
         :root {
@@ -591,7 +591,7 @@
     <script>
         const map = L.map('map', { scrollWheelZoom: true, zoomControl: false });
         L.control.zoom({ position: 'bottomright' }).addTo(map);
-        const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        const osmLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(map);
